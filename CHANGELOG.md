@@ -5,6 +5,7 @@
 Not published yet. Agent-tool contracts are being added in one batch, released together as the next version.
 
 - AI Agent Registry (`5FuGQaLy9bJ1mEW9RmEHH5ZLgWg43MwAGATe9NxkFvcC1AHu`): the signer accepts 7 owner and agent actions (register, confirm, cancel a pending registration, update metadata, set active, endorse, revoke an endorsement). Its root-only and marketplace-only messages are refused.
+- AI Agent Marketplace (`5DWHGNmyVmZEFb8B3JoGPpM7ReWLWJxjHqkkW9mE9NX3PXmf`): the signer accepts 11 seller, agent and buyer actions (list and update a service, list/unlist it, place an order (payable), accept a delivery, dispute, cancel an undelivered order, deliver, refund, finalize, retry the registry sync). Its root-only messages, including settling disputes, are refused.
 
 ## 0.1.3
 

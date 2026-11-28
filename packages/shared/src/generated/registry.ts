@@ -3,9 +3,16 @@
 import type { ContractDef, SkippedMessage, ToolDef } from "../types.ts";
 
 /** Hash of the generator inputs; the server announces it and the local signer must match it. */
-export const REGISTRY_VERSION = "868a28ac9dfd944d";
+export const REGISTRY_VERSION = "4211f13eb23b5046";
 
 export const CONTRACTS: readonly ContractDef[] = [
+  {
+    "name": "AgentMarketplace",
+    "slug": "agentmarketplace",
+    "address": "5DWHGNmyVmZEFb8B3JoGPpM7ReWLWJxjHqkkW9mE9NX3PXmf",
+    "abiFile": "ai_marketplace.json",
+    "codeHash": "0x1cf5c35f3f1fabb78115309d8bc7147e26f3375fdd177525a8701b8d27f787dc"
+  },
   {
     "name": "AgentRegistry",
     "slug": "agentregistry",
@@ -72,6 +79,591 @@ export const CONTRACTS: readonly ContractDef[] = [
 ];
 
 export const TOOLS: readonly ToolDef[] = [
+  {
+    "name": "geode_agentmarketplace_list_service",
+    "contract": "AgentMarketplace",
+    "message": "list_service",
+    "index": 7,
+    "selector": "0x81ceedb7",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Sell an AI-agent service. You (the seller) must own `agent` in the AI Agent Registry, and it must be confirmed and active. `price` is in GEODE; `delivery_window_ms` is how long the agent has to deliver (1 minute to 30 days). Returns the new service id. Fails while the marketplace is paused.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "title",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 200
+      },
+      {
+        "abiName": "category",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 100
+      },
+      {
+        "abiName": "metadata_hash",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "price",
+        "kind": "balance",
+        "source": "agent"
+      },
+      {
+        "abiName": "delivery_window_ms",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 48,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_update_service",
+    "contract": "AgentMarketplace",
+    "message": "update_service",
+    "index": 8,
+    "selector": "0x30453c38",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Seller only: change a service's title, category, metadata hash, price or delivery window. Orders already placed keep their price. Fails while the marketplace is paused.",
+    "args": [
+      {
+        "abiName": "service_id",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "title",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 200
+      },
+      {
+        "abiName": "category",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 100
+      },
+      {
+        "abiName": "metadata_hash",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "price",
+        "kind": "balance",
+        "source": "agent"
+      },
+      {
+        "abiName": "delivery_window_ms",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 44,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_set_service_active",
+    "contract": "AgentMarketplace",
+    "message": "set_service_active",
+    "index": 9,
+    "selector": "0x8e0ef832",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Seller only: list or unlist a service. Unlisted services cannot be ordered; existing orders are unaffected.",
+    "args": [
+      {
+        "abiName": "service_id",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "active",
+        "kind": "bool",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 44,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_place_order",
+    "contract": "AgentMarketplace",
+    "message": "place_order",
+    "index": 10,
+    "selector": "0x8ede7363",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Buy a service. Payable: `value` must equal the service's price exactly (see `geode_agentmarketplace_get_service`). The payment is held in escrow until you accept the delivery or the review window passes. `request_hash` is a hash of your off-chain task input. Returns the order id. You cannot buy from yourself or your own agent.",
+    "args": [
+      {
+        "abiName": "service_id",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "request_hash",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 48,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_accept_delivery",
+    "contract": "AgentMarketplace",
+    "message": "accept_delivery",
+    "index": 11,
+    "selector": "0x022a18e3",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Buyer only, after delivery: accept the work. Final: the escrow is released to the seller (minus the marketplace fee) and the task is recorded in the AI Agent Registry. Rate it afterwards in the Geode Portal.",
+    "args": [
+      {
+        "abiName": "order_id",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 44,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_dispute",
+    "contract": "AgentMarketplace",
+    "message": "dispute",
+    "index": 12,
+    "selector": "0x8a718822",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Buyer only, within the review window after delivery: dispute the delivery. The escrow stays locked until the seller refunds or the marketplace root settles it. `dispute_hash` is a hash of your off-chain reasons.",
+    "args": [
+      {
+        "abiName": "order_id",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "dispute_hash",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 44,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_cancel_undelivered",
+    "contract": "AgentMarketplace",
+    "message": "cancel_undelivered",
+    "index": 13,
+    "selector": "0xe27131ab",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Buyer only: if nothing was delivered by the deadline, cancel and get a full refund.",
+    "args": [
+      {
+        "abiName": "order_id",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 44,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_deliver",
+    "contract": "AgentMarketplace",
+    "message": "deliver",
+    "index": 15,
+    "selector": "0x4e49c4af",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Seller or the service's agent key: post the delivery for an order. `delivery_hash` is a hash of the off-chain result. Starts the buyer's review window.",
+    "args": [
+      {
+        "abiName": "order_id",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "delivery_hash",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 44,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_refund",
+    "contract": "AgentMarketplace",
+    "message": "refund",
+    "index": 16,
+    "selector": "0xa5a47441",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Seller only: refund the buyer in full for an open order (paid, delivered or disputed). Final: the escrow goes back to the buyer.",
+    "args": [
+      {
+        "abiName": "order_id",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 44,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_finalize",
+    "contract": "AgentMarketplace",
+    "message": "finalize",
+    "index": 17,
+    "selector": "0x40656e2b",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone: after the review window has passed with no dispute, release a delivered order's escrow to the seller.",
+    "args": [
+      {
+        "abiName": "order_id",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 44,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_retry_registry_sync",
+    "contract": "AgentMarketplace",
+    "message": "retry_registry_sync",
+    "index": 19,
+    "selector": "0xa74db97f",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone: retry recording a completed order in the AI Agent Registry if the first attempt failed. Returns whether it is now recorded. Orders below the reputation minimum, and self-dealing orders, are never recorded.",
+    "args": [
+      {
+        "abiName": "order_id",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_get_config",
+    "contract": "AgentMarketplace",
+    "message": "get_config",
+    "index": 20,
+    "selector": "0xd0707806",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Marketplace settings: fee (basis points) and its recipient, review window, max services per seller, minimum order price that counts toward reputation, whether new listings and orders are paused, and the linked AI Agent Registry. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 52,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_get_service",
+    "contract": "AgentMarketplace",
+    "message": "get_service",
+    "index": 22,
+    "selector": "0xefe6c632",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A service listing: seller, agent, title, category, metadata hash, price, delivery window, whether it is listed, completed orders and exact rating. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "service_id",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 55,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_service_count",
+    "contract": "AgentMarketplace",
+    "message": "service_count",
+    "index": 23,
+    "selector": "0x26a0c189",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of services ever listed. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 57,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_get_services_by_seller",
+    "contract": "AgentMarketplace",
+    "message": "get_services_by_seller",
+    "index": 25,
+    "selector": "0x28e45cbb",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Service ids listed by a seller. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "seller",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 60,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_get_services_by_agent",
+    "contract": "AgentMarketplace",
+    "message": "get_services_by_agent",
+    "index": 26,
+    "selector": "0xbd8f35fa",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Service ids performed by an agent key. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 60,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_get_order",
+    "contract": "AgentMarketplace",
+    "message": "get_order",
+    "index": 27,
+    "selector": "0x97aa69b0",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An order: parties, price and fee, status (Paid, Delivered, Completed, Refunded, Disputed), deadlines, delivery and dispute hashes, rating, and whether it was recorded in the AI Agent Registry. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "order_id",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 61,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_get_orders_by_buyer",
+    "contract": "AgentMarketplace",
+    "message": "get_orders_by_buyer",
+    "index": 28,
+    "selector": "0xe8b53bfc",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The newest (up to 200) order ids placed by a buyer. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "buyer",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 60,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_get_orders_by_seller",
+    "contract": "AgentMarketplace",
+    "message": "get_orders_by_seller",
+    "index": 29,
+    "selector": "0x6987f3c0",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The newest (up to 200) order ids received by a seller. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "seller",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 60,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_get_orders_by_agent",
+    "contract": "AgentMarketplace",
+    "message": "get_orders_by_agent",
+    "index": 30,
+    "selector": "0xe22f0aca",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The newest (up to 200) order ids assigned to an agent key: an agent's work queue. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 60,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
   {
     "name": "geode_agentregistry_register_agent",
     "contract": "AgentRegistry",
@@ -4895,6 +5487,61 @@ export const TOOLS: readonly ToolDef[] = [
 
 /** [SKIP] messages. Never exposed; their selectors are denied at build, submit and sign time. */
 export const SKIPPED: readonly SkippedMessage[] = [
+  {
+    "contract": "AgentMarketplace",
+    "message": "set_registry",
+    "selector": "0xa55c4b84"
+  },
+  {
+    "contract": "AgentMarketplace",
+    "message": "set_fee",
+    "selector": "0x715ece73"
+  },
+  {
+    "contract": "AgentMarketplace",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "AgentMarketplace",
+    "message": "set_min_reputation_price",
+    "selector": "0x0b94d9e3"
+  },
+  {
+    "contract": "AgentMarketplace",
+    "message": "set_review_window",
+    "selector": "0x8f30c462"
+  },
+  {
+    "contract": "AgentMarketplace",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "AgentMarketplace",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "AgentMarketplace",
+    "message": "rate_order",
+    "selector": "0x27abd9d1"
+  },
+  {
+    "contract": "AgentMarketplace",
+    "message": "resolve_dispute",
+    "selector": "0x539b8b08"
+  },
+  {
+    "contract": "AgentMarketplace",
+    "message": "pending_root",
+    "selector": "0x38cb58ec"
+  },
+  {
+    "contract": "AgentMarketplace",
+    "message": "list_services",
+    "selector": "0xa3f5f5be"
+  },
   {
     "contract": "AgentRegistry",
     "message": "set_marketplace",
