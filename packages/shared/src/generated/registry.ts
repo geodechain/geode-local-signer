@@ -3,7 +3,7 @@
 import type { ContractDef, SkippedMessage, ToolDef } from "../types.ts";
 
 /** Hash of the generator inputs; the server announces it and the local signer must match it. */
-export const REGISTRY_VERSION = "3762954fdebd3c17";
+export const REGISTRY_VERSION = "1d936dff64250847";
 
 export const CONTRACTS: readonly ContractDef[] = [
   {
@@ -7057,98 +7057,6 @@ export const TOOLS: readonly ToolDef[] = [
     }
   },
   {
-    "name": "geode_dns_register",
-    "contract": "DNS",
-    "message": "register",
-    "index": 0,
-    "selector": "0x229b553f",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Register a Geode DNS name to `signer`.",
-    "args": [
-      {
-        "abiName": "name",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      }
-    ],
-    "returnTypeId": 16,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_dns_set_address",
-    "contract": "DNS",
-    "message": "set_address",
-    "index": 1,
-    "selector": "0xb8a4d3d9",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Point a DNS name you own at an account address.",
-    "args": [
-      {
-        "abiName": "name",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "new_address",
-        "kind": "accountId",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 16,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_dns_transfer",
-    "contract": "DNS",
-    "message": "transfer",
-    "index": 2,
-    "selector": "0x84a15da1",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write",
-      "destructive"
-    ],
-    "description": "Transfer ownership of a DNS name you own to another account.",
-    "args": [
-      {
-        "abiName": "name",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "new_owner",
-        "kind": "accountId",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 16,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": true,
-      "openWorldHint": true
-    }
-  },
-  {
     "name": "geode_dns_get_address",
     "contract": "DNS",
     "message": "get_address",
@@ -7611,233 +7519,6 @@ export const TOOLS: readonly ToolDef[] = [
     "returnTypeId": 34,
     "annotations": {
       "readOnlyHint": true,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_lifeandwork_make_claim_expertise",
-    "contract": "LifeAndWork",
-    "message": "make_claim_expertise",
-    "index": 0,
-    "selector": "0xbbb08b68",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Add an expertise claim to your Life and Work resume (description or keywords, plus an optional https link).",
-    "args": [
-      {
-        "abiName": "keywords_or_description",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "url_link_to_see_more",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      }
-    ],
-    "returnTypeId": 60,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_lifeandwork_make_claim_workhistory",
-    "contract": "LifeAndWork",
-    "message": "make_claim_workhistory",
-    "index": 1,
-    "selector": "0x6dbd10c5",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Add a work-history claim to your Life and Work resume (description or keywords, plus an optional https link).",
-    "args": [
-      {
-        "abiName": "keywords_or_description",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "url_link_to_see_more",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      }
-    ],
-    "returnTypeId": 60,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_lifeandwork_make_claim_education",
-    "contract": "LifeAndWork",
-    "message": "make_claim_education",
-    "index": 2,
-    "selector": "0x9ef6048b",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Add an education claim to your Life and Work resume (description or keywords, plus an optional https link).",
-    "args": [
-      {
-        "abiName": "keywords_or_description",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "url_link_to_see_more",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      }
-    ],
-    "returnTypeId": 60,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_lifeandwork_make_claim_gooddeed",
-    "contract": "LifeAndWork",
-    "message": "make_claim_gooddeed",
-    "index": 3,
-    "selector": "0x50e96237",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Add a good-deed claim to your Life and Work resume (description or keywords, plus an optional https link).",
-    "args": [
-      {
-        "abiName": "keywords_or_description",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "url_link_to_see_more",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      }
-    ],
-    "returnTypeId": 60,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_lifeandwork_make_claim_intellectualproperty",
-    "contract": "LifeAndWork",
-    "message": "make_claim_intellectualproperty",
-    "index": 4,
-    "selector": "0x3afdea09",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Add an intellectual-property claim to your Life and Work resume, including the hash of your IP file.",
-    "args": [
-      {
-        "abiName": "keywords_or_description",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "url_link_to_see_more",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "hash_your_intellectual_property_file_here",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 60,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_lifeandwork_endorse_claim",
-    "contract": "LifeAndWork",
-    "message": "endorse_claim",
-    "index": 5,
-    "selector": "0xe953cbce",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Endorse another account's Life and Work claim.",
-    "args": [
-      {
-        "abiName": "claim_id",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 60,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_lifeandwork_show_or_hide_claim",
-    "contract": "LifeAndWork",
-    "message": "show_or_hide_claim",
-    "index": 6,
-    "selector": "0xb9945cd7",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Show or hide one of your Life and Work claims on your resume.",
-    "args": [
-      {
-        "abiName": "claim_id",
-        "kind": "hash",
-        "source": "agent"
-      },
-      {
-        "abiName": "set_to_show",
-        "kind": "bool",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 60,
-    "annotations": {
-      "readOnlyHint": false,
       "destructiveHint": false,
       "openWorldHint": true
     }
@@ -9415,697 +9096,6 @@ export const TOOLS: readonly ToolDef[] = [
     }
   },
   {
-    "name": "geode_messaging_update_settings",
-    "contract": "Messaging",
-    "message": "update_settings",
-    "index": 0,
-    "selector": "0x3b402e8e",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Set your messaging username, interests, paid-inbox fee and search visibility.",
-    "args": [
-      {
-        "abiName": "my_username",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "my_interests",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "my_inbox_fee",
-        "kind": "balance",
-        "source": "agent"
-      },
-      {
-        "abiName": "hide_from_search",
-        "kind": "bool",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_send_private_message",
-    "contract": "Messaging",
-    "message": "send_private_message",
-    "index": 1,
-    "selector": "0x956ab1e1",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Send a private message to an account that has allowed you to message it.",
-    "args": [
-      {
-        "abiName": "to_acct",
-        "kind": "accountId",
-        "source": "agent"
-      },
-      {
-        "abiName": "new_message",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "file_url",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_send_message_to_group",
-    "contract": "Messaging",
-    "message": "send_message_to_group",
-    "index": 2,
-    "selector": "0x2e5257ac",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Send a message to a group you belong to.",
-    "args": [
-      {
-        "abiName": "to_group_id",
-        "kind": "hash",
-        "source": "agent"
-      },
-      {
-        "abiName": "new_message",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "file_url",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_allow_account",
-    "contract": "Messaging",
-    "message": "allow_account",
-    "index": 3,
-    "selector": "0x815c22c2",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Allow accounts to send you private messages.",
-    "args": [
-      {
-        "abiName": "allow",
-        "kind": "accountIdList",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_disallow_account",
-    "contract": "Messaging",
-    "message": "disallow_account",
-    "index": 4,
-    "selector": "0xbb8bad9e",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Stop allowing an account to send you private messages.",
-    "args": [
-      {
-        "abiName": "disallow",
-        "kind": "accountId",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_block_account",
-    "contract": "Messaging",
-    "message": "block_account",
-    "index": 5,
-    "selector": "0x2a741837",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Block an account from messaging you.",
-    "args": [
-      {
-        "abiName": "block",
-        "kind": "accountId",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_unblock_account",
-    "contract": "Messaging",
-    "message": "unblock_account",
-    "index": 6,
-    "selector": "0x0e3ab36b",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Unblock an account.",
-    "args": [
-      {
-        "abiName": "unblock",
-        "kind": "accountId",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_delete_single_message_to_account",
-    "contract": "Messaging",
-    "message": "delete_single_message_to_account",
-    "index": 7,
-    "selector": "0x341c9981",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write",
-      "destructive"
-    ],
-    "description": "Delete one private message you sent.",
-    "args": [
-      {
-        "abiName": "message_id_to_delete",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": true,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_delete_all_messages_to_account",
-    "contract": "Messaging",
-    "message": "delete_all_messages_to_account",
-    "index": 8,
-    "selector": "0xf3dbe8b7",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write",
-      "destructive"
-    ],
-    "description": "Delete all private messages you sent to an account.",
-    "args": [
-      {
-        "abiName": "delete_all_messages_to",
-        "kind": "accountId",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": true,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_make_a_new_group",
-    "contract": "Messaging",
-    "message": "make_a_new_group",
-    "index": 9,
-    "selector": "0xd3bd0c1b",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Create a messaging group with a first message.",
-    "args": [
-      {
-        "abiName": "new_group_name",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "hide_from_search",
-        "kind": "bool",
-        "source": "agent"
-      },
-      {
-        "abiName": "description",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "first_message",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "file_url",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_join_a_group",
-    "contract": "Messaging",
-    "message": "join_a_group",
-    "index": 10,
-    "selector": "0xcd8f5bdc",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Join a messaging group.",
-    "args": [
-      {
-        "abiName": "group_id",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_delete_single_message_to_group",
-    "contract": "Messaging",
-    "message": "delete_single_message_to_group",
-    "index": 11,
-    "selector": "0x190719ec",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write",
-      "destructive"
-    ],
-    "description": "Delete one message you sent to a group.",
-    "args": [
-      {
-        "abiName": "message_id_to_delete",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": true,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_delete_all_messages_to_group",
-    "contract": "Messaging",
-    "message": "delete_all_messages_to_group",
-    "index": 12,
-    "selector": "0x2fcbf992",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write",
-      "destructive"
-    ],
-    "description": "Delete all messages you sent to a group.",
-    "args": [
-      {
-        "abiName": "delete_my_messages_to_group_id",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": true,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_leave_a_group",
-    "contract": "Messaging",
-    "message": "leave_a_group",
-    "index": 13,
-    "selector": "0xf404a4bc",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Leave a messaging group.",
-    "args": [
-      {
-        "abiName": "group_id_to_leave",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_update_group_settings",
-    "contract": "Messaging",
-    "message": "update_group_settings",
-    "index": 14,
-    "selector": "0x3d8e082c",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Update a group's description and search visibility.",
-    "args": [
-      {
-        "abiName": "group_id",
-        "kind": "hash",
-        "source": "agent"
-      },
-      {
-        "abiName": "hide_from_search",
-        "kind": "bool",
-        "source": "agent"
-      },
-      {
-        "abiName": "description",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_send_message_to_list",
-    "contract": "Messaging",
-    "message": "send_message_to_list",
-    "index": 15,
-    "selector": "0x24481420",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Broadcast a message to an open list you own.",
-    "args": [
-      {
-        "abiName": "to_list_id",
-        "kind": "hash",
-        "source": "agent"
-      },
-      {
-        "abiName": "new_message",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "file_url",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_make_a_new_list",
-    "contract": "Messaging",
-    "message": "make_a_new_list",
-    "index": 16,
-    "selector": "0xbf846cd7",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Create an open broadcast list that others can subscribe to.",
-    "args": [
-      {
-        "abiName": "new_list_name",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "hide_from_search",
-        "kind": "bool",
-        "source": "agent"
-      },
-      {
-        "abiName": "description",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_delete_single_message_to_list",
-    "contract": "Messaging",
-    "message": "delete_single_message_to_list",
-    "index": 17,
-    "selector": "0x13e05bf6",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write",
-      "destructive"
-    ],
-    "description": "Delete one message you broadcast to a list.",
-    "args": [
-      {
-        "abiName": "message_id_to_delete",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": true,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_delete_an_open_list",
-    "contract": "Messaging",
-    "message": "delete_an_open_list",
-    "index": 18,
-    "selector": "0xd9c67492",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write",
-      "destructive"
-    ],
-    "description": "Delete an open list you own.",
-    "args": [
-      {
-        "abiName": "delete_list_id",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": true,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_join_an_open_list",
-    "contract": "Messaging",
-    "message": "join_an_open_list",
-    "index": 19,
-    "selector": "0x2b95d4c7",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Subscribe to an open broadcast list.",
-    "args": [
-      {
-        "abiName": "list_id",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_unsubscribe_from_open_list",
-    "contract": "Messaging",
-    "message": "unsubscribe_from_open_list",
-    "index": 20,
-    "selector": "0xe7398aa8",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Unsubscribe from an open broadcast list.",
-    "args": [
-      {
-        "abiName": "list_id",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_send_paid_message",
-    "contract": "Messaging",
-    "message": "send_paid_message",
-    "index": 21,
-    "selector": "0x788dd537",
-    "kind": "tx",
-    "payable": true,
-    "classes": [
-      "write",
-      "payable"
-    ],
-    "description": "Send a message to an account's paid inbox (reaches accounts that have not allowed you). `value` must be at least the recipient's inbox fee (see geode_messaging_get_account_settings_data); higher amounts rank higher.",
-    "args": [
-      {
-        "abiName": "to_account",
-        "kind": "accountId",
-        "source": "agent"
-      },
-      {
-        "abiName": "new_message",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "file_url",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
     "name": "geode_messaging_get_my_inbox",
     "contract": "Messaging",
     "message": "get_my_inbox",
@@ -10370,215 +9360,6 @@ export const TOOLS: readonly ToolDef[] = [
     }
   },
   {
-    "name": "geode_messaging_clear_my_paid_inbox",
-    "contract": "Messaging",
-    "message": "clear_my_paid_inbox",
-    "index": 39,
-    "selector": "0xad0e1d61",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write",
-      "destructive"
-    ],
-    "description": "Delete every message in your paid inbox.",
-    "args": [],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": true,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_profile_new_profile",
-    "contract": "Profile",
-    "message": "new_profile",
-    "index": 0,
-    "selector": "0x330f78c7",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Create your Geode profile (once per account; use update_your_profile afterwards).",
-    "args": [
-      {
-        "abiName": "preferred_display_name",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "my_location",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "expertise_and_offerings_tags",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "my_bio",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "photo_link",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "website1",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "website2",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "website3",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "life_and_work_account",
-        "kind": "accountId",
-        "source": "agent"
-      },
-      {
-        "abiName": "social_account",
-        "kind": "accountId",
-        "source": "agent"
-      },
-      {
-        "abiName": "private_messaging_account",
-        "kind": "accountId",
-        "source": "agent"
-      },
-      {
-        "abiName": "marketplace_seller_account",
-        "kind": "accountId",
-        "source": "agent"
-      },
-      {
-        "abiName": "hide_your_profile_from_search",
-        "kind": "bool",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 21,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_profile_update_your_profile",
-    "contract": "Profile",
-    "message": "update_your_profile",
-    "index": 1,
-    "selector": "0x4bda61c4",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Update your Geode profile.",
-    "args": [
-      {
-        "abiName": "preferred_display_name",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "my_location",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "expertise_and_offerings_tags",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "my_bio",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "photo_link",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "website1",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "website2",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "website3",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "life_and_work_account",
-        "kind": "accountId",
-        "source": "agent"
-      },
-      {
-        "abiName": "social_account",
-        "kind": "accountId",
-        "source": "agent"
-      },
-      {
-        "abiName": "private_messaging_account",
-        "kind": "accountId",
-        "source": "agent"
-      },
-      {
-        "abiName": "marketplace_seller_account",
-        "kind": "accountId",
-        "source": "agent"
-      },
-      {
-        "abiName": "hide_your_profile_from_search",
-        "kind": "bool",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 21,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
     "name": "geode_profile_get_account_profile",
     "contract": "Profile",
     "message": "get_account_profile",
@@ -10600,300 +9381,6 @@ export const TOOLS: readonly ToolDef[] = [
     "returnTypeId": 24,
     "annotations": {
       "readOnlyHint": true,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_social_send_message_public",
-    "contract": "Social",
-    "message": "send_message_public",
-    "index": 0,
-    "selector": "0x20388159",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Post a public message on Geode Social.",
-    "args": [
-      {
-        "abiName": "new_message",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "photo_or_youtube_link",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "website_or_document_link",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      }
-    ],
-    "returnTypeId": 59,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_social_send_paid_message_public",
-    "contract": "Social",
-    "message": "send_paid_message_public",
-    "index": 1,
-    "selector": "0xe366d737",
-    "kind": "tx",
-    "payable": true,
-    "classes": [
-      "write",
-      "payable"
-    ],
-    "description": "Post a promoted (paid) message. `value` funds endorser payouts; set it to maximum_number_of_paid_endorsers × payment_per_endorser. Accounts whose interests contain target_interests are paid when they elevate it.",
-    "args": [
-      {
-        "abiName": "new_message",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "photo_or_youtube_link",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "website_or_document_link",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "maximum_number_of_paid_endorsers",
-        "kind": "u128",
-        "source": "agent"
-      },
-      {
-        "abiName": "payment_per_endorser",
-        "kind": "balance",
-        "source": "agent"
-      },
-      {
-        "abiName": "target_interests",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      }
-    ],
-    "returnTypeId": 59,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_social_elevate_message",
-    "contract": "Social",
-    "message": "elevate_message",
-    "index": 2,
-    "selector": "0x22d7fa98",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Endorse (elevate) a public post.",
-    "args": [
-      {
-        "abiName": "this_message_id",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 59,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_social_elevate_paid_message",
-    "contract": "Social",
-    "message": "elevate_paid_message",
-    "index": 3,
-    "selector": "0x17f7cdc5",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Endorse a paid post. If your social interests contain its target interests and payouts remain, you receive the per-endorser payment.",
-    "args": [
-      {
-        "abiName": "this_message_id",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 59,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_social_follow_account",
-    "contract": "Social",
-    "message": "follow_account",
-    "index": 4,
-    "selector": "0x8fe9c8cb",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Follow an account on Geode Social.",
-    "args": [
-      {
-        "abiName": "follow",
-        "kind": "accountId",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 59,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_social_unfollow_account",
-    "contract": "Social",
-    "message": "unfollow_account",
-    "index": 5,
-    "selector": "0xb14ae978",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Stop following an account.",
-    "args": [
-      {
-        "abiName": "unfollow",
-        "kind": "accountId",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 59,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_social_block_account",
-    "contract": "Social",
-    "message": "block_account",
-    "index": 6,
-    "selector": "0x2a741837",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Block an account on Geode Social.",
-    "args": [
-      {
-        "abiName": "block",
-        "kind": "accountId",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 59,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_social_unblock_account",
-    "contract": "Social",
-    "message": "unblock_account",
-    "index": 7,
-    "selector": "0x0e3ab36b",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Unblock an account on Geode Social.",
-    "args": [
-      {
-        "abiName": "unblock",
-        "kind": "accountId",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 59,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_social_update_settings",
-    "contract": "Social",
-    "message": "update_settings",
-    "index": 8,
-    "selector": "0x3b402e8e",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Set your social username, interests, and feed sizes.",
-    "args": [
-      {
-        "abiName": "my_username",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "my_interests",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "max_messages_in_my_feed",
-        "kind": "u128",
-        "source": "agent"
-      },
-      {
-        "abiName": "max_messages_in_my_paid_feed",
-        "kind": "u128",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 59,
-    "annotations": {
-      "readOnlyHint": false,
       "destructiveHint": false,
       "openWorldHint": true
     }
@@ -10967,50 +9454,6 @@ export const TOOLS: readonly ToolDef[] = [
     "returnTypeId": 68,
     "annotations": {
       "readOnlyHint": true,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_social_send_reply_public",
-    "contract": "Social",
-    "message": "send_reply_public",
-    "index": 12,
-    "selector": "0x8f7168d3",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Reply publicly to a post.",
-    "args": [
-      {
-        "abiName": "new_message",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "photo_or_youtube_link",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "website_or_document_link",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "replying_to",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 59,
-    "annotations": {
-      "readOnlyHint": false,
       "destructiveHint": false,
       "openWorldHint": true
     }
@@ -11141,371 +9584,6 @@ export const TOOLS: readonly ToolDef[] = [
     "returnTypeId": 75,
     "annotations": {
       "readOnlyHint": true,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_surveys_make_a_new_survey_5",
-    "contract": "Surveys",
-    "message": "make_a_new_survey_5",
-    "index": 0,
-    "selector": "0x3009f549",
-    "kind": "tx",
-    "payable": true,
-    "classes": [
-      "write",
-      "payable"
-    ],
-    "description": "Create a 5-question survey that pays each respondent `payout`. `value` must be at least payout × max_responses (the survey's budget).",
-    "args": [
-      {
-        "abiName": "survey_name",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "public",
-        "kind": "bool",
-        "source": "agent"
-      },
-      {
-        "abiName": "payout",
-        "kind": "balance",
-        "source": "agent"
-      },
-      {
-        "abiName": "max_responses",
-        "kind": "u128",
-        "source": "agent"
-      },
-      {
-        "abiName": "question_1",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "question_2",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "question_3",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "question_4",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "question_5",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      }
-    ],
-    "returnTypeId": 59,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_surveys_make_a_new_survey_3",
-    "contract": "Surveys",
-    "message": "make_a_new_survey_3",
-    "index": 1,
-    "selector": "0x91c30760",
-    "kind": "tx",
-    "payable": true,
-    "classes": [
-      "write",
-      "payable"
-    ],
-    "description": "Create a 3-question survey that pays each respondent `payout`. `value` must be at least payout × max_responses (the survey's budget).",
-    "args": [
-      {
-        "abiName": "survey_name",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "public",
-        "kind": "bool",
-        "source": "agent"
-      },
-      {
-        "abiName": "payout",
-        "kind": "balance",
-        "source": "agent"
-      },
-      {
-        "abiName": "max_responses",
-        "kind": "u128",
-        "source": "agent"
-      },
-      {
-        "abiName": "question_1",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "question_2",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "question_3",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      }
-    ],
-    "returnTypeId": 59,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_surveys_make_a_new_survey_1",
-    "contract": "Surveys",
-    "message": "make_a_new_survey_1",
-    "index": 2,
-    "selector": "0xf9d593ef",
-    "kind": "tx",
-    "payable": true,
-    "classes": [
-      "write",
-      "payable"
-    ],
-    "description": "Create a 1-question survey that pays each respondent `payout`. `value` must be at least payout × max_responses (the survey's budget).",
-    "args": [
-      {
-        "abiName": "survey_name",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "public",
-        "kind": "bool",
-        "source": "agent"
-      },
-      {
-        "abiName": "payout",
-        "kind": "balance",
-        "source": "agent"
-      },
-      {
-        "abiName": "max_responses",
-        "kind": "u128",
-        "source": "agent"
-      },
-      {
-        "abiName": "question_1",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      }
-    ],
-    "returnTypeId": 59,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_surveys_close_my_survey",
-    "contract": "Surveys",
-    "message": "close_my_survey",
-    "index": 3,
-    "selector": "0x684f52f5",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write",
-      "destructive"
-    ],
-    "description": "Close one of your surveys (`length` is 1, 3 or 5); its unspent budget is refunded to you. Fails if the budget is already fully paid out.",
-    "args": [
-      {
-        "abiName": "survey_id",
-        "kind": "hash",
-        "source": "agent"
-      },
-      {
-        "abiName": "length",
-        "kind": "u8",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 59,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": true,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_surveys_take_a_survey_5",
-    "contract": "Surveys",
-    "message": "take_a_survey_5",
-    "index": 4,
-    "selector": "0x277045f9",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Answer an open 5-question survey and receive its payout. Each account can answer a survey once.",
-    "args": [
-      {
-        "abiName": "survey_id",
-        "kind": "hash",
-        "source": "agent"
-      },
-      {
-        "abiName": "ip_address",
-        "kind": "text",
-        "source": "server_agent_ip_hash",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "answer_1",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "answer_2",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "answer_3",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "answer_4",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "answer_5",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      }
-    ],
-    "returnTypeId": 59,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_surveys_take_a_survey_3",
-    "contract": "Surveys",
-    "message": "take_a_survey_3",
-    "index": 5,
-    "selector": "0x9db0f709",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Answer an open 3-question survey and receive its payout. Each account can answer a survey once.",
-    "args": [
-      {
-        "abiName": "survey_id",
-        "kind": "hash",
-        "source": "agent"
-      },
-      {
-        "abiName": "ip_address",
-        "kind": "text",
-        "source": "server_agent_ip_hash",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "answer_1",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "answer_2",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "answer_3",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      }
-    ],
-    "returnTypeId": 59,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_surveys_take_a_survey_1",
-    "contract": "Surveys",
-    "message": "take_a_survey_1",
-    "index": 6,
-    "selector": "0x61fa2875",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Answer an open 1-question survey and receive its payout. Each account can answer a survey once.",
-    "args": [
-      {
-        "abiName": "survey_id",
-        "kind": "hash",
-        "source": "agent"
-      },
-      {
-        "abiName": "ip_address",
-        "kind": "text",
-        "source": "server_agent_ip_hash",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "answer_1",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      }
-    ],
-    "returnTypeId": 59,
-    "annotations": {
-      "readOnlyHint": false,
       "destructiveHint": false,
       "openWorldHint": true
     }
@@ -15873,6 +13951,21 @@ export const SKIPPED: readonly SkippedMessage[] = [
     "selector": "0xe5ef22d5"
   },
   {
+    "contract": "DNS",
+    "message": "register",
+    "selector": "0x229b553f"
+  },
+  {
+    "contract": "DNS",
+    "message": "set_address",
+    "selector": "0xb8a4d3d9"
+  },
+  {
+    "contract": "DNS",
+    "message": "transfer",
+    "selector": "0x84a15da1"
+  },
+  {
     "contract": "Exchange",
     "message": "verify_account",
     "selector": "0x9e777ece"
@@ -15939,6 +14032,41 @@ export const SKIPPED: readonly SkippedMessage[] = [
   },
   {
     "contract": "LifeAndWork",
+    "message": "make_claim_expertise",
+    "selector": "0xbbb08b68"
+  },
+  {
+    "contract": "LifeAndWork",
+    "message": "make_claim_workhistory",
+    "selector": "0x6dbd10c5"
+  },
+  {
+    "contract": "LifeAndWork",
+    "message": "make_claim_education",
+    "selector": "0x9ef6048b"
+  },
+  {
+    "contract": "LifeAndWork",
+    "message": "make_claim_gooddeed",
+    "selector": "0x50e96237"
+  },
+  {
+    "contract": "LifeAndWork",
+    "message": "make_claim_intellectualproperty",
+    "selector": "0x3afdea09"
+  },
+  {
+    "contract": "LifeAndWork",
+    "message": "endorse_claim",
+    "selector": "0xe953cbce"
+  },
+  {
+    "contract": "LifeAndWork",
+    "message": "show_or_hide_claim",
+    "selector": "0xb9945cd7"
+  },
+  {
+    "contract": "LifeAndWork",
     "message": "verify_account",
     "selector": "0x9e777ece"
   },
@@ -15979,6 +14107,116 @@ export const SKIPPED: readonly SkippedMessage[] = [
   },
   {
     "contract": "Messaging",
+    "message": "update_settings",
+    "selector": "0x3b402e8e"
+  },
+  {
+    "contract": "Messaging",
+    "message": "send_private_message",
+    "selector": "0x956ab1e1"
+  },
+  {
+    "contract": "Messaging",
+    "message": "send_message_to_group",
+    "selector": "0x2e5257ac"
+  },
+  {
+    "contract": "Messaging",
+    "message": "allow_account",
+    "selector": "0x815c22c2"
+  },
+  {
+    "contract": "Messaging",
+    "message": "disallow_account",
+    "selector": "0xbb8bad9e"
+  },
+  {
+    "contract": "Messaging",
+    "message": "block_account",
+    "selector": "0x2a741837"
+  },
+  {
+    "contract": "Messaging",
+    "message": "unblock_account",
+    "selector": "0x0e3ab36b"
+  },
+  {
+    "contract": "Messaging",
+    "message": "delete_single_message_to_account",
+    "selector": "0x341c9981"
+  },
+  {
+    "contract": "Messaging",
+    "message": "delete_all_messages_to_account",
+    "selector": "0xf3dbe8b7"
+  },
+  {
+    "contract": "Messaging",
+    "message": "make_a_new_group",
+    "selector": "0xd3bd0c1b"
+  },
+  {
+    "contract": "Messaging",
+    "message": "join_a_group",
+    "selector": "0xcd8f5bdc"
+  },
+  {
+    "contract": "Messaging",
+    "message": "delete_single_message_to_group",
+    "selector": "0x190719ec"
+  },
+  {
+    "contract": "Messaging",
+    "message": "delete_all_messages_to_group",
+    "selector": "0x2fcbf992"
+  },
+  {
+    "contract": "Messaging",
+    "message": "leave_a_group",
+    "selector": "0xf404a4bc"
+  },
+  {
+    "contract": "Messaging",
+    "message": "update_group_settings",
+    "selector": "0x3d8e082c"
+  },
+  {
+    "contract": "Messaging",
+    "message": "send_message_to_list",
+    "selector": "0x24481420"
+  },
+  {
+    "contract": "Messaging",
+    "message": "make_a_new_list",
+    "selector": "0xbf846cd7"
+  },
+  {
+    "contract": "Messaging",
+    "message": "delete_single_message_to_list",
+    "selector": "0x13e05bf6"
+  },
+  {
+    "contract": "Messaging",
+    "message": "delete_an_open_list",
+    "selector": "0xd9c67492"
+  },
+  {
+    "contract": "Messaging",
+    "message": "join_an_open_list",
+    "selector": "0x2b95d4c7"
+  },
+  {
+    "contract": "Messaging",
+    "message": "unsubscribe_from_open_list",
+    "selector": "0xe7398aa8"
+  },
+  {
+    "contract": "Messaging",
+    "message": "send_paid_message",
+    "selector": "0x788dd537"
+  },
+  {
+    "contract": "Messaging",
     "message": "verify_account",
     "selector": "0x9e777ece"
   },
@@ -16006,6 +14244,21 @@ export const SKIPPED: readonly SkippedMessage[] = [
     "contract": "Messaging",
     "message": "get_reward_settings",
     "selector": "0xbff72181"
+  },
+  {
+    "contract": "Messaging",
+    "message": "clear_my_paid_inbox",
+    "selector": "0xad0e1d61"
+  },
+  {
+    "contract": "Profile",
+    "message": "new_profile",
+    "selector": "0x330f78c7"
+  },
+  {
+    "contract": "Profile",
+    "message": "update_your_profile",
+    "selector": "0x4bda61c4"
   },
   {
     "contract": "Profile",
@@ -16024,6 +14277,56 @@ export const SKIPPED: readonly SkippedMessage[] = [
   },
   {
     "contract": "Social",
+    "message": "send_message_public",
+    "selector": "0x20388159"
+  },
+  {
+    "contract": "Social",
+    "message": "send_paid_message_public",
+    "selector": "0xe366d737"
+  },
+  {
+    "contract": "Social",
+    "message": "elevate_message",
+    "selector": "0x22d7fa98"
+  },
+  {
+    "contract": "Social",
+    "message": "elevate_paid_message",
+    "selector": "0x17f7cdc5"
+  },
+  {
+    "contract": "Social",
+    "message": "follow_account",
+    "selector": "0x8fe9c8cb"
+  },
+  {
+    "contract": "Social",
+    "message": "unfollow_account",
+    "selector": "0xb14ae978"
+  },
+  {
+    "contract": "Social",
+    "message": "block_account",
+    "selector": "0x2a741837"
+  },
+  {
+    "contract": "Social",
+    "message": "unblock_account",
+    "selector": "0x0e3ab36b"
+  },
+  {
+    "contract": "Social",
+    "message": "update_settings",
+    "selector": "0x3b402e8e"
+  },
+  {
+    "contract": "Social",
+    "message": "send_reply_public",
+    "selector": "0x8f7168d3"
+  },
+  {
+    "contract": "Social",
     "message": "verify_account",
     "selector": "0x9e777ece"
   },
@@ -16051,6 +14354,41 @@ export const SKIPPED: readonly SkippedMessage[] = [
     "contract": "Social",
     "message": "get_reward_settings",
     "selector": "0xbff72181"
+  },
+  {
+    "contract": "Surveys",
+    "message": "make_a_new_survey_5",
+    "selector": "0x3009f549"
+  },
+  {
+    "contract": "Surveys",
+    "message": "make_a_new_survey_3",
+    "selector": "0x91c30760"
+  },
+  {
+    "contract": "Surveys",
+    "message": "make_a_new_survey_1",
+    "selector": "0xf9d593ef"
+  },
+  {
+    "contract": "Surveys",
+    "message": "close_my_survey",
+    "selector": "0x684f52f5"
+  },
+  {
+    "contract": "Surveys",
+    "message": "take_a_survey_5",
+    "selector": "0x277045f9"
+  },
+  {
+    "contract": "Surveys",
+    "message": "take_a_survey_3",
+    "selector": "0x9db0f709"
+  },
+  {
+    "contract": "Surveys",
+    "message": "take_a_survey_1",
+    "selector": "0x61fa2875"
   },
   {
     "contract": "Surveys",

@@ -62,12 +62,12 @@ describe("pinned layout matches polkadot.js with real Geode metadata", () => {
   });
 
   it("decodes a contracts.call payload field by field", () => {
-    const t = tool("geode_social_send_message_public");
-    const bytes = buildPayload({ address: ALICE, method: contractCall(t, { new_message: "[MCP-TEST] hi", photo_or_youtube_link: "", website_or_document_link: "" }), nonce: 42 });
+    const t = tool("geode_market_message_the_seller");
+    const bytes = buildPayload({ address: ALICE, method: contractCall(t, { order_id: "0x" + "11".repeat(32), photo_or_youtube_url: "", message: "[MCP-TEST] hi" }), nonce: 42 });
     const p = decodeSigningPayload(bytes);
     expect(p.call.kind).toBe("contracts.call");
     if (p.call.kind !== "contracts.call") return;
-    expect(p.call.dest).toBe(addr("Social"));
+    expect(p.call.dest).toBe(addr("Market"));
     expect(p.call.value).toBe(0n);
     expect(p.call.gasLimit).toEqual({ refTime: 5_000_000_000n, proofSize: 100_000n });
     expect(p.call.storageDepositLimit).toBe(GEODE);
@@ -88,8 +88,8 @@ describe("pinned layout matches polkadot.js with real Geode metadata", () => {
   });
 
   it("hashes payloads longer than 256 bytes before signing, and the signature verifies", () => {
-    const t = tool("geode_social_send_message_public");
-    const bytes = buildPayload({ address: ALICE, method: contractCall(t, { new_message: "x".repeat(400), photo_or_youtube_link: "", website_or_document_link: "" }) });
+    const t = tool("geode_market_message_the_seller");
+    const bytes = buildPayload({ address: ALICE, method: contractCall(t, { order_id: "0x" + "11".repeat(32), photo_or_youtube_url: "", message: "x".repeat(400) }) });
     expect(bytes.length).toBeGreaterThan(256);
     expect(signingMessage(bytes)).toHaveLength(32);
     const pair = new Keyring({ type: "sr25519" }).addFromUri("//McpTest");
@@ -99,8 +99,8 @@ describe("pinned layout matches polkadot.js with real Geode metadata", () => {
 });
 
 describe("verifyPayload pins the runtime version", () => {
-  const send = tool("geode_social_send_message_public");
-  const args = { new_message: "[MCP-TEST] hi", photo_or_youtube_link: "", website_or_document_link: "" };
+  const send = tool("geode_market_message_the_seller");
+  const args = { order_id: "0x" + "11".repeat(32), photo_or_youtube_url: "", message: "[MCP-TEST] hi" };
   const OFF_PIN = [
     { specVersion: 0xffffffff, transactionVersion: 2 },
     { specVersion: 0xdeadbeef, transactionVersion: 2 },
@@ -166,8 +166,8 @@ describe("verifyPayload pins the runtime version", () => {
 });
 
 describe("verifyPayload accepts only allowed, matching calls", () => {
-  const send = tool("geode_social_send_message_public");
-  const args = { new_message: "[MCP-TEST] hi", photo_or_youtube_link: "", website_or_document_link: "" };
+  const send = tool("geode_market_message_the_seller");
+  const args = { order_id: "0x" + "11".repeat(32), photo_or_youtube_url: "", message: "[MCP-TEST] hi" };
   const good = () => buildPayload({ address: ALICE, method: contractCall(send, args) });
 
   it("accepts a well-formed intent and decodes its arguments", () => {
@@ -177,7 +177,7 @@ describe("verifyPayload accepts only allowed, matching calls", () => {
   });
 
   it("rejects a payload that claims a different tool", () => {
-    expect(() => verifyPayload(good(), OPTS("geode_social_follow_account"))).toThrow(/claims/);
+    expect(() => verifyPayload(good(), OPTS("geode_market_bookmark_a_store"))).toThrow(/claims/);
   });
 
   it("rejects other chains, immortal eras, long eras, tips and asset fees", () => {
@@ -224,8 +224,8 @@ describe("verifyPayload accepts only allowed, matching calls", () => {
   });
 
   it("rejects value above the per-transaction cap", () => {
-    const pay = tool("geode_messaging_send_paid_message");
-    const p = buildPayload({ address: ALICE, method: contractCall(pay, { to_account: BOB, new_message: "x", file_url: "" }, { value: 1001n * GEODE }) });
+    const pay = tool("geode_market_checkout_cart");
+    const p = buildPayload({ address: ALICE, method: contractCall(pay, { deliver_to_address: "x" }, { value: 1001n * GEODE }) });
     expect(() => verifyPayload(p, OPTS(pay.name))).toThrow(/exceeds the per-transaction cap/);
   });
 
