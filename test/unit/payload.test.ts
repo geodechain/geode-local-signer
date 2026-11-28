@@ -769,3 +769,36 @@ describe("LifeAndWork v2 round-trips", () => {
     }
   });
 });
+
+describe("Surveys v2.1 round-trips", () => {
+  const params = {
+    title: "[MCP-TEST] survey", description: "", link: "", access: "Public", payout: "0.5", max_responses: 2, duration_ms: "86400000", review_window_ms: "0",
+    min_account_age_ms: "0", sealed_key: null, respondent_kind: "ContractsOnly", reviewer: null, min_paid_answers: 0, max_reject_pct: 100,
+  };
+  const choice = { kind: "Choice", prompt: "Pick one", options: ["yes", "no"], scale_max: 0, min: "0", max: "0", schema_hash: null };
+
+  it("create_survey decodes settings and questions strictly", () => {
+    const t = tool("geode_surveysv2_create_survey");
+    const d = decodeContractArgs(t, encodeCall(t, { params, questions: [choice], allowlist: [], invites: [] }, FORMAT), FORMAT) as {
+      params: { respondent_kind: string; payout: { geode: string } };
+      questions: { options: string[]; min: string }[];
+    };
+    expect(d.params.respondent_kind).toBe("ContractsOnly");
+    expect(d.params.payout.geode).toBe("0.5");
+    expect(d.questions[0]!.options).toEqual(["yes", "no"]);
+    expect(d.questions[0]!.min).toBe("0");
+    expect(() => encodeCall(t, { params, questions: Array(11).fill(choice), allowlist: [], invites: [] }, FORMAT)).toThrow(/more than 10 items/);
+    expect(() => encodeCall(t, { params, questions: [{ ...choice, options: Array(9).fill("x") }], allowlist: [], invites: [] }, FORMAT)).toThrow(/more than 8 items/);
+  });
+
+  it("review takes [index, approve, reason] tuples, at most 20", () => {
+    const t = tool("geode_surveysv2_review");
+    const decisions = [[0, true, 0], [1, false, 3]];
+    expect(decodeContractArgs(t, encodeCall(t, { survey: "2", decisions }, FORMAT), FORMAT)).toEqual({ survey: "2", decisions });
+    expect(() => encodeCall(t, { survey: "2", decisions: Array(21).fill([0, true, 0]) }, FORMAT)).toThrow(/more than 20 items/);
+  });
+
+  it("respond is not a tool", () => {
+    expect(TOOLS.find((x) => x.name === "geode_surveysv2_respond")).toBeUndefined();
+  });
+});

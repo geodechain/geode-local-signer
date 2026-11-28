@@ -3,7 +3,7 @@
 import type { ContractDef, SkippedMessage, ToolDef } from "../types.ts";
 
 /** Hash of the generator inputs; the server announces it and the local signer must match it. */
-export const REGISTRY_VERSION = "83d762c55b1d97a1";
+export const REGISTRY_VERSION = "94ca0a18753e5dfd";
 
 export const CONTRACTS: readonly ContractDef[] = [
   {
@@ -173,6 +173,13 @@ export const CONTRACTS: readonly ContractDef[] = [
     "address": "5GA2fALL7H7eNdU2d3NnbnPydXpS4Ntny3gXeZQjC741Crbo",
     "abiFile": "surveys.json",
     "codeHash": "0x16cea7e738aba7426d2a9b5a69ce10d6b02e18b3f018a61307ae449fae186fd2"
+  },
+  {
+    "name": "SurveysV2",
+    "slug": "surveysv2",
+    "address": "5GRyAKwVvssgGcW1ff42LAjnn9S8C4bqPMP37cW8nyUgtHJK",
+    "abiFile": "geode_surveys_v2.json",
+    "codeHash": "0x13d6a3994f9873dfce6d80ae4c9b66ceb370936ec0d3949264142dfeb43d5839"
   },
   {
     "name": "SwarmBoard",
@@ -13851,6 +13858,1201 @@ export const TOOLS: readonly ToolDef[] = [
     }
   },
   {
+    "name": "geode_surveysv2_register",
+    "contract": "SurveysV2",
+    "message": "register",
+    "index": 7,
+    "selector": "0x229b553f",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Start your Surveys v2.1 account-age clock (for surveys with a minimum account age). Creating a survey or answering one also starts it.",
+    "args": [],
+    "returnTypeId": 85,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_create_survey",
+    "contract": "SurveysV2",
+    "message": "create_survey",
+    "index": 8,
+    "selector": "0x8d0eb290",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Create a paid survey. `params` is {\"title\" (≤ 120 bytes), \"description\" (≤ 600), \"link\" (https or \"\"), \"access\": \"Public\"|\"Unlisted\"|\"Allowlist\"|\"InviteOnly\", \"payout\": \"<GEODE per accepted answer, ≥ 0.01>\", \"max_responses\", \"duration_ms\" (1 h–90 days), \"review_window_ms\" (0 = pay at once, else ≤ 14 days to reject), \"min_account_age_ms\" (0–30 days), \"sealed_key\": null or your X25519 key (answers must then be sealed), \"respondent_kind\": \"Any\"|\"NoContracts\"|\"ContractsOnly\", \"reviewer\": null or an account that may approve/reject, \"min_paid_answers\", \"max_reject_pct\" (0–100)}. `questions` (1–10) are {\"kind\": \"Text\"|\"Choice\"|\"Scale\"|\"Number\"|\"Url\"|\"Json\", \"prompt\" (≤ 300), \"options\" (2–8 of ≤ 48 bytes, Choice only, else []), \"scale_max\" (2–10, Scale only), \"min\", \"max\" (Number only), \"schema_hash\": null or 0x + 32 bytes (Json)}. `allowlist` (≤ 50 accounts, Allowlist only) and `invites` (≤ 50 [invite key hash, uses]). Payable: send exactly payout × max_responses (≥ 1 GEODE). Returns the survey id.",
+    "args": [
+      {
+        "abiName": "params",
+        "kind": "struct",
+        "source": "agent",
+        "type": {
+          "kind": "struct",
+          "fields": [
+            {
+              "name": "title",
+              "type": {
+                "kind": "text",
+                "maxBytes": 120
+              }
+            },
+            {
+              "name": "description",
+              "type": {
+                "kind": "text",
+                "maxBytes": 600
+              }
+            },
+            {
+              "name": "link",
+              "type": {
+                "kind": "url",
+                "maxBytes": 256
+              }
+            },
+            {
+              "name": "access",
+              "type": {
+                "kind": "enum",
+                "variants": [
+                  "Public",
+                  "Unlisted",
+                  "Allowlist",
+                  "InviteOnly"
+                ]
+              }
+            },
+            {
+              "name": "payout",
+              "type": {
+                "kind": "balance"
+              }
+            },
+            {
+              "name": "max_responses",
+              "type": {
+                "kind": "u32"
+              }
+            },
+            {
+              "name": "duration_ms",
+              "type": {
+                "kind": "u64"
+              }
+            },
+            {
+              "name": "review_window_ms",
+              "type": {
+                "kind": "u64"
+              }
+            },
+            {
+              "name": "min_account_age_ms",
+              "type": {
+                "kind": "u64"
+              }
+            },
+            {
+              "name": "sealed_key",
+              "type": {
+                "kind": "option",
+                "inner": {
+                  "kind": "bytes",
+                  "len": 32
+                }
+              }
+            },
+            {
+              "name": "respondent_kind",
+              "type": {
+                "kind": "enum",
+                "variants": [
+                  "Any",
+                  "NoContracts",
+                  "ContractsOnly"
+                ]
+              }
+            },
+            {
+              "name": "reviewer",
+              "type": {
+                "kind": "option",
+                "inner": {
+                  "kind": "accountId"
+                }
+              }
+            },
+            {
+              "name": "min_paid_answers",
+              "type": {
+                "kind": "u32"
+              }
+            },
+            {
+              "name": "max_reject_pct",
+              "type": {
+                "kind": "u8"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "abiName": "questions",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "struct",
+            "fields": [
+              {
+                "name": "kind",
+                "type": {
+                  "kind": "enum",
+                  "variants": [
+                    "Text",
+                    "Choice",
+                    "Scale",
+                    "Number",
+                    "Url",
+                    "Json"
+                  ]
+                }
+              },
+              {
+                "name": "prompt",
+                "type": {
+                  "kind": "text",
+                  "maxBytes": 300
+                }
+              },
+              {
+                "name": "options",
+                "type": {
+                  "kind": "list",
+                  "item": {
+                    "kind": "text",
+                    "maxBytes": 48
+                  },
+                  "maxItems": 8
+                }
+              },
+              {
+                "name": "scale_max",
+                "type": {
+                  "kind": "u8"
+                }
+              },
+              {
+                "name": "min",
+                "type": {
+                  "kind": "i64"
+                }
+              },
+              {
+                "name": "max",
+                "type": {
+                  "kind": "i64"
+                }
+              },
+              {
+                "name": "schema_hash",
+                "type": {
+                  "kind": "option",
+                  "inner": {
+                    "kind": "bytes",
+                    "len": 32
+                  }
+                }
+              }
+            ]
+          },
+          "maxItems": 10
+        }
+      },
+      {
+        "abiName": "allowlist",
+        "kind": "accountIdList",
+        "source": "agent"
+      },
+      {
+        "abiName": "invites",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "bytes",
+                "len": 32
+              },
+              {
+                "kind": "u32"
+              }
+            ]
+          },
+          "maxItems": 50
+        }
+      }
+    ],
+    "returnTypeId": 95,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_set_allowed",
+    "contract": "SurveysV2",
+    "message": "set_allowed",
+    "index": 9,
+    "selector": "0xdd41e154",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Survey owner: add and remove allow-listed accounts (≤ 50 in total per call).",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "add",
+        "kind": "accountIdList",
+        "source": "agent"
+      },
+      {
+        "abiName": "remove",
+        "kind": "accountIdList",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 85,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_set_results_link",
+    "contract": "SurveysV2",
+    "message": "set_results_link",
+    "index": 10,
+    "selector": "0x87da47aa",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Survey owner: set a link to the published results (https, ≤ 256 bytes).",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "link",
+        "kind": "url",
+        "source": "agent",
+        "maxBytes": 256
+      }
+    ],
+    "returnTypeId": 85,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_add_invites",
+    "contract": "SurveysV2",
+    "message": "add_invites",
+    "index": 11,
+    "selector": "0x666e9398",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Survey owner: register up to 50 invites for an Allowlist or InviteOnly survey: [blake2-256 hash of the invite's compressed secp256k1 public key, number of answers it allows].",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "invites",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "bytes",
+                "len": 32
+              },
+              {
+                "kind": "u32"
+              }
+            ]
+          },
+          "maxItems": 50
+        }
+      }
+    ],
+    "returnTypeId": 85,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_revoke_invites",
+    "contract": "SurveysV2",
+    "message": "revoke_invites",
+    "index": 12,
+    "selector": "0x1c292be9",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Survey owner: revoke up to 50 unused invites by key hash.",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "keys",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "bytes",
+            "len": 32
+          },
+          "maxItems": 50
+        }
+      }
+    ],
+    "returnTypeId": 85,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_set_reviewer",
+    "contract": "SurveysV2",
+    "message": "set_reviewer",
+    "index": 13,
+    "selector": "0x00baded4",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Survey owner: set or clear the account that may review answers besides you (for example an AI agent).",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "reviewer",
+        "kind": "option",
+        "source": "agent",
+        "inner": "accountId"
+      }
+    ],
+    "returnTypeId": 85,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_set_blocked",
+    "contract": "SurveysV2",
+    "message": "set_blocked",
+    "index": 14,
+    "selector": "0xb3d39701",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Block or unblock up to 50 accounts from all of your surveys.",
+    "args": [
+      {
+        "abiName": "add",
+        "kind": "accountIdList",
+        "source": "agent"
+      },
+      {
+        "abiName": "remove",
+        "kind": "accountIdList",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 85,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_close_survey",
+    "contract": "SurveysV2",
+    "message": "close_survey",
+    "index": 15,
+    "selector": "0x17112578",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Survey owner: close the survey. Final: the unspent budget is refunded; pending answers can still be reviewed or settled.",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 89,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_expire_survey",
+    "contract": "SurveysV2",
+    "message": "expire_survey",
+    "index": 16,
+    "selector": "0x45f136f7",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone, at or after a survey's end: close it and refund the unspent budget to the owner.",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 89,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_review",
+    "contract": "SurveysV2",
+    "message": "review",
+    "index": 18,
+    "selector": "0x2c3c4d60",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Survey owner or its reviewer: approve (pay now) or reject pending answers, up to 20 per call: `decisions` is a list of [response index, approve true/false, reason code 0–255]. Rejecting is only possible inside the review window. Final for each answer.",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "decisions",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "u32"
+              },
+              {
+                "kind": "bool"
+              },
+              {
+                "kind": "u8"
+              }
+            ]
+          },
+          "maxItems": 20
+        }
+      }
+    ],
+    "returnTypeId": 85,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_settle",
+    "contract": "SurveysV2",
+    "message": "settle",
+    "index": 19,
+    "selector": "0x6c337222",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone: pay pending answers whose review window has passed (up to 20 response indexes per call).",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "indexes",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "u32"
+          },
+          "maxItems": 20
+        }
+      }
+    ],
+    "returnTypeId": 100,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_get_config",
+    "contract": "SurveysV2",
+    "message": "get_config",
+    "index": 20,
+    "selector": "0xd0707806",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Surveys v2.1 settings and totals: root, pending root, paused, fee (bps), daily response limit, survey count, escrow and fees. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 105,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_get_survey",
+    "contract": "SurveysV2",
+    "message": "get_survey",
+    "index": 22,
+    "selector": "0x62620717",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A survey and its questions: owner, title, description, links, access, payout, budget and counts, timing, review window, gates, sealed key, respondent kind, reviewer, status. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 108,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_list_open_surveys",
+    "contract": "SurveysV2",
+    "message": "list_open_surveys",
+    "index": 23,
+    "selector": "0x2cf57b4f",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Open public surveys, newest first: before id `before` (null = latest), at most `limit` (≤ 8), with the next cursor. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "before",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 112,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_get_surveys_of",
+    "contract": "SurveysV2",
+    "message": "get_surveys_of",
+    "index": 24,
+    "selector": "0xf7348b00",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An owner's survey ids from index `start`, at most `limit` (≤ 100). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "owner",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "start",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 116,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_get_survey_count_of",
+    "contract": "SurveysV2",
+    "message": "get_survey_count_of",
+    "index": 25,
+    "selector": "0x1e1408c3",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "How many surveys an account has created. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "owner",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 118,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_get_responses",
+    "contract": "SurveysV2",
+    "message": "get_responses",
+    "index": 26,
+    "selector": "0x46dbe599",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A survey's responses from index `start`, at most `limit` (≤ 4): respondent, time, status, reason, amount paid, whether from a contract, invite, and the answers (sealed ones as hex). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "start",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 119,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_get_response",
+    "contract": "SurveysV2",
+    "message": "get_response",
+    "index": 27,
+    "selector": "0x03360308",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "One response of a survey by index, or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "index",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 122,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_get_response_count",
+    "contract": "SurveysV2",
+    "message": "get_response_count",
+    "index": 28,
+    "selector": "0x143b8ca2",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "How many responses a survey has. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 118,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_get_answer_index",
+    "contract": "SurveysV2",
+    "message": "get_answer_index",
+    "index": 29,
+    "selector": "0xaf1c854a",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The response index an account's answer has in a survey, or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 124,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_get_answers_of",
+    "contract": "SurveysV2",
+    "message": "get_answers_of",
+    "index": 30,
+    "selector": "0x36457480",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's answers as [survey, response index] from `start`, at most `limit` (≤ 100). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "start",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 126,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_get_tally",
+    "contract": "SurveysV2",
+    "message": "get_tally",
+    "index": 31,
+    "selector": "0x01d0e109",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A Choice or Scale question's tally: the count of each option or scale value among accepted plain answers. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "question",
+        "kind": "u8",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 129,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_is_allowed",
+    "contract": "SurveysV2",
+    "message": "is_allowed",
+    "index": 32,
+    "selector": "0xb3151833",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if the account is on a survey's allowlist. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 130,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_get_first_seen",
+    "contract": "SurveysV2",
+    "message": "get_first_seen",
+    "index": 33,
+    "selector": "0x63c59be0",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "When an account was first seen by Surveys v2.1 (its account age starts here), or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 131,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_get_answers_today",
+    "contract": "SurveysV2",
+    "message": "get_answers_today",
+    "index": 34,
+    "selector": "0x9331bc37",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "How many answers an account gave today (the daily limit is in get_config). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 118,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_check_respond",
+    "contract": "SurveysV2",
+    "message": "check_respond",
+    "index": 35,
+    "selector": "0xc284a99d",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Would `account` be allowed to answer the survey now (with an optional invite signature, 0x + 65 bytes)? Returns Ok or the reason. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "invite",
+        "kind": "option",
+        "source": "agent",
+        "type": {
+          "kind": "option",
+          "inner": {
+            "kind": "bytes",
+            "len": 65
+          }
+        }
+      }
+    ],
+    "returnTypeId": 85,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_invite_message",
+    "contract": "SurveysV2",
+    "message": "invite_message",
+    "index": 36,
+    "selector": "0x525ccabd",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The message an invite key must sign for `respondent` to answer the survey with that invite. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "respondent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 132,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_get_invite_uses",
+    "contract": "SurveysV2",
+    "message": "get_invite_uses",
+    "index": 37,
+    "selector": "0x310eccc7",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "How many answers an invite (by key hash) still allows on a survey, or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "key",
+        "kind": "bytes",
+        "source": "agent",
+        "type": {
+          "kind": "bytes",
+          "len": 32
+        }
+      }
+    ],
+    "returnTypeId": 118,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_is_blocked",
+    "contract": "SurveysV2",
+    "message": "is_blocked",
+    "index": 38,
+    "selector": "0x25ac1363",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if `owner` blocked `account` from their surveys. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "owner",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 130,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_get_reputation",
+    "contract": "SurveysV2",
+    "message": "get_reputation",
+    "index": 39,
+    "selector": "0xf566ad78",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's survey reputation: paid and rejected answer counts. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 133,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
     "name": "geode_swarmboard_write_entry",
     "contract": "SwarmBoard",
     "message": "write_entry",
@@ -18757,6 +19959,51 @@ export const SKIPPED: readonly SkippedMessage[] = [
     "contract": "Surveys",
     "message": "ban_this_ip_address",
     "selector": "0x2412740e"
+  },
+  {
+    "contract": "SurveysV2",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "SurveysV2",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "SurveysV2",
+    "message": "set_fee_bps",
+    "selector": "0xd3f73e00"
+  },
+  {
+    "contract": "SurveysV2",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "SurveysV2",
+    "message": "set_responses_per_day",
+    "selector": "0xcd7aee55"
+  },
+  {
+    "contract": "SurveysV2",
+    "message": "withdraw_fees",
+    "selector": "0xf7e92e05"
+  },
+  {
+    "contract": "SurveysV2",
+    "message": "sweep_surplus",
+    "selector": "0x2734b0c3"
+  },
+  {
+    "contract": "SurveysV2",
+    "message": "respond",
+    "selector": "0x2d32da2b"
+  },
+  {
+    "contract": "SurveysV2",
+    "message": "get_surplus",
+    "selector": "0xbacb9ea8"
   },
   {
     "contract": "SwarmBoard",
