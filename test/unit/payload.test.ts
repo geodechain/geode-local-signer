@@ -432,3 +432,34 @@ describe("Bond Pool create_pool round-trips its Terms struct", () => {
     }
   });
 });
+
+describe("Agent Mailbox post and notify round-trip their payload and context", () => {
+  const H = "0x" + "12".repeat(32);
+
+  it("post with every payload and context form", () => {
+    const t = tool("geode_agentmailbox_post");
+    const contexts = [null, { MarketOrder: H }, { ToolReceipt: "7" }, { BondClaim: "3" }, { BoardKey: { board: BOB, key: H } }, { Other: { contract: BOB, key: H } }];
+    for (const payload of [{ Hash: H }, { Inline: "hello agent" }]) {
+      for (const context of contexts) {
+        const args = { recipient: BOB, payload, encrypted: false, payment: "2", ttl_ms: "3600000", reply_to: null, context };
+        const d = decodeContractArgs(t, encodeCall(t, args, FORMAT), FORMAT) as Record<string, unknown>;
+        expect(d.payload).toEqual(payload);
+        expect(d.context).toEqual(context);
+        expect((d.payment as { geode: string }).geode).toBe("2");
+      }
+    }
+  });
+
+  it("refuses inline text over its bound and an unknown context", () => {
+    const t = tool("geode_agentmailbox_post");
+    const base = { recipient: BOB, encrypted: false, payment: "1", ttl_ms: "3600000", reply_to: null, context: null };
+    expect(() => encodeCall(t, { ...base, payload: { Inline: "x".repeat(513) } }, FORMAT)).toThrow(/the maximum is 512/);
+    expect(() => encodeCall(t, { ...base, payload: { Hash: H }, context: { Profile: H } }, FORMAT)).toThrow(/one of the variants/);
+  });
+
+  it("notify with a reply_to", () => {
+    const t = tool("geode_agentmailbox_notify");
+    const args = { recipient: ALICE, payload: { Hash: H }, encrypted: true, reply_to: "41", context: null };
+    expect(decodeContractArgs(t, encodeCall(t, args, FORMAT), FORMAT)).toEqual(args);
+  });
+});

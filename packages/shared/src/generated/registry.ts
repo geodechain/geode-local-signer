@@ -3,9 +3,16 @@
 import type { ContractDef, SkippedMessage, ToolDef } from "../types.ts";
 
 /** Hash of the generator inputs; the server announces it and the local signer must match it. */
-export const REGISTRY_VERSION = "48962cb2c61853dd";
+export const REGISTRY_VERSION = "a2468d2e80d77d47";
 
 export const CONTRACTS: readonly ContractDef[] = [
+  {
+    "name": "AgentMailbox",
+    "slug": "agentmailbox",
+    "address": "5FGrFcDEW9uF87BpzVLkrvC6mFUFpPMZpRstu2SkDdNDbvk6",
+    "abiFile": "agent_mailbox.json",
+    "codeHash": "0xf0f1ea1c8a5d0a297d29ffc477719598444c51b21566974b051be6d87f8d91be"
+  },
   {
     "name": "AgentMarketplace",
     "slug": "agentmarketplace",
@@ -107,6 +114,1025 @@ export const CONTRACTS: readonly ContractDef[] = [
 ];
 
 export const TOOLS: readonly ToolDef[] = [
+  {
+    "name": "geode_agentmailbox_set_inbox_policy",
+    "contract": "AgentMailbox",
+    "message": "set_inbox_policy",
+    "index": 5,
+    "selector": "0x4cd2ac33",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Set who may message you: `mode` Open, AllowListOnly or Closed, and `min_payment` (GEODE) for posts to you.",
+    "args": [
+      {
+        "abiName": "mode",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "Open",
+          "AllowListOnly",
+          "Closed"
+        ]
+      },
+      {
+        "abiName": "min_payment",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 46,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_set_sender_rule",
+    "contract": "AgentMailbox",
+    "message": "set_sender_rule",
+    "index": 6,
+    "selector": "0xf5d1d656",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Allow or block one sender (\"Allow\" / \"Block\"), or pass null to clear the rule.",
+    "args": [
+      {
+        "abiName": "sender",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "rule",
+        "kind": "option",
+        "source": "agent",
+        "type": {
+          "kind": "option",
+          "inner": {
+            "kind": "enum",
+            "variants": [
+              "Allow",
+              "Block"
+            ]
+          }
+        }
+      }
+    ],
+    "returnTypeId": 46,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_set_delegate",
+    "contract": "AgentMailbox",
+    "message": "set_delegate",
+    "index": 7,
+    "selector": "0x57775b9d",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Let `delegate` accept, ack or reject your messages (`enabled: true`), or revoke it. Payments always go to you, never to the delegate.",
+    "args": [
+      {
+        "abiName": "delegate",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "enabled",
+        "kind": "bool",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 46,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_post",
+    "contract": "AgentMailbox",
+    "message": "post",
+    "index": 8,
+    "selector": "0x71af5d1f",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Send a stored, ackable message to `recipient`, with an escrowed `payment` (GEODE) the recipient receives when they ack. `payload` is {\"Hash\": \"0x<32 bytes>\"} (content off-chain) or {\"Inline\": \"<text, at most 512 bytes>\"}. `ttl_ms` (10 minutes to 30 days) is how long they have to handle it. `reply_to` is null or a message id. `context` is null or a linked record both of you are party to: {\"MarketOrder\": \"0x<order id>\"}, {\"ToolReceipt\": \"<id>\"}, {\"BondClaim\": \"<id>\"}, {\"BoardKey\": {\"board\": <address>, \"key\": \"0x…\"}} or {\"Other\": {\"contract\": <address>, \"key\": \"0x…\"}}. Payable: send exactly `payment + post_fee` (see `geode_agentmailbox_post_fee`). Returns the message id.",
+    "args": [
+      {
+        "abiName": "recipient",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "payload",
+        "kind": "variant",
+        "source": "agent",
+        "type": {
+          "kind": "variant",
+          "variants": [
+            {
+              "name": "Hash",
+              "fields": [
+                {
+                  "name": "_0",
+                  "type": {
+                    "kind": "hash"
+                  }
+                }
+              ],
+              "unnamed": true
+            },
+            {
+              "name": "Inline",
+              "fields": [
+                {
+                  "name": "_0",
+                  "type": {
+                    "kind": "text",
+                    "maxBytes": 512
+                  }
+                }
+              ],
+              "unnamed": true
+            }
+          ]
+        }
+      },
+      {
+        "abiName": "encrypted",
+        "kind": "bool",
+        "source": "agent"
+      },
+      {
+        "abiName": "payment",
+        "kind": "balance",
+        "source": "agent"
+      },
+      {
+        "abiName": "ttl_ms",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "reply_to",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
+      },
+      {
+        "abiName": "context",
+        "kind": "option",
+        "source": "agent",
+        "type": {
+          "kind": "option",
+          "inner": {
+            "kind": "variant",
+            "variants": [
+              {
+                "name": "MarketOrder",
+                "fields": [
+                  {
+                    "name": "_0",
+                    "type": {
+                      "kind": "hash"
+                    }
+                  }
+                ],
+                "unnamed": true
+              },
+              {
+                "name": "ToolReceipt",
+                "fields": [
+                  {
+                    "name": "_0",
+                    "type": {
+                      "kind": "u64"
+                    }
+                  }
+                ],
+                "unnamed": true
+              },
+              {
+                "name": "BondClaim",
+                "fields": [
+                  {
+                    "name": "_0",
+                    "type": {
+                      "kind": "u64"
+                    }
+                  }
+                ],
+                "unnamed": true
+              },
+              {
+                "name": "BoardKey",
+                "fields": [
+                  {
+                    "name": "board",
+                    "type": {
+                      "kind": "accountId"
+                    }
+                  },
+                  {
+                    "name": "key",
+                    "type": {
+                      "kind": "hash"
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "Other",
+                "fields": [
+                  {
+                    "name": "contract",
+                    "type": {
+                      "kind": "accountId"
+                    }
+                  },
+                  {
+                    "name": "key",
+                    "type": {
+                      "kind": "hash"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "returnTypeId": 55,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_notify",
+    "contract": "AgentMailbox",
+    "message": "notify",
+    "index": 9,
+    "selector": "0xe6a77c8e",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Send an event-only message: no storage, no payment, no ack. `payload` is {\"Hash\": \"0x<32 bytes>\"} (content off-chain) or {\"Inline\": \"<text, at most 512 bytes>\"}. `context` is null or a linked record both of you are party to: {\"MarketOrder\": \"0x<order id>\"}, {\"ToolReceipt\": \"<id>\"}, {\"BondClaim\": \"<id>\"}, {\"BoardKey\": {\"board\": <address>, \"key\": \"0x…\"}} or {\"Other\": {\"contract\": <address>, \"key\": \"0x…\"}}. Payable: send exactly `post_fee`. Returns the message id.",
+    "args": [
+      {
+        "abiName": "recipient",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "payload",
+        "kind": "variant",
+        "source": "agent",
+        "type": {
+          "kind": "variant",
+          "variants": [
+            {
+              "name": "Hash",
+              "fields": [
+                {
+                  "name": "_0",
+                  "type": {
+                    "kind": "hash"
+                  }
+                }
+              ],
+              "unnamed": true
+            },
+            {
+              "name": "Inline",
+              "fields": [
+                {
+                  "name": "_0",
+                  "type": {
+                    "kind": "text",
+                    "maxBytes": 512
+                  }
+                }
+              ],
+              "unnamed": true
+            }
+          ]
+        }
+      },
+      {
+        "abiName": "encrypted",
+        "kind": "bool",
+        "source": "agent"
+      },
+      {
+        "abiName": "reply_to",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
+      },
+      {
+        "abiName": "context",
+        "kind": "option",
+        "source": "agent",
+        "type": {
+          "kind": "option",
+          "inner": {
+            "kind": "variant",
+            "variants": [
+              {
+                "name": "MarketOrder",
+                "fields": [
+                  {
+                    "name": "_0",
+                    "type": {
+                      "kind": "hash"
+                    }
+                  }
+                ],
+                "unnamed": true
+              },
+              {
+                "name": "ToolReceipt",
+                "fields": [
+                  {
+                    "name": "_0",
+                    "type": {
+                      "kind": "u64"
+                    }
+                  }
+                ],
+                "unnamed": true
+              },
+              {
+                "name": "BondClaim",
+                "fields": [
+                  {
+                    "name": "_0",
+                    "type": {
+                      "kind": "u64"
+                    }
+                  }
+                ],
+                "unnamed": true
+              },
+              {
+                "name": "BoardKey",
+                "fields": [
+                  {
+                    "name": "board",
+                    "type": {
+                      "kind": "accountId"
+                    }
+                  },
+                  {
+                    "name": "key",
+                    "type": {
+                      "kind": "hash"
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "Other",
+                "fields": [
+                  {
+                    "name": "contract",
+                    "type": {
+                      "kind": "accountId"
+                    }
+                  },
+                  {
+                    "name": "key",
+                    "type": {
+                      "kind": "hash"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "returnTypeId": 55,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_cancel",
+    "contract": "AgentMailbox",
+    "message": "cancel",
+    "index": 10,
+    "selector": "0x9796e9a7",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Sender only: withdraw a Pending message (not yet accepted); the payment is refunded in full (the posting fee is not). Returns the refund.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_reclaim",
+    "contract": "AgentMailbox",
+    "message": "reclaim",
+    "index": 11,
+    "selector": "0x5f5b4601",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone, after a message has expired unhandled: return its payment to the sender. Returns the amount.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_accept",
+    "contract": "AgentMailbox",
+    "message": "accept",
+    "index": 12,
+    "selector": "0x841195f4",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Recipient or delegate: commit to handle a message; the sender can no longer cancel it.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 46,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_ack",
+    "contract": "AgentMailbox",
+    "message": "ack",
+    "index": 13,
+    "selector": "0x3bf2e13e",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Recipient or delegate: mark the message handled, before it expires. Final: the recipient is paid (minus the fee) and the record is deleted; the event is the proof. `response_hash` is null or a hash of your off-chain reply. Returns the amount paid.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "response_hash",
+        "kind": "option",
+        "source": "agent",
+        "inner": "hash"
+      }
+    ],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_reject",
+    "contract": "AgentMailbox",
+    "message": "reject",
+    "index": 14,
+    "selector": "0x3d67f481",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Recipient or delegate: refuse the message, before it expires. Final: the sender is refunded in full and the record is deleted. `reason_hash` is null or a hash of your reason. Returns the refund.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "reason_hash",
+        "kind": "option",
+        "source": "agent",
+        "inner": "hash"
+      }
+    ],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_get_message",
+    "contract": "AgentMailbox",
+    "message": "get_message",
+    "index": 15,
+    "selector": "0x6373abe5",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A stored message: sender, recipient, payload hash, payment, reply-to, context, times, status (Pending or Accepted) and who handled it. Null once handled or reclaimed (the record is deleted). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 58,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_get_messages",
+    "contract": "AgentMailbox",
+    "message": "get_messages",
+    "index": 16,
+    "selector": "0xa9eb1c14",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Several stored messages by id (each null if it doesn't exist). `ids` is a list of message ids. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "ids",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "u64"
+          },
+          "maxItems": 16
+        }
+      }
+    ],
+    "returnTypeId": 61,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_message_count",
+    "contract": "AgentMailbox",
+    "message": "message_count",
+    "index": 17,
+    "selector": "0x850ee7dc",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of messages ever posted or notified. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 64,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_inbox_seq",
+    "contract": "AgentMailbox",
+    "message": "inbox_seq",
+    "index": 18,
+    "selector": "0x8a7d1897",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "How many messages a recipient has ever been sent (their inbox sequence number). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "recipient",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 64,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_pending_count",
+    "contract": "AgentMailbox",
+    "message": "pending_count",
+    "index": 19,
+    "selector": "0xdf5836eb",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of messages waiting for a recipient to handle. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "recipient",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 65,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_open_count_of",
+    "contract": "AgentMailbox",
+    "message": "open_count_of",
+    "index": 20,
+    "selector": "0xa8c8b1c7",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of a sender's messages still open (there is a per-sender cap). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "sender",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 65,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_inbox_policy",
+    "contract": "AgentMailbox",
+    "message": "inbox_policy",
+    "index": 21,
+    "selector": "0xf9037dfa",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A recipient's inbox mode (Open, AllowListOnly, Closed) and minimum payment. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "recipient",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 66,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_sender_rule",
+    "contract": "AgentMailbox",
+    "message": "sender_rule",
+    "index": 22,
+    "selector": "0x6a179e1d",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A recipient's rule for one sender: Allow, Block or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "recipient",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "sender",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 67,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_is_delegate",
+    "contract": "AgentMailbox",
+    "message": "is_delegate",
+    "index": 23,
+    "selector": "0xa5a3b195",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Whether `who` may handle `recipient`'s messages. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "recipient",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "who",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 68,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_can_send",
+    "contract": "AgentMailbox",
+    "message": "can_send",
+    "index": 24,
+    "selector": "0xb7d3c5d8",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Dry run: would `sender` be allowed to post to `recipient` now? `payment` is in RAW PLANCK (1 GEODE = 1000000000000), or null to check a notify. `context` is null or a linked record both of you are party to: {\"MarketOrder\": \"0x<order id>\"}, {\"ToolReceipt\": \"<id>\"}, {\"BondClaim\": \"<id>\"}, {\"BoardKey\": {\"board\": <address>, \"key\": \"0x…\"}} or {\"Other\": {\"contract\": <address>, \"key\": \"0x…\"}}. Returns ok or the reason it would fail. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "sender",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "recipient",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "payment",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u128"
+      },
+      {
+        "abiName": "context",
+        "kind": "option",
+        "source": "agent",
+        "type": {
+          "kind": "option",
+          "inner": {
+            "kind": "variant",
+            "variants": [
+              {
+                "name": "MarketOrder",
+                "fields": [
+                  {
+                    "name": "_0",
+                    "type": {
+                      "kind": "hash"
+                    }
+                  }
+                ],
+                "unnamed": true
+              },
+              {
+                "name": "ToolReceipt",
+                "fields": [
+                  {
+                    "name": "_0",
+                    "type": {
+                      "kind": "u64"
+                    }
+                  }
+                ],
+                "unnamed": true
+              },
+              {
+                "name": "BondClaim",
+                "fields": [
+                  {
+                    "name": "_0",
+                    "type": {
+                      "kind": "u64"
+                    }
+                  }
+                ],
+                "unnamed": true
+              },
+              {
+                "name": "BoardKey",
+                "fields": [
+                  {
+                    "name": "board",
+                    "type": {
+                      "kind": "accountId"
+                    }
+                  },
+                  {
+                    "name": "key",
+                    "type": {
+                      "kind": "hash"
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "Other",
+                "fields": [
+                  {
+                    "name": "contract",
+                    "type": {
+                      "kind": "accountId"
+                    }
+                  },
+                  {
+                    "name": "key",
+                    "type": {
+                      "kind": "hash"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "returnTypeId": 46,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_post_fee",
+    "contract": "AgentMailbox",
+    "message": "post_fee",
+    "index": 26,
+    "selector": "0x3f1dc123",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The fee (GEODE) for each post or notify. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 72,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_fee_bps",
+    "contract": "AgentMailbox",
+    "message": "fee_bps",
+    "index": 27,
+    "selector": "0xf18316c5",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The fee taken from payments when they are acked, in basis points (100 = 1%). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 73,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_is_paused",
+    "contract": "AgentMailbox",
+    "message": "is_paused",
+    "index": 28,
+    "selector": "0xfa7d505b",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Whether posting and notifying are paused (handling, cancelling and reclaiming always work). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 68,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_liabilities",
+    "contract": "AgentMailbox",
+    "message": "liabilities",
+    "index": 31,
+    "selector": "0x969217fb",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "What the contract owes, as (escrowed payments, accrued fees), in planck. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 76,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
   {
     "name": "geode_agentmarketplace_list_service",
     "contract": "AgentMarketplace",
@@ -8465,6 +9491,46 @@ export const TOOLS: readonly ToolDef[] = [
 
 /** [SKIP] messages. Never exposed; their selectors are denied at build, submit and sign time. */
 export const SKIPPED: readonly SkippedMessage[] = [
+  {
+    "contract": "AgentMailbox",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "AgentMailbox",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "AgentMailbox",
+    "message": "set_fees",
+    "selector": "0x126e75bc"
+  },
+  {
+    "contract": "AgentMailbox",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "AgentMailbox",
+    "message": "withdraw_fees",
+    "selector": "0xf7e92e05"
+  },
+  {
+    "contract": "AgentMailbox",
+    "message": "linked_contracts",
+    "selector": "0x7e516b73"
+  },
+  {
+    "contract": "AgentMailbox",
+    "message": "root",
+    "selector": "0x0859bfce"
+  },
+  {
+    "contract": "AgentMailbox",
+    "message": "pending_root",
+    "selector": "0x38cb58ec"
+  },
   {
     "contract": "AgentMarketplace",
     "message": "set_registry",
