@@ -3,7 +3,7 @@
 import type { ContractDef, SkippedMessage, ToolDef } from "../types.ts";
 
 /** Hash of the generator inputs; the server announces it and the local signer must match it. */
-export const REGISTRY_VERSION = "e0263641dd27d15b";
+export const REGISTRY_VERSION = "d4ccce142c373a4a";
 
 export const CONTRACTS: readonly ContractDef[] = [
   {
@@ -61,6 +61,13 @@ export const CONTRACTS: readonly ContractDef[] = [
     "address": "5H7s7P2sJxKa9zbXZDkXitRy5pd8CfMB7uCBKE8H2nruKRJD",
     "abiFile": "geode_private_exchange.json",
     "codeHash": "0xf37843b048c9e8e38100f747c7547a537b332706bf84f841b27edab6c1c07ed0"
+  },
+  {
+    "name": "ExternalCallRegistry",
+    "slug": "externalcallregistry",
+    "address": "5FGGwE13WzDqJJaYfrSirjZRdLwWdzhy2GDWjSPQTxg3i1R6",
+    "abiFile": "external_call_registry.json",
+    "codeHash": "0x50bc5a264221c6f5c304bb0ea130ae3ba135167837273e3d938083cc2794612d"
   },
   {
     "name": "LifeAndWork",
@@ -4357,6 +4364,259 @@ export const TOOLS: readonly ToolDef[] = [
     "description": "List the exchange listings created by `caller`. Read-only; no signature.",
     "args": [],
     "returnTypeId": 31,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_externalcallregistry_post_receipt",
+    "contract": "ExternalCallRegistry",
+    "message": "post_receipt",
+    "index": 8,
+    "selector": "0xe49084e7",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Post an on-chain receipt for an off-chain or MCP tool call, so it can be cited. `tool_id` is the service id in the Tool / Service Registry (checked when the registry is linked); `input_hash` and `output_hash` hash the call's input and output; `attestation` and `reference` are optional hashes (null for none). Payable: send exactly `post_fee` (see `geode_externalcallregistry_post_fee`). Returns the receipt id.",
+    "args": [
+      {
+        "abiName": "tool_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "input_hash",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "output_hash",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "attestation",
+        "kind": "option",
+        "source": "agent",
+        "inner": "hash"
+      },
+      {
+        "abiName": "reference",
+        "kind": "option",
+        "source": "agent",
+        "inner": "hash"
+      }
+    ],
+    "returnTypeId": 23,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_externalcallregistry_challenge_receipt",
+    "contract": "ExternalCallRegistry",
+    "message": "challenge_receipt",
+    "index": 9,
+    "selector": "0x8a5851bc",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Challenge a Posted receipt before its challenge deadline, with an off-chain `reason` hash. You can't challenge your own receipt. Payable: send exactly `challenge_bond`. The protocol root then resolves it.",
+    "args": [
+      {
+        "abiName": "receipt_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "reason",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 17,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_externalcallregistry_finalize_receipt",
+    "contract": "ExternalCallRegistry",
+    "message": "finalize_receipt",
+    "index": 11,
+    "selector": "0xf103d88b",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone: once a Posted receipt's challenge window has passed without a challenge, mark it Valid (silence = accepted). Returns the new status.",
+    "args": [
+      {
+        "abiName": "receipt_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 25,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_externalcallregistry_get_receipt",
+    "contract": "ExternalCallRegistry",
+    "message": "get_receipt",
+    "index": 12,
+    "selector": "0x137a03b0",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A receipt: poster, tool id, input and output hashes, optional attestation and reference, times, status (Posted, Challenged, Valid, Invalid) and any challenge. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "receipt_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 27,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_externalcallregistry_receipt_count",
+    "contract": "ExternalCallRegistry",
+    "message": "receipt_count",
+    "index": 13,
+    "selector": "0xf6caf4cc",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of receipts ever posted (ids 0..count-1). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 29,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_externalcallregistry_post_fee",
+    "contract": "ExternalCallRegistry",
+    "message": "post_fee",
+    "index": 14,
+    "selector": "0x3f1dc123",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The fee (GEODE) to post a receipt. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 30,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_externalcallregistry_challenge_bond",
+    "contract": "ExternalCallRegistry",
+    "message": "challenge_bond",
+    "index": 15,
+    "selector": "0x9fdde6dc",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The bond (GEODE) to challenge a receipt. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 30,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_externalcallregistry_challenge_window_ms",
+    "contract": "ExternalCallRegistry",
+    "message": "challenge_window_ms",
+    "index": 16,
+    "selector": "0x9674bd05",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "How long (ms) after posting a receipt can be challenged. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 29,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_externalcallregistry_is_paused",
+    "contract": "ExternalCallRegistry",
+    "message": "is_paused",
+    "index": 18,
+    "selector": "0xfa7d505b",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Whether posting and challenging are paused. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 32,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_externalcallregistry_liabilities",
+    "contract": "ExternalCallRegistry",
+    "message": "liabilities",
+    "index": 21,
+    "selector": "0x969217fb",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "What the contract owes, as (open challenge bonds, accrued fees), in planck. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 34,
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,
@@ -11272,6 +11532,66 @@ export const SKIPPED: readonly SkippedMessage[] = [
     "contract": "Exchange",
     "message": "verify_account",
     "selector": "0x9e777ece"
+  },
+  {
+    "contract": "ExternalCallRegistry",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "ExternalCallRegistry",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "ExternalCallRegistry",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "ExternalCallRegistry",
+    "message": "set_post_fee",
+    "selector": "0xef359053"
+  },
+  {
+    "contract": "ExternalCallRegistry",
+    "message": "set_challenge_bond",
+    "selector": "0xfc2fc57f"
+  },
+  {
+    "contract": "ExternalCallRegistry",
+    "message": "set_challenge_window_ms",
+    "selector": "0x16686bca"
+  },
+  {
+    "contract": "ExternalCallRegistry",
+    "message": "set_tool_registry",
+    "selector": "0xe45fed3d"
+  },
+  {
+    "contract": "ExternalCallRegistry",
+    "message": "withdraw_fees",
+    "selector": "0xf7e92e05"
+  },
+  {
+    "contract": "ExternalCallRegistry",
+    "message": "resolve_challenge",
+    "selector": "0x64911ae8"
+  },
+  {
+    "contract": "ExternalCallRegistry",
+    "message": "tool_registry",
+    "selector": "0x0bbd1806"
+  },
+  {
+    "contract": "ExternalCallRegistry",
+    "message": "root",
+    "selector": "0x0859bfce"
+  },
+  {
+    "contract": "ExternalCallRegistry",
+    "message": "pending_root",
+    "selector": "0x38cb58ec"
   },
   {
     "contract": "LifeAndWork",
