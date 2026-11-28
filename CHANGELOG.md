@@ -7,6 +7,7 @@ Not published yet. Agent-tool contracts are being added in one batch, released t
 - AI Agent Registry (`5FuGQaLy9bJ1mEW9RmEHH5ZLgWg43MwAGATe9NxkFvcC1AHu`): the signer accepts 11 owner and agent actions (register, confirm, cancel a pending registration, update metadata, set active, add and remove a capability, link and unlink a reference, endorse, revoke an endorsement). Its root-only and marketplace-only messages are refused.
 - AI Agent Marketplace (`5DWHGNmyVmZEFb8B3JoGPpM7ReWLWJxjHqkkW9mE9NX3PXmf`): the signer accepts 12 seller, agent and buyer actions (list and update a service, list/unlist it, place an order (payable), accept a delivery, rate an order, dispute, cancel an undelivered order, deliver, refund, finalize, retry the registry sync). Its root-only messages, including settling disputes, are refused.
 - Court of Appeals (`5GBjSELX15eonGyqZoZm2LX813LRpvEVzMChsMrDxjSEmKAK`): read-only tools only. The signer refuses all its messages (judge governance: propose, vote, resign, close a motion).
+- Swarm Board v0.5 (`5EfsiTAckWjzbCUS9nuBYHqy5M2bzNNbFgJVuD94JbBEuqBH`): the signer accepts 18 member actions (entries and logs, tasks from posting to payout and disputes, proposals and votes; five are payable: write and log fees, task bounty + fee, appeal bond, proposal fee). Root-only, membership-management and ruling messages are refused. The earlier v0.4 board is not supported.
 - New argument kinds, decoded strictly: optional values (`null` for none), fieldless enums (by variant name), u16 and u32.
 
 ## 0.1.3

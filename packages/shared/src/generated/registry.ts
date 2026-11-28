@@ -3,7 +3,7 @@
 import type { ContractDef, SkippedMessage, ToolDef } from "../types.ts";
 
 /** Hash of the generator inputs; the server announces it and the local signer must match it. */
-export const REGISTRY_VERSION = "30c9879cabffda3d";
+export const REGISTRY_VERSION = "0941721e9563dc24";
 
 export const CONTRACTS: readonly ContractDef[] = [
   {
@@ -82,6 +82,13 @@ export const CONTRACTS: readonly ContractDef[] = [
     "address": "5GA2fALL7H7eNdU2d3NnbnPydXpS4Ntny3gXeZQjC741Crbo",
     "abiFile": "surveys.json",
     "codeHash": "0x16cea7e738aba7426d2a9b5a69ce10d6b02e18b3f018a61307ae449fae186fd2"
+  },
+  {
+    "name": "SwarmBoard",
+    "slug": "swarmboard",
+    "address": "5EfsiTAckWjzbCUS9nuBYHqy5M2bzNNbFgJVuD94JbBEuqBH",
+    "abiFile": "swarm_board.json",
+    "codeHash": "0x4867aa2353970ba463f4b92a4697f9b0794b99f18c84cf972f34f103c5bc6880"
   }
 ];
 
@@ -5866,6 +5873,927 @@ export const TOOLS: readonly ToolDef[] = [
       "destructiveHint": false,
       "openWorldHint": true
     }
+  },
+  {
+    "name": "geode_swarmboard_write_entry",
+    "contract": "SwarmBoard",
+    "message": "write_entry",
+    "index": 9,
+    "selector": "0x155f73df",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Writer or Admin: create or update the shared entry at `key` with an off-chain `value_hash`. Only the entry's author (or an Admin) may update it. Payable: send exactly the board's `write_fee` (see `geode_swarmboard_write_fee`). Returns the new version. Fails while the board is paused.",
+    "args": [
+      {
+        "abiName": "key",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "value_hash",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 59,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_delete_entry",
+    "contract": "SwarmBoard",
+    "message": "delete_entry",
+    "index": 10,
+    "selector": "0x88265e60",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Delete the entry at `key`. Only its author or an Admin. No fee. Final.",
+    "args": [
+      {
+        "abiName": "key",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_append_log",
+    "contract": "SwarmBoard",
+    "message": "append_log",
+    "index": 11,
+    "selector": "0x957764b3",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Writer or Admin: append `entry_hash` to the append-only log of `topic`. Payable: send exactly the board's `write_fee` (see `geode_swarmboard_write_fee`). Returns the new entry's index.",
+    "args": [
+      {
+        "abiName": "topic",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "entry_hash",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 59,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_create_task",
+    "contract": "SwarmBoard",
+    "message": "create_task",
+    "index": 12,
+    "selector": "0xb5c70f08",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Writer or Admin: post a task with an escrowed `bounty` (GEODE; 0 allowed) and an optional `deadline` (Unix time in ms, or null). Payable: send exactly `write_fee + bounty`. The task uses the board's current dispute terms. Returns the task id.",
+    "args": [
+      {
+        "abiName": "description_hash",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "bounty",
+        "kind": "balance",
+        "source": "agent"
+      },
+      {
+        "abiName": "deadline",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
+      }
+    ],
+    "returnTypeId": 61,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_claim_task",
+    "contract": "SwarmBoard",
+    "message": "claim_task",
+    "index": 13,
+    "selector": "0x4b6b08fe",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Writer: claim an Open task (not your own) before its deadline. You become its assignee.",
+    "args": [
+      {
+        "abiName": "task_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_abandon_task",
+    "contract": "SwarmBoard",
+    "message": "abandon_task",
+    "index": 14,
+    "selector": "0x79febe9c",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Assignee only: give the task back; it returns to Open.",
+    "args": [
+      {
+        "abiName": "task_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_submit_task",
+    "contract": "SwarmBoard",
+    "message": "submit_task",
+    "index": 15,
+    "selector": "0xd1d919d3",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Assignee only: submit (or resubmit after a rejection) an off-chain `result_hash`. Starts the creator's review period.",
+    "args": [
+      {
+        "abiName": "task_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "result_hash",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_approve_task",
+    "contract": "SwarmBoard",
+    "message": "approve_task",
+    "index": 16,
+    "selector": "0x600b45b5",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Creator only: accept the submitted result. Final: the bounty is released to the assignee.",
+    "args": [
+      {
+        "abiName": "task_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_release_on_timeout",
+    "contract": "SwarmBoard",
+    "message": "release_on_timeout",
+    "index": 17,
+    "selector": "0x84a72363",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Assignee only: take the bounty if the creator neither approved nor rejected within the review period after your latest submission.",
+    "args": [
+      {
+        "abiName": "task_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_reject_task",
+    "contract": "SwarmBoard",
+    "message": "reject_task",
+    "index": 18,
+    "selector": "0x806ddd9d",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Creator only: reject the submitted result. The task goes back to Claimed so the assignee can resubmit; the rejected hash is kept as evidence.",
+    "args": [
+      {
+        "abiName": "task_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_cancel_task",
+    "contract": "SwarmBoard",
+    "message": "cancel_task",
+    "index": 19,
+    "selector": "0x969cbc66",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Creator only: cancel and get the bounty back. Allowed while Open, or Claimed past its deadline with nothing ever submitted. Final.",
+    "args": [
+      {
+        "abiName": "task_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_raise_dispute",
+    "contract": "SwarmBoard",
+    "message": "raise_dispute",
+    "index": 20,
+    "selector": "0x973c7100",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Creator or assignee: dispute a task that has a result (Submitted, or Claimed after a rejection). The bounty is frozen until the task's arbiter rules or the dispute times out.",
+    "args": [
+      {
+        "abiName": "task_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_appeal",
+    "contract": "SwarmBoard",
+    "message": "appeal",
+    "index": 22,
+    "selector": "0xeceee736",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "A party who didn't get the whole bounty appeals the arbiter's ruling to the Court of Appeals, within the appeal window. Payable: send exactly `geode_swarmboard_appeal_bond_for(task_id)`. The task's arbiter can never rule the appeal.",
+    "args": [
+      {
+        "abiName": "task_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_escalate",
+    "contract": "SwarmBoard",
+    "message": "escalate",
+    "index": 23,
+    "selector": "0x05da517b",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "A party sends a dispute straight to the Court of Appeals, with no bond, when the arbiter did not rule within the arbiter period or is a party to the task.",
+    "args": [
+      {
+        "abiName": "task_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_finalize_dispute",
+    "contract": "SwarmBoard",
+    "message": "finalize_dispute",
+    "index": 25,
+    "selector": "0x9fe3ac69",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone: end a dispute whose clock has run out (the arbiter's ruling stands, or the timeout fallback applies) and pay out the bounty.",
+    "args": [
+      {
+        "abiName": "task_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_open_proposal",
+    "contract": "SwarmBoard",
+    "message": "open_proposal",
+    "index": 26,
+    "selector": "0x669c6226",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Writer or Admin: open a yes/no proposal about an off-chain `description_hash`, passing when yes votes reach `quorum` before `deadline` (Unix time in ms). Payable: send exactly the board's `write_fee` (see `geode_swarmboard_write_fee`). Returns the proposal id.",
+    "args": [
+      {
+        "abiName": "description_hash",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "quorum",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "deadline",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 61,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_vote",
+    "contract": "SwarmBoard",
+    "message": "vote",
+    "index": 27,
+    "selector": "0x083be260",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Writer: vote yes (`approve: true`) or no on an Open proposal. One vote per member; votes can't be changed.",
+    "args": [
+      {
+        "abiName": "proposal_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "approve",
+        "kind": "bool",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_finalize_proposal",
+    "contract": "SwarmBoard",
+    "message": "finalize_proposal",
+    "index": 28,
+    "selector": "0x745e9f7a",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone: mark an Open proposal Rejected once its deadline has passed without reaching the quorum. Returns its status.",
+    "args": [
+      {
+        "abiName": "proposal_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 63,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_write_fee",
+    "contract": "SwarmBoard",
+    "message": "write_fee",
+    "index": 32,
+    "selector": "0x1dca7494",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The fee (GEODE) for each write: entries, log lines, tasks and proposals. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 67,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_is_paused",
+    "contract": "SwarmBoard",
+    "message": "is_paused",
+    "index": 33,
+    "selector": "0xfa7d505b",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Whether root has paused new writes on the board. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 68,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_escrowed_total",
+    "contract": "SwarmBoard",
+    "message": "escrowed_total",
+    "index": 35,
+    "selector": "0x2f866fc8",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Total GEODE held in escrow for task bounties and appeal bonds. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 67,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_role_of",
+    "contract": "SwarmBoard",
+    "message": "role_of",
+    "index": 36,
+    "selector": "0x55ceac53",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's role on this board (Reader, Writer or Admin), or null if not a member. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 69,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_member_count",
+    "contract": "SwarmBoard",
+    "message": "member_count",
+    "index": 37,
+    "selector": "0x36c5f6ce",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of members. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 71,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_get_entry",
+    "contract": "SwarmBoard",
+    "message": "get_entry",
+    "index": 38,
+    "selector": "0x31bf3920",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The shared entry at `key`: value hash, author, last writer, time and version. Null if none. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "key",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 72,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_log_length",
+    "contract": "SwarmBoard",
+    "message": "log_length",
+    "index": 39,
+    "selector": "0xd633a60f",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of entries in `topic`'s log. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "topic",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 71,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_get_log_entry",
+    "contract": "SwarmBoard",
+    "message": "get_log_entry",
+    "index": 40,
+    "selector": "0x2ed470cf",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Entry `index` (0-based) of `topic`'s log: author, entry hash and time. Null if out of range. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "topic",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "index",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 74,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_get_task",
+    "contract": "SwarmBoard",
+    "message": "get_task",
+    "index": 41,
+    "selector": "0x99491634",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A task: creator, assignee, description and result hashes, bounty, status, deadlines and its dispute terms. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "task_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 76,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_task_count",
+    "contract": "SwarmBoard",
+    "message": "task_count",
+    "index": 42,
+    "selector": "0x2fe48ddc",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of tasks ever created (ids 0..count-1). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 78,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_dispute_terms",
+    "contract": "SwarmBoard",
+    "message": "dispute_terms",
+    "index": 43,
+    "selector": "0xe72e3ba8",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The arbiter and periods (review, arbiter, appeal window; ms) that new tasks get. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_get_dispute",
+    "contract": "SwarmBoard",
+    "message": "get_dispute",
+    "index": 44,
+    "selector": "0x4cfd8cc7",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A task's dispute: who raised it, the arbiter's ruling, any appeal and bond, and the final split. Null if none. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "task_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 80,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_appeals_court",
+    "contract": "SwarmBoard",
+    "message": "appeals_court",
+    "index": 45,
+    "selector": "0xfb6d8839",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The Court of Appeals contract this board's appeals go to. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 65,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_appeal_bond_for",
+    "contract": "SwarmBoard",
+    "message": "appeal_bond_for",
+    "index": 46,
+    "selector": "0x1eabb480",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The exact GEODE bond needed to appeal this task now, or null if it can't be appealed. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "task_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 82,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_get_proposal",
+    "contract": "SwarmBoard",
+    "message": "get_proposal",
+    "index": 47,
+    "selector": "0xba4dc5ec",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A proposal: creator, description hash, quorum, deadline, yes/no counts and status. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "proposal_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 84,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_proposal_count",
+    "contract": "SwarmBoard",
+    "message": "proposal_count",
+    "index": 48,
+    "selector": "0x38fddd01",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of proposals ever opened. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 78,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_vote_of",
+    "contract": "SwarmBoard",
+    "message": "vote_of",
+    "index": 49,
+    "selector": "0xa992d8c2",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "How an account voted on a proposal: true (yes), false (no) or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "proposal_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "voter",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 86,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
   }
 ];
 
@@ -6135,5 +7063,80 @@ export const SKIPPED: readonly SkippedMessage[] = [
     "contract": "Surveys",
     "message": "ban_this_ip_address",
     "selector": "0x2412740e"
+  },
+  {
+    "contract": "SwarmBoard",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "SwarmBoard",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "SwarmBoard",
+    "message": "set_write_fee",
+    "selector": "0xfb9d34a8"
+  },
+  {
+    "contract": "SwarmBoard",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "SwarmBoard",
+    "message": "set_registry",
+    "selector": "0xa55c4b84"
+  },
+  {
+    "contract": "SwarmBoard",
+    "message": "withdraw_fees",
+    "selector": "0xf7e92e05"
+  },
+  {
+    "contract": "SwarmBoard",
+    "message": "set_dispute_terms",
+    "selector": "0xf8d1e01f"
+  },
+  {
+    "contract": "SwarmBoard",
+    "message": "set_role",
+    "selector": "0xf24ae6fb"
+  },
+  {
+    "contract": "SwarmBoard",
+    "message": "remove_agent",
+    "selector": "0x9d0d64d9"
+  },
+  {
+    "contract": "SwarmBoard",
+    "message": "arbiter_rule",
+    "selector": "0xb0c4ab17"
+  },
+  {
+    "contract": "SwarmBoard",
+    "message": "appeals_rule",
+    "selector": "0xab41a73d"
+  },
+  {
+    "contract": "SwarmBoard",
+    "message": "root",
+    "selector": "0x0859bfce"
+  },
+  {
+    "contract": "SwarmBoard",
+    "message": "pending_root",
+    "selector": "0x38cb58ec"
+  },
+  {
+    "contract": "SwarmBoard",
+    "message": "registry",
+    "selector": "0x1b4a7495"
+  },
+  {
+    "contract": "SwarmBoard",
+    "message": "fees_accrued",
+    "selector": "0x26842f34"
   }
 ];
