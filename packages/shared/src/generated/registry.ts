@@ -3,9 +3,16 @@
 import type { ContractDef, SkippedMessage, ToolDef } from "../types.ts";
 
 /** Hash of the generator inputs; the server announces it and the local signer must match it. */
-export const REGISTRY_VERSION = "ba92e2bbcdbb1c58";
+export const REGISTRY_VERSION = "868a28ac9dfd944d";
 
 export const CONTRACTS: readonly ContractDef[] = [
+  {
+    "name": "AgentRegistry",
+    "slug": "agentregistry",
+    "address": "5FuGQaLy9bJ1mEW9RmEHH5ZLgWg43MwAGATe9NxkFvcC1AHu",
+    "abiFile": "ai_registry.json",
+    "codeHash": "0x596d961d308b73ca0c8c8d76b687fff2266f3be293247164895c05a25d95017e"
+  },
   {
     "name": "DNS",
     "slug": "dns",
@@ -65,6 +72,450 @@ export const CONTRACTS: readonly ContractDef[] = [
 ];
 
 export const TOOLS: readonly ToolDef[] = [
+  {
+    "name": "geode_agentregistry_register_agent",
+    "contract": "AgentRegistry",
+    "message": "register_agent",
+    "index": 5,
+    "selector": "0xdc1cf46d",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Register an AI agent's key (`agent`) under your account as owner, with an off-chain metadata hash. If `agent` is your own signer the registration is confirmed at once; otherwise the agent key must call `geode_agentregistry_confirm_agent` (two-step, so nobody can claim someone else's key).",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "metadata_hash",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_confirm_agent",
+    "contract": "AgentRegistry",
+    "message": "confirm_agent",
+    "index": 6,
+    "selector": "0xaf44820f",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Sign as the agent key to confirm a pending registration made by `expected_owner`. Fails if the pending owner is different.",
+    "args": [
+      {
+        "abiName": "expected_owner",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_cancel_pending_registration",
+    "contract": "AgentRegistry",
+    "message": "cancel_pending_registration",
+    "index": 7,
+    "selector": "0xbc31b4e3",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Cancel an unconfirmed registration of `agent`. The owner or the agent key may call it (the agent key uses it to reject a squatter). Confirmed agents cannot be cancelled.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_update_metadata",
+    "contract": "AgentRegistry",
+    "message": "update_metadata",
+    "index": 8,
+    "selector": "0x946de4ae",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Owner only: replace an agent's off-chain metadata hash (description, model card, endpoint, etc.).",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "metadata_hash",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_set_agent_active",
+    "contract": "AgentRegistry",
+    "message": "set_agent_active",
+    "index": 9,
+    "selector": "0xeae13d32",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Owner only: mark an agent active or inactive. Inactive agents cannot be endorsed or listed in the AI Marketplace.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "active",
+        "kind": "bool",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_endorse_agent",
+    "contract": "AgentRegistry",
+    "message": "endorse_agent",
+    "index": 15,
+    "selector": "0xf27eca52",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Endorse a confirmed, active agent. Its owner, the agent itself and the owner's other agents cannot endorse it. Endorsements count toward the agent's score only once you have completed a paid AI Marketplace order with it.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_revoke_endorsement",
+    "contract": "AgentRegistry",
+    "message": "revoke_endorsement",
+    "index": 16,
+    "selector": "0xbb5ae30b",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Withdraw your endorsement of an agent.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_score_weights",
+    "contract": "AgentRegistry",
+    "message": "score_weights",
+    "index": 23,
+    "selector": "0x3f3836f2",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The weights behind `get_score`: points per verified endorsement, per unique paying buyer, and per 0.01 star of the buyer-vote average. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 58,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_limits",
+    "contract": "AgentRegistry",
+    "message": "limits",
+    "index": 24,
+    "selector": "0x9593f846",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Per-agent limits as (max references per kind, max capabilities, max agents per owner). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 59,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_agent_count",
+    "contract": "AgentRegistry",
+    "message": "agent_count",
+    "index": 25,
+    "selector": "0xc9872ebd",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of registered agents (confirmed and pending). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 61,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_get_agent",
+    "contract": "AgentRegistry",
+    "message": "get_agent",
+    "index": 26,
+    "selector": "0x7e245e5e",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An agent's record: owner, metadata hash, registration time, and whether it is confirmed and active. Null if the key is not registered. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 62,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_get_reputation",
+    "contract": "AgentRegistry",
+    "message": "get_reputation",
+    "index": 27,
+    "selector": "0xf566ad78",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An agent's reputation counters: endorsements (all and verified), verified tasks and unique buyers from the AI Marketplace, self-reported tasks (not scored), per-task rating average and one-vote-per-buyer average (x100). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 64,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_get_score",
+    "contract": "AgentRegistry",
+    "message": "get_score",
+    "index": 28,
+    "selector": "0x023187c7",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An agent's reputation score: verified endorsements, unique paying buyers and buyer-vote average, weighted by `geode_agentregistry_score_weights`. 0 for unconfirmed or unknown agents. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 66,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_get_capabilities",
+    "contract": "AgentRegistry",
+    "message": "get_capabilities",
+    "index": 29,
+    "selector": "0xffeb40bb",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The capability claims an agent's owner has published: description hash and optional endpoint hash. Self-declared, not verified. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 67,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_get_agents_by_owner",
+    "contract": "AgentRegistry",
+    "message": "get_agents_by_owner",
+    "index": 31,
+    "selector": "0x33665745",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The agent keys registered by an owner account. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "owner",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 69,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_has_endorsed",
+    "contract": "AgentRegistry",
+    "message": "has_endorsed",
+    "index": 32,
+    "selector": "0x10cd0ee3",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Whether `endorser` currently endorses `agent`. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "endorser",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 70,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_get_task",
+    "contract": "AgentRegistry",
+    "message": "get_task",
+    "index": 36,
+    "selector": "0x99491634",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A verified task recorded by the AI Marketplace (its order id is the task id): agent, buyer, completion time and stars (0 = not rated). Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "task_id",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 75,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
   {
     "name": "geode_dns_register",
     "contract": "DNS",
@@ -4444,6 +4895,106 @@ export const TOOLS: readonly ToolDef[] = [
 
 /** [SKIP] messages. Never exposed; their selectors are denied at build, submit and sign time. */
 export const SKIPPED: readonly SkippedMessage[] = [
+  {
+    "contract": "AgentRegistry",
+    "message": "set_marketplace",
+    "selector": "0x3024ba9a"
+  },
+  {
+    "contract": "AgentRegistry",
+    "message": "set_lifeandwork",
+    "selector": "0x966f7900"
+  },
+  {
+    "contract": "AgentRegistry",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "AgentRegistry",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "AgentRegistry",
+    "message": "set_score_weights",
+    "selector": "0xee774feb"
+  },
+  {
+    "contract": "AgentRegistry",
+    "message": "add_capability",
+    "selector": "0x7d44de3e"
+  },
+  {
+    "contract": "AgentRegistry",
+    "message": "remove_capability",
+    "selector": "0xb5dfe2e3"
+  },
+  {
+    "contract": "AgentRegistry",
+    "message": "link_reference",
+    "selector": "0xf3428a09"
+  },
+  {
+    "contract": "AgentRegistry",
+    "message": "unlink_reference",
+    "selector": "0x511d964d"
+  },
+  {
+    "contract": "AgentRegistry",
+    "message": "report_task_completion",
+    "selector": "0xfaf92392"
+  },
+  {
+    "contract": "AgentRegistry",
+    "message": "record_task_completion",
+    "selector": "0x43fafd25"
+  },
+  {
+    "contract": "AgentRegistry",
+    "message": "record_rating",
+    "selector": "0xaf31752d"
+  },
+  {
+    "contract": "AgentRegistry",
+    "message": "root",
+    "selector": "0x0859bfce"
+  },
+  {
+    "contract": "AgentRegistry",
+    "message": "pending_root",
+    "selector": "0x38cb58ec"
+  },
+  {
+    "contract": "AgentRegistry",
+    "message": "marketplace",
+    "selector": "0x980bd6ab"
+  },
+  {
+    "contract": "AgentRegistry",
+    "message": "lifeandwork",
+    "selector": "0xecaf79a1"
+  },
+  {
+    "contract": "AgentRegistry",
+    "message": "get_references",
+    "selector": "0x09a7138d"
+  },
+  {
+    "contract": "AgentRegistry",
+    "message": "buyer_task_count",
+    "selector": "0xb8c612b0"
+  },
+  {
+    "contract": "AgentRegistry",
+    "message": "buyer_vote",
+    "selector": "0x0d0b6f1a"
+  },
+  {
+    "contract": "AgentRegistry",
+    "message": "endorsed_at",
+    "selector": "0x1ed919bc"
+  },
   {
     "contract": "Exchange",
     "message": "verify_account",

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+Not published yet. Agent-tool contracts are being added in one batch, released together as the next version.
+
+- AI Agent Registry (`5FuGQaLy9bJ1mEW9RmEHH5ZLgWg43MwAGATe9NxkFvcC1AHu`): the signer accepts 7 owner and agent actions (register, confirm, cancel a pending registration, update metadata, set active, endorse, revoke an endorsement). Its root-only and marketplace-only messages are refused.
+
 ## 0.1.3
 
 Please update if you use surveys: signers older than 0.1.3 refuse survey transactions to the new Surveys contract.
