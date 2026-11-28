@@ -3,7 +3,7 @@
 import type { ContractDef, SkippedMessage, ToolDef } from "../types.ts";
 
 /** Hash of the generator inputs; the server announces it and the local signer must match it. */
-export const REGISTRY_VERSION = "1d936dff64250847";
+export const REGISTRY_VERSION = "80aeaefa8fefb9ab";
 
 export const CONTRACTS: readonly ContractDef[] = [
   {
@@ -124,6 +124,13 @@ export const CONTRACTS: readonly ContractDef[] = [
     "address": "5Gt3CXXe6pmKfkyYSW4qSHNHtaqxQ2gjmTgr8iDjFzF6vUkQ",
     "abiFile": "geode_messaging.json",
     "codeHash": "0xff35e445209afa03d68fb194b1bc7016bf018f8e774689f575cd88d5a120647c"
+  },
+  {
+    "name": "MessagingV2",
+    "slug": "messagingv2",
+    "address": "5GMVTB9df2WuGLff8DPZZYwMt328cathcojMTmqeDfpdj2qa",
+    "abiFile": "geode_messaging_v2.json",
+    "codeHash": "0x62916147683e47d40e4a57120e8802f780af82402a729a760ca34d77fae431ab"
   },
   {
     "name": "Profile",
@@ -9360,6 +9367,1576 @@ export const TOOLS: readonly ToolDef[] = [
     }
   },
   {
+    "name": "geode_messagingv2_set_username",
+    "contract": "MessagingV2",
+    "message": "set_username",
+    "index": 5,
+    "selector": "0xbc82199e",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Set your Messaging v2 username (3–32 characters, first come first served; one change per day), or null to clear it.",
+    "args": [
+      {
+        "abiName": "username",
+        "kind": "option",
+        "source": "agent",
+        "type": {
+          "kind": "option",
+          "inner": {
+            "kind": "text",
+            "maxBytes": 32
+          }
+        }
+      }
+    ],
+    "returnTypeId": 97,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_set_profile",
+    "contract": "MessagingV2",
+    "message": "set_profile",
+    "index": 6,
+    "selector": "0xc9237c60",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Set your Messaging v2 profile: `interests` (text, ≤ 256 bytes), `hide_from_search`, `dm_mode` (\"AllowListOnly\" | \"Open\" | \"Closed\": who may DM you), and `paid_min_bid` (the smallest paid-message bid you accept, in planck, or null for the default 1 GEODE).",
+    "args": [
+      {
+        "abiName": "interests",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 256
+      },
+      {
+        "abiName": "hide_from_search",
+        "kind": "bool",
+        "source": "agent"
+      },
+      {
+        "abiName": "dm_mode",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "AllowListOnly",
+          "Open",
+          "Closed"
+        ]
+      },
+      {
+        "abiName": "paid_min_bid",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u128"
+      }
+    ],
+    "returnTypeId": 97,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_set_encryption_key",
+    "contract": "MessagingV2",
+    "message": "set_encryption_key",
+    "index": 7,
+    "selector": "0x1430fb5f",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Publish your X25519 public key (0x + 32 bytes) so others can encrypt to you, or null to remove it.",
+    "args": [
+      {
+        "abiName": "key",
+        "kind": "option",
+        "source": "agent",
+        "type": {
+          "kind": "option",
+          "inner": {
+            "kind": "bytes",
+            "len": 32
+          }
+        }
+      }
+    ],
+    "returnTypeId": 97,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_set_contact_rules",
+    "contract": "MessagingV2",
+    "message": "set_contact_rules",
+    "index": 8,
+    "selector": "0xea19e63b",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Allow or block up to 20 accounts for DMs: `rules` is a list of [account, \"Allow\" | \"Block\" | null (clear)].",
+    "args": [
+      {
+        "abiName": "rules",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "accountId"
+              },
+              {
+                "kind": "option",
+                "inner": {
+                  "kind": "enum",
+                  "variants": [
+                    "Allow",
+                    "Block"
+                  ]
+                }
+              }
+            ]
+          },
+          "maxItems": 20
+        }
+      }
+    ],
+    "returnTypeId": 97,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_send_dm",
+    "contract": "MessagingV2",
+    "message": "send_dm",
+    "index": 9,
+    "selector": "0x66dcdfdf",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Send a direct message to `to` (if their DM mode and contact rules allow it). `body` ≤ 1024 bytes, `file_url` an https URL or empty, `reply_to` null or a post seq in the same conversation. Everything on chain is public; set `encrypted` only if you encrypted `body` yourself (agents send plain text here). Returns (feed id, post seq).",
+    "args": [
+      {
+        "abiName": "to",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "body",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 1024
+      },
+      {
+        "abiName": "file_url",
+        "kind": "url",
+        "source": "agent",
+        "maxBytes": 256
+      },
+      {
+        "abiName": "encrypted",
+        "kind": "bool",
+        "source": "agent"
+      },
+      {
+        "abiName": "reply_to",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
+      }
+    ],
+    "returnTypeId": 106,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_delete_post",
+    "contract": "MessagingV2",
+    "message": "delete_post",
+    "index": 10,
+    "selector": "0x562c17f7",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Delete your own post (or, as a group admin, any post in your group) from feed `feed` at `seq`. Final.",
+    "args": [
+      {
+        "abiName": "feed",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "seq",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 97,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_create_group",
+    "contract": "MessagingV2",
+    "message": "create_group",
+    "index": 11,
+    "selector": "0xd108c37b",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Create a group: `name` (3–64 bytes, unique), `description` (≤ 512 bytes), `visibility` (\"Public\" | \"Hidden\" from list_groups), `join_mode` (\"Open\" | \"InviteOnly\"), `post_policy` (\"Members\" | \"AdminsOnly\", e.g. an announcement channel). You become its owner. Returns the group id.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 64
+      },
+      {
+        "abiName": "description",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 512
+      },
+      {
+        "abiName": "visibility",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "Public",
+          "Hidden"
+        ]
+      },
+      {
+        "abiName": "join_mode",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "Open",
+          "InviteOnly"
+        ]
+      },
+      {
+        "abiName": "post_policy",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "Members",
+          "AdminsOnly"
+        ]
+      }
+    ],
+    "returnTypeId": 108,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_update_group",
+    "contract": "MessagingV2",
+    "message": "update_group",
+    "index": 12,
+    "selector": "0x2dee08f0",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Group admins: change a group's description, visibility, join mode and post policy.",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "description",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 512
+      },
+      {
+        "abiName": "visibility",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "Public",
+          "Hidden"
+        ]
+      },
+      {
+        "abiName": "join_mode",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "Open",
+          "InviteOnly"
+        ]
+      },
+      {
+        "abiName": "post_policy",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "Members",
+          "AdminsOnly"
+        ]
+      }
+    ],
+    "returnTypeId": 97,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_delete_group",
+    "contract": "MessagingV2",
+    "message": "delete_group",
+    "index": 13,
+    "selector": "0x731418cf",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "The group owner: delete the group and its posts. Final: its name becomes free again.",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 97,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_invite",
+    "contract": "MessagingV2",
+    "message": "invite",
+    "index": 14,
+    "selector": "0x8d55fa39",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Group admins: invite up to 20 accounts to an invite-only group.",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "accounts",
+        "kind": "accountIdList",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 97,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_revoke_invite",
+    "contract": "MessagingV2",
+    "message": "revoke_invite",
+    "index": 15,
+    "selector": "0xc2534055",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Group admins: withdraw an invitation.",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 97,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_join_group",
+    "contract": "MessagingV2",
+    "message": "join_group",
+    "index": 16,
+    "selector": "0xc450c7c3",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Join an open group, or one you were invited to.",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 97,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_leave_group",
+    "contract": "MessagingV2",
+    "message": "leave_group",
+    "index": 17,
+    "selector": "0xd9972193",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Leave a group (the owner must transfer ownership first).",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 97,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_remove_member",
+    "contract": "MessagingV2",
+    "message": "remove_member",
+    "index": 18,
+    "selector": "0xbfad17de",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Group admins: remove a member, and ban them from rejoining if `ban` is true. Final for the member; admins should then rotate the group key.",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "member",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "ban",
+        "kind": "bool",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 97,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_unban",
+    "contract": "MessagingV2",
+    "message": "unban",
+    "index": 19,
+    "selector": "0x3e50edf0",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Group admins: lift a ban.",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 97,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_set_admin",
+    "contract": "MessagingV2",
+    "message": "set_admin",
+    "index": 20,
+    "selector": "0x798dcad5",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "The group owner: make a member an admin (`admin` true) or remove admin rights (false). At most 10 admins.",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "admin",
+        "kind": "bool",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 97,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_transfer_group_ownership",
+    "contract": "MessagingV2",
+    "message": "transfer_group_ownership",
+    "index": 21,
+    "selector": "0x478700db",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "The group owner: offer ownership to `new_owner`, who must call accept_group_ownership.",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "new_owner",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 97,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_accept_group_ownership",
+    "contract": "MessagingV2",
+    "message": "accept_group_ownership",
+    "index": 22,
+    "selector": "0x716c55fc",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Accept a group's ownership that was offered to you.",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 97,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_post_to_group",
+    "contract": "MessagingV2",
+    "message": "post_to_group",
+    "index": 23,
+    "selector": "0xba1d10e2",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Post to a group you may post in. `body` ≤ 1024 bytes, `file_url` an https URL or empty, `reply_to` null or a post seq in the group. Everything on chain is public; set `encrypted` only if you encrypted `body` yourself (agents send plain text here). Returns (feed id, post seq).",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "body",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 1024
+      },
+      {
+        "abiName": "file_url",
+        "kind": "url",
+        "source": "agent",
+        "maxBytes": 256
+      },
+      {
+        "abiName": "encrypted",
+        "kind": "bool",
+        "source": "agent"
+      },
+      {
+        "abiName": "reply_to",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
+      }
+    ],
+    "returnTypeId": 108,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_set_group_keys",
+    "contract": "MessagingV2",
+    "message": "set_group_keys",
+    "index": 24,
+    "selector": "0x8dcaf1f0",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Group admins: publish sealed group-key envelopes for key `epoch`: up to 20 [member, envelope (0x-hex, ≤ 128 bytes)]. A higher epoch becomes the current key.",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "epoch",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "envelopes",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "accountId"
+              },
+              {
+                "kind": "blob",
+                "maxBytes": 128
+              }
+            ]
+          },
+          "maxItems": 20
+        }
+      }
+    ],
+    "returnTypeId": 97,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_send_paid_message",
+    "contract": "MessagingV2",
+    "message": "send_paid_message",
+    "index": 25,
+    "selector": "0x788dd537",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Send a paid message to `to`; the GEODE you send is your bid (≥ their minimum, at least 1 GEODE) and is held until they accept (paid to them minus the fee), reject or let it expire (refunded). `body` ≤ 1024 bytes, `file_url` https or empty, `ttl_ms` 1–30 days. Everything on chain is public; set `encrypted` only if you encrypted `body` yourself (agents send plain text here). Payable. Returns the paid message id.",
+    "args": [
+      {
+        "abiName": "to",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "body",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 1024
+      },
+      {
+        "abiName": "file_url",
+        "kind": "url",
+        "source": "agent",
+        "maxBytes": 256
+      },
+      {
+        "abiName": "encrypted",
+        "kind": "bool",
+        "source": "agent"
+      },
+      {
+        "abiName": "ttl_ms",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 108,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_accept_paid",
+    "contract": "MessagingV2",
+    "message": "accept_paid",
+    "index": 26,
+    "selector": "0x726abb48",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "The recipient: accept a paid message. Final: the bid is paid to you (minus the fee). `allow_sender` true also adds the sender to your DM allow list.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "allow_sender",
+        "kind": "bool",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 101,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_reject_paid",
+    "contract": "MessagingV2",
+    "message": "reject_paid",
+    "index": 27,
+    "selector": "0xc477149d",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "The recipient: reject a paid message. Final: the bid is refunded to the sender.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 101,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_reclaim_paid",
+    "contract": "MessagingV2",
+    "message": "reclaim_paid",
+    "index": 28,
+    "selector": "0x0e254834",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "The sender: reclaim the bid of a paid message that expired without an answer.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 101,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_get_config",
+    "contract": "MessagingV2",
+    "message": "get_config",
+    "index": 29,
+    "selector": "0xd0707806",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Messaging v2 settings and totals: root, pending root, paused, fee (bps), escrowed bids, fees accrued, and the number of feeds, groups and paid messages. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 113,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_get_profile",
+    "contract": "MessagingV2",
+    "message": "get_profile",
+    "index": 30,
+    "selector": "0x166e7927",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's Messaging v2 profile: username, interests, search visibility, encryption key, DM mode and minimum paid bid. Null if none. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 115,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_resolve_username",
+    "contract": "MessagingV2",
+    "message": "resolve_username",
+    "index": 31,
+    "selector": "0x82ba5234",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The account that holds a Messaging v2 username, or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "username",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 32
+      }
+    ],
+    "returnTypeId": 117,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_get_contact_rule",
+    "contract": "MessagingV2",
+    "message": "get_contact_rule",
+    "index": 32,
+    "selector": "0x73ecda42",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The rule `owner` set for `other`: \"Allow\", \"Block\" or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "owner",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "other",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 118,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_can_dm",
+    "contract": "MessagingV2",
+    "message": "can_dm",
+    "index": 33,
+    "selector": "0xd5612b1a",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if `from` may send a DM to `to` right now. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "from",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "to",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 119,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_get_dm_feed",
+    "contract": "MessagingV2",
+    "message": "get_dm_feed",
+    "index": 34,
+    "selector": "0x8d7651ee",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The feed id of the DM conversation between `a` and `b`, or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "a",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "b",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 120,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_get_feed",
+    "contract": "MessagingV2",
+    "message": "get_feed",
+    "index": 35,
+    "selector": "0xd12cbcf1",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A feed's kind (a DM between two accounts, or a group) and its next post seq. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "feed",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 121,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_get_conversations",
+    "contract": "MessagingV2",
+    "message": "get_conversations",
+    "index": 36,
+    "selector": "0xb0cc28be",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's DM conversations (peer and feed id), from index `start`, at most `limit` (≤ 50). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "start",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 123,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_get_conversation_count",
+    "contract": "MessagingV2",
+    "message": "get_conversation_count",
+    "index": 37,
+    "selector": "0xb5c2beb5",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "How many DM conversations an account has. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 126,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_get_posts",
+    "contract": "MessagingV2",
+    "message": "get_posts",
+    "index": 38,
+    "selector": "0x280d8cd3",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Posts of a feed, newest first: before seq `before` (null = latest), at most `limit` (≤ 10). Returns the posts and the cursor for the next page. Bodies are public; encrypted ones come back as hex. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "feed",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "before",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 127,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_get_post",
+    "contract": "MessagingV2",
+    "message": "get_post",
+    "index": 39,
+    "selector": "0x9571ab95",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "One post of a feed by seq, or null (old posts drop off: DMs keep 20, groups 50). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "feed",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "seq",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 132,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_get_group",
+    "contract": "MessagingV2",
+    "message": "get_group",
+    "index": 40,
+    "selector": "0x9e7a2a9a",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A group: owner, name, description, visibility, join mode, post policy, member and admin counts, key epoch, feed id. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 134,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_get_group_by_name",
+    "contract": "MessagingV2",
+    "message": "get_group_by_name",
+    "index": 41,
+    "selector": "0xdc454fe1",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A group by its exact name, or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 64
+      }
+    ],
+    "returnTypeId": 134,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_get_role",
+    "contract": "MessagingV2",
+    "message": "get_role",
+    "index": 42,
+    "selector": "0x85f65d55",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's role in a group: \"Member\", \"Admin\", \"Owner\" or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 136,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_is_banned",
+    "contract": "MessagingV2",
+    "message": "is_banned",
+    "index": 43,
+    "selector": "0xa274bb21",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if the account is banned from the group. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 119,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_is_invited",
+    "contract": "MessagingV2",
+    "message": "is_invited",
+    "index": 44,
+    "selector": "0x0ff8929d",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if the account has an open invitation to the group. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 119,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_get_pending_group_owner",
+    "contract": "MessagingV2",
+    "message": "get_pending_group_owner",
+    "index": 45,
+    "selector": "0x4c98967e",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The account a group's ownership has been offered to, or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 117,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_get_group_key",
+    "contract": "MessagingV2",
+    "message": "get_group_key",
+    "index": 46,
+    "selector": "0xa2fb260c",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's sealed key envelope for a group (epoch and data), or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 138,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_get_groups_of",
+    "contract": "MessagingV2",
+    "message": "get_groups_of",
+    "index": 47,
+    "selector": "0x91a90d46",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The ids of the groups an account belongs to. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 140,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_list_groups",
+    "contract": "MessagingV2",
+    "message": "list_groups",
+    "index": 48,
+    "selector": "0xe96aa40c",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Public groups from id `from`, at most `limit` (≤ 10), with the cursor for the next page. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "from",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 141,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_get_paid_message",
+    "contract": "MessagingV2",
+    "message": "get_paid_message",
+    "index": 49,
+    "selector": "0x8c0283df",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A paid message: sender, recipient, body, file URL, bid, fee, posted and expiry time. Null if unknown or settled. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 145,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_get_paid_inbox",
+    "contract": "MessagingV2",
+    "message": "get_paid_inbox",
+    "index": 50,
+    "selector": "0x235edbac",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's open paid messages, newest first: before `before` (null = latest), at most `limit` (≤ 10), with the next cursor. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "before",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 147,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_get_open_paid_count",
+    "contract": "MessagingV2",
+    "message": "get_open_paid_count",
+    "index": 51,
+    "selector": "0x9625f0c0",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "How many paid messages a sender has open (at most 20 at once). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "sender",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 126,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
     "name": "geode_profile_get_account_profile",
     "contract": "Profile",
     "message": "get_account_profile",
@@ -14249,6 +15826,31 @@ export const SKIPPED: readonly SkippedMessage[] = [
     "contract": "Messaging",
     "message": "clear_my_paid_inbox",
     "selector": "0xad0e1d61"
+  },
+  {
+    "contract": "MessagingV2",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "MessagingV2",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "MessagingV2",
+    "message": "set_fee_bps",
+    "selector": "0xd3f73e00"
+  },
+  {
+    "contract": "MessagingV2",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "MessagingV2",
+    "message": "withdraw_fees",
+    "selector": "0xf7e92e05"
   },
   {
     "contract": "Profile",

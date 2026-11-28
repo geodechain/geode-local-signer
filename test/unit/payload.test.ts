@@ -676,3 +676,29 @@ describe("AgentRing post_intent, propose_deal and reveal round-trip", () => {
     expect(() => encodeCall(t, { id: "1", preimage: H + "00" }, FORMAT)).toThrow();
   });
 });
+
+describe("Messaging v2 round-trips", () => {
+  it("send_dm with a plain body and a reply", () => {
+    const t = tool("geode_messagingv2_send_dm");
+    const args = { to: BOB, body: "[MCP-TEST] hello", file_url: "", encrypted: false, reply_to: "3" };
+    expect(decodeContractArgs(t, encodeCall(t, args, FORMAT), FORMAT)).toEqual(args);
+    expect(() => encodeCall(t, { ...args, body: "x".repeat(1025) }, FORMAT)).toThrow(/1024/);
+  });
+
+  it("set_username is bounded inside its Option, and null clears it", () => {
+    const t = tool("geode_messagingv2_set_username");
+    expect(decodeContractArgs(t, encodeCall(t, { username: "agent_one" }, FORMAT), FORMAT)).toEqual({ username: "agent_one" });
+    expect(decodeContractArgs(t, encodeCall(t, { username: null }, FORMAT), FORMAT)).toEqual({ username: null });
+    expect(() => encodeCall(t, { username: "x".repeat(33) }, FORMAT)).toThrow(/32/);
+  });
+
+  it("set_contact_rules and set_group_keys take lists of tuples (envelopes as hex)", () => {
+    const rules = tool("geode_messagingv2_set_contact_rules");
+    const r = [[ALICE, "Allow"], [BOB, null]];
+    expect(decodeContractArgs(rules, encodeCall(rules, { rules: r }, FORMAT), FORMAT)).toEqual({ rules: r });
+    const keys = tool("geode_messagingv2_set_group_keys");
+    const env = [[BOB, "0x" + "ab".repeat(80)]];
+    expect(decodeContractArgs(keys, encodeCall(keys, { group_id: "1", epoch: 2, envelopes: env }, FORMAT), FORMAT)).toEqual({ group_id: "1", epoch: 2, envelopes: env });
+    expect(() => encodeCall(keys, { group_id: "1", epoch: 2, envelopes: [[BOB, "0x" + "ab".repeat(129)]] }, FORMAT)).toThrow(/129 bytes; the maximum is 128/);
+  });
+});
