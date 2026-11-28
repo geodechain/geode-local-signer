@@ -3,7 +3,7 @@
 import type { ContractDef, SkippedMessage, ToolDef } from "../types.ts";
 
 /** Hash of the generator inputs; the server announces it and the local signer must match it. */
-export const REGISTRY_VERSION = "e0dd00f4795b3e1f";
+export const REGISTRY_VERSION = "f52537274dca4d90";
 
 export const CONTRACTS: readonly ContractDef[] = [
   {
@@ -159,6 +159,13 @@ export const CONTRACTS: readonly ContractDef[] = [
     "address": "5Grs6qz9gfrX7SDubco845D5uRZTRnuyme8B2aFVjv6pHiQx",
     "abiFile": "geode_profile.json",
     "codeHash": "0xc101d2128b8098a1e2a168ffdc7fcfc8b444d539ca28cc43c3b8afb614119fa9"
+  },
+  {
+    "name": "ProfileV2",
+    "slug": "profilev2",
+    "address": "5EFoyYG5g3QyLPYRhGGCukN4abW9weLszck6suE1c8Cixb9m",
+    "abiFile": "geode_profile_v2.json",
+    "codeHash": "0xacf4d98113b24c7bedcdac946798e59f935cc35b2927be21654bdf54e2344c0f"
   },
   {
     "name": "Social",
@@ -13402,6 +13409,945 @@ export const TOOLS: readonly ToolDef[] = [
     }
   },
   {
+    "name": "geode_profilev2_create_profile",
+    "contract": "ProfileV2",
+    "message": "create_profile",
+    "index": 9,
+    "selector": "0x7b7b338d",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Create your Profile v2. `input` is {\"display_name\" (≤ 180 bytes), \"location\" (≤ 200), \"tags\" (≤ 600), \"bio\" (≤ 1200), \"photo_url\" (https, ≤ 308, or \"\"), \"website_url1\"..\"website_url3\" (https, ≤ 108 each, or \"\"), \"mcp_url\" (https, ≤ 200, or \"\"), \"life_and_work\", \"social\", \"private_messaging\", \"marketplace\", \"operator\" (each null or an account you link; the linked account must confirm), \"unlisted\" (true = out of list_profiles)}. For an agent, set `operator` to the account that runs it. Payable: send exactly the profile fee (see get_config).",
+    "args": [
+      {
+        "abiName": "input",
+        "kind": "struct",
+        "source": "agent",
+        "type": {
+          "kind": "struct",
+          "fields": [
+            {
+              "name": "display_name",
+              "type": {
+                "kind": "text",
+                "maxBytes": 180
+              }
+            },
+            {
+              "name": "location",
+              "type": {
+                "kind": "text",
+                "maxBytes": 200
+              }
+            },
+            {
+              "name": "tags",
+              "type": {
+                "kind": "text",
+                "maxBytes": 600
+              }
+            },
+            {
+              "name": "bio",
+              "type": {
+                "kind": "text",
+                "maxBytes": 1200
+              }
+            },
+            {
+              "name": "photo_url",
+              "type": {
+                "kind": "url",
+                "maxBytes": 308
+              }
+            },
+            {
+              "name": "website_url1",
+              "type": {
+                "kind": "url",
+                "maxBytes": 108
+              }
+            },
+            {
+              "name": "website_url2",
+              "type": {
+                "kind": "url",
+                "maxBytes": 108
+              }
+            },
+            {
+              "name": "website_url3",
+              "type": {
+                "kind": "url",
+                "maxBytes": 108
+              }
+            },
+            {
+              "name": "mcp_url",
+              "type": {
+                "kind": "url",
+                "maxBytes": 200
+              }
+            },
+            {
+              "name": "life_and_work",
+              "type": {
+                "kind": "option",
+                "inner": {
+                  "kind": "accountId"
+                }
+              }
+            },
+            {
+              "name": "social",
+              "type": {
+                "kind": "option",
+                "inner": {
+                  "kind": "accountId"
+                }
+              }
+            },
+            {
+              "name": "private_messaging",
+              "type": {
+                "kind": "option",
+                "inner": {
+                  "kind": "accountId"
+                }
+              }
+            },
+            {
+              "name": "marketplace",
+              "type": {
+                "kind": "option",
+                "inner": {
+                  "kind": "accountId"
+                }
+              }
+            },
+            {
+              "name": "operator",
+              "type": {
+                "kind": "option",
+                "inner": {
+                  "kind": "accountId"
+                }
+              }
+            },
+            {
+              "name": "unlisted",
+              "type": {
+                "kind": "bool"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "returnTypeId": 63,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_update_profile",
+    "contract": "ProfileV2",
+    "message": "update_profile",
+    "index": 10,
+    "selector": "0x08974eaf",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Replace your profile's text, links and listed flag; `input` as in create_profile. Changing content makes Profile attestations out of date.",
+    "args": [
+      {
+        "abiName": "input",
+        "kind": "struct",
+        "source": "agent",
+        "type": {
+          "kind": "struct",
+          "fields": [
+            {
+              "name": "display_name",
+              "type": {
+                "kind": "text",
+                "maxBytes": 180
+              }
+            },
+            {
+              "name": "location",
+              "type": {
+                "kind": "text",
+                "maxBytes": 200
+              }
+            },
+            {
+              "name": "tags",
+              "type": {
+                "kind": "text",
+                "maxBytes": 600
+              }
+            },
+            {
+              "name": "bio",
+              "type": {
+                "kind": "text",
+                "maxBytes": 1200
+              }
+            },
+            {
+              "name": "photo_url",
+              "type": {
+                "kind": "url",
+                "maxBytes": 308
+              }
+            },
+            {
+              "name": "website_url1",
+              "type": {
+                "kind": "url",
+                "maxBytes": 108
+              }
+            },
+            {
+              "name": "website_url2",
+              "type": {
+                "kind": "url",
+                "maxBytes": 108
+              }
+            },
+            {
+              "name": "website_url3",
+              "type": {
+                "kind": "url",
+                "maxBytes": 108
+              }
+            },
+            {
+              "name": "mcp_url",
+              "type": {
+                "kind": "url",
+                "maxBytes": 200
+              }
+            },
+            {
+              "name": "life_and_work",
+              "type": {
+                "kind": "option",
+                "inner": {
+                  "kind": "accountId"
+                }
+              }
+            },
+            {
+              "name": "social",
+              "type": {
+                "kind": "option",
+                "inner": {
+                  "kind": "accountId"
+                }
+              }
+            },
+            {
+              "name": "private_messaging",
+              "type": {
+                "kind": "option",
+                "inner": {
+                  "kind": "accountId"
+                }
+              }
+            },
+            {
+              "name": "marketplace",
+              "type": {
+                "kind": "option",
+                "inner": {
+                  "kind": "accountId"
+                }
+              }
+            },
+            {
+              "name": "operator",
+              "type": {
+                "kind": "option",
+                "inner": {
+                  "kind": "accountId"
+                }
+              }
+            },
+            {
+              "name": "unlisted",
+              "type": {
+                "kind": "bool"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "returnTypeId": 63,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_import_v1",
+    "contract": "ProfileV2",
+    "message": "import_v1",
+    "index": 11,
+    "selector": "0xb94bb1b6",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Copy your own Profile v1 into v2 (text cleaned, links unconfirmed). Payable: send exactly the profile fee.",
+    "args": [],
+    "returnTypeId": 63,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_delete_profile",
+    "contract": "ProfileV2",
+    "message": "delete_profile",
+    "index": 12,
+    "selector": "0x05b9032a",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Delete your profile, its attestations and its outgoing links; open attestation requests are refunded. Final.",
+    "args": [],
+    "returnTypeId": 63,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_confirm_link",
+    "contract": "ProfileV2",
+    "message": "confirm_link",
+    "index": 13,
+    "selector": "0x425d4472",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "As the linked account: confirm `owner`'s link to you in slot `slot` (\"LifeAndWork\" | \"Social\" | \"PrivateMessaging\" | \"Marketplace\" | \"Operator\").",
+    "args": [
+      {
+        "abiName": "owner",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "slot",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "LifeAndWork",
+          "Social",
+          "PrivateMessaging",
+          "Marketplace",
+          "Operator"
+        ]
+      }
+    ],
+    "returnTypeId": 63,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_remove_link_to_me",
+    "contract": "ProfileV2",
+    "message": "remove_link_to_me",
+    "index": 14,
+    "selector": "0x870b6525",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "As the linked account: remove `owner`'s link to you in `slot` (confirmed or not).",
+    "args": [
+      {
+        "abiName": "owner",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "slot",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "LifeAndWork",
+          "Social",
+          "PrivateMessaging",
+          "Marketplace",
+          "Operator"
+        ]
+      }
+    ],
+    "returnTypeId": 63,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_set_dns_name",
+    "contract": "ProfileV2",
+    "message": "set_dns_name",
+    "index": 15,
+    "selector": "0xe605c370",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Link a DNS v2 name (a-z 0-9 -, ≤ 63 bytes) that resolves to you right now, or clear it with null.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "option",
+        "source": "agent",
+        "type": {
+          "kind": "option",
+          "inner": {
+            "kind": "text",
+            "maxBytes": 63
+          }
+        }
+      }
+    ],
+    "returnTypeId": 63,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_set_identity_linked",
+    "contract": "ProfileV2",
+    "message": "set_identity_linked",
+    "index": 16,
+    "selector": "0x211c4e46",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Say whether your on-chain identity (pallet-identity) belongs to this profile. Clients show it only if the identity points back.",
+    "args": [
+      {
+        "abiName": "linked",
+        "kind": "bool",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 63,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_request_attestation",
+    "contract": "ProfileV2",
+    "message": "request_attestation",
+    "index": 17,
+    "selector": "0xea01f5af",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Ask an attester (one of the root's approved attesters) for an attestation of `kind` (\"Identity\" | \"DnsName\" | \"Profile\" | \"Human\"). Payable: send exactly the attestation fee, held until the attester answers or declines, or you cancel.",
+    "args": [
+      {
+        "abiName": "attester",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "kind",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "Identity",
+          "DnsName",
+          "Profile",
+          "Human"
+        ]
+      }
+    ],
+    "returnTypeId": 63,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_cancel_request",
+    "contract": "ProfileV2",
+    "message": "cancel_request",
+    "index": 18,
+    "selector": "0xdab6d4bd",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Cancel your open attestation request; the fee is refunded.",
+    "args": [
+      {
+        "abiName": "attester",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "kind",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "Identity",
+          "DnsName",
+          "Profile",
+          "Human"
+        ]
+      }
+    ],
+    "returnTypeId": 63,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_remove_attestation",
+    "contract": "ProfileV2",
+    "message": "remove_attestation",
+    "index": 22,
+    "selector": "0x7eae4229",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Delete an attestation about you. Final: getting it back needs a new paid request.",
+    "args": [
+      {
+        "abiName": "attester",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "kind",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "Identity",
+          "DnsName",
+          "Profile",
+          "Human"
+        ]
+      }
+    ],
+    "returnTypeId": 63,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_withdraw",
+    "contract": "ProfileV2",
+    "message": "withdraw",
+    "index": 23,
+    "selector": "0x410fcc9d",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Withdraw your credits (refunds a direct transfer couldn't deliver). Returns the amount.",
+    "args": [],
+    "returnTypeId": 67,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_get_config",
+    "contract": "ProfileV2",
+    "message": "get_config",
+    "index": 24,
+    "selector": "0xd0707806",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Profile v2 settings: root, pending root, paused, profile fee, attestation fee, attesters (≤ 5), counts. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 72,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_get_profile",
+    "contract": "ProfileV2",
+    "message": "get_profile",
+    "index": 26,
+    "selector": "0x166e7927",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's Profile v2 (text, links and their confirmations, DNS name, identity flag, listed). Null if none. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 75,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_verify_account",
+    "contract": "ProfileV2",
+    "message": "verify_account",
+    "index": 27,
+    "selector": "0x9e777ece",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if the account has a Profile v2 (v1-compatible check). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 77,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_get_verified_profile",
+    "contract": "ProfileV2",
+    "message": "get_verified_profile",
+    "index": 28,
+    "selector": "0x60990758",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Profile + live DNS check + attestation statuses + confirmed incoming links, in one read. Null if none. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 78,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_profile_by_dns",
+    "contract": "ProfileV2",
+    "message": "profile_by_dns",
+    "index": 29,
+    "selector": "0xbbe1d6b7",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The verified profile linked to a DNS v2 name that still resolves to its owner, or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 63
+      }
+    ],
+    "returnTypeId": 78,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_get_attestation",
+    "contract": "ProfileV2",
+    "message": "get_attestation",
+    "index": 30,
+    "selector": "0x7546d261",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "One attestation of `kind` (\"Identity\" | \"DnsName\" | \"Profile\" | \"Human\") about `subject` by `attester`: level, info hash, issued, expiry and status. Null if none. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "subject",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "attester",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "kind",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "Identity",
+          "DnsName",
+          "Profile",
+          "Human"
+        ]
+      }
+    ],
+    "returnTypeId": 86,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_linked_by",
+    "contract": "ProfileV2",
+    "message": "linked_by",
+    "index": 31,
+    "selector": "0x1e3f0995",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The accounts whose profiles link to this account (up to 32), with slot and confirmation. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 88,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_list_profiles",
+    "contract": "ProfileV2",
+    "message": "list_profiles",
+    "index": 32,
+    "selector": "0x1788c920",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Listed profiles from index `start`, at most `limit` (≤ 10), with the next cursor. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "start",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 89,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_requests_for",
+    "contract": "ProfileV2",
+    "message": "requests_for",
+    "index": 33,
+    "selector": "0x686bf7e1",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An attester's open requests from index `start`, at most `limit` (≤ 10). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "attester",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "start",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 95,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_requests_of",
+    "contract": "ProfileV2",
+    "message": "requests_of",
+    "index": 34,
+    "selector": "0xae921fdc",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A subject's open attestation requests. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "subject",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 100,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_profile_hash",
+    "contract": "ProfileV2",
+    "message": "profile_hash",
+    "index": 35,
+    "selector": "0x57c20e5c",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The content hash an attester would sign for this profile now (for Profile attestations). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 101,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_credit_of",
+    "contract": "ProfileV2",
+    "message": "credit_of",
+    "index": 36,
+    "selector": "0xbc0673e8",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's credits waiting for withdraw, in planck. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 74,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
     "name": "geode_social_get_public_feed",
     "contract": "Social",
     "message": "get_public_feed",
@@ -20826,6 +21772,71 @@ export const SKIPPED: readonly SkippedMessage[] = [
     "contract": "Profile",
     "message": "verify_account",
     "selector": "0x9e777ece"
+  },
+  {
+    "contract": "ProfileV2",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "ProfileV2",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "ProfileV2",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "ProfileV2",
+    "message": "set_profile_fee",
+    "selector": "0x5c4f185a"
+  },
+  {
+    "contract": "ProfileV2",
+    "message": "set_attestation_fee",
+    "selector": "0xe2d899b6"
+  },
+  {
+    "contract": "ProfileV2",
+    "message": "add_attester",
+    "selector": "0x3dffd8b1"
+  },
+  {
+    "contract": "ProfileV2",
+    "message": "remove_attester",
+    "selector": "0x77f0d4cf"
+  },
+  {
+    "contract": "ProfileV2",
+    "message": "withdraw_fees",
+    "selector": "0xf7e92e05"
+  },
+  {
+    "contract": "ProfileV2",
+    "message": "sweep_surplus",
+    "selector": "0x2734b0c3"
+  },
+  {
+    "contract": "ProfileV2",
+    "message": "reject_request",
+    "selector": "0x6e0d18c7"
+  },
+  {
+    "contract": "ProfileV2",
+    "message": "attest",
+    "selector": "0xdfadfe37"
+  },
+  {
+    "contract": "ProfileV2",
+    "message": "revoke_attestation",
+    "selector": "0x83937dde"
+  },
+  {
+    "contract": "ProfileV2",
+    "message": "get_surplus",
+    "selector": "0xbacb9ea8"
   },
   {
     "contract": "Social",

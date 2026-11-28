@@ -328,6 +328,12 @@ export function encodeCall(
 
 const TIMESTAMP_FIELDS = new Set(["timestamp", "member_since", "last_update", "order_timestamp", "time_delivered"]);
 const ACCOUNT_ID_PATH = "ink_primitives::types::AccountId";
+/** Smallest encoding of each primitive (a str is at least its 1-byte length prefix). */
+const PRIMITIVE_MIN_SIZE: ReadonlyMap<string, number> = new Map([
+  ["bool", 1], ["u8", 1], ["u16", 2], ["u32", 4], ["u64", 8], ["u128", 16],
+  ["i8", 1], ["i16", 2], ["i32", 4], ["i64", 8], ["i128", 16], ["str", 1],
+]);
+const SIGNED_WIDTH: ReadonlyMap<string, 1 | 2 | 4 | 8 | 16> = new Map([["i8", 1], ["i16", 2], ["i32", 4], ["i64", 8], ["i128", 16]]);
 const HASH_PATH = "ink_primitives::types::Hash";
 
 export function formatBalance(raw: bigint, decimals: number): string {
@@ -369,7 +375,7 @@ class Decoder {
     if (depth > 64) return 0;
     const d = this.type(id).def;
     let size = 0;
-    if (d.primitive !== undefined) size = { bool: 1, u8: 1, u16: 2, u32: 4, u64: 8, u128: 16 }[d.primitive] ?? 0;
+    if (d.primitive !== undefined) size = PRIMITIVE_MIN_SIZE.get(d.primitive) ?? 0;
     else if (d.sequence !== undefined) size = 1;
     else if (d.array !== undefined) size = d.array.len * this.minSize(d.array.type, depth + 1);
     else if (d.tuple !== undefined) size = d.tuple.reduce((n, t) => n + this.minSize(t, depth + 1), 0);
@@ -410,6 +416,19 @@ class Decoder {
           const v = r.u128();
           if (hint.typeName === "Balance") return { raw: v.toString(), geode: formatBalance(v, this.fmt.decimals) };
           return v.toString();
+        }
+        case "i8":
+        case "i16":
+        case "i32":
+          return Number(r.int(SIGNED_WIDTH.get(d.primitive)!));
+        case "i64":
+        case "i128":
+          return r.int(SIGNED_WIDTH.get(d.primitive)!).toString();
+        case "str": {
+          // A Rust String: SCALE-encoded exactly like Vec<u8> of UTF-8.
+          const bytes = r.bytesFixed(r.compactLength(1));
+          const text = tryUtf8(bytes);
+          return text === undefined ? { hex: toHex(bytes) } : stripHidden(text);
         }
         default:
           throw new Error(`ABI: unsupported primitive ${d.primitive}`);

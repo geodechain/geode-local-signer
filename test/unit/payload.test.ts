@@ -828,3 +828,22 @@ describe("DNS v2 round-trips", () => {
     expect(TOOLS.find((x) => x.name === "geode_dnsv2_make_commitment")).toBeUndefined();
   });
 });
+
+describe("Profile v2 round-trips", () => {
+  const input = {
+    display_name: "[MCP-TEST] agent", location: "", tags: "agents", bio: "", photo_url: "", website_url1: "https://example.com", website_url2: "", website_url3: "",
+    mcp_url: "https://mcp.example.com", life_and_work: null, social: null, private_messaging: null, marketplace: null, operator: ALICE, unlisted: false,
+  };
+
+  it("create_profile bounds every text and requires https links", () => {
+    const t = tool("geode_profilev2_create_profile");
+    const d = decodeContractArgs(t, encodeCall(t, { input }, FORMAT), FORMAT) as { input: typeof input };
+    expect(d.input).toEqual(input);
+    expect(() => encodeCall(t, { input: { ...input, bio: "x".repeat(1201) } }, FORMAT)).toThrow(/1200/);
+    expect(() => encodeCall(t, { input: { ...input, mcp_url: "http://mcp.example.com" } }, FORMAT)).toThrow();
+  });
+
+  it("the attester's own calls are not tools", () => {
+    for (const m of ["attest", "reject_request", "revoke_attestation"]) expect(TOOLS.find((x) => x.name === `geode_profilev2_${m}`)).toBeUndefined();
+  });
+});
