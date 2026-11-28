@@ -504,3 +504,35 @@ describe("Conditional Escrow create_escrow and reveal round-trip", () => {
     expect(() => decodeContractArgs(t, bad, FORMAT)).toThrow(/257 bytes exceeds its 256-byte bound/);
   });
 });
+
+describe("Swarm Treasury propose round-trips every proposal kind", () => {
+  it("Spend, Award, Distribute and SetParams", () => {
+    const t = tool("geode_swarmtreasury_propose");
+    const ref = "0x" + "56".repeat(32);
+    const params = {
+      board: null,
+      quorum_bps: 2000,
+      voting_period_ms: "604800000",
+      grace_period_ms: "86400000",
+      proposal_bond: "10",
+      min_deposit: "1",
+      deposit_lock_ms: "0",
+      spend_allowance: "0",
+      award_allowance: "0",
+      allowance_period_ms: "2592000000",
+    };
+    const kinds = [{ Spend: { recipient: BOB, amount: "3" } }, { Award: { member: ALICE, shares: "1000" } }, { Distribute: { amount: "2" } }, { SetParams: params }];
+    for (const kind of kinds) {
+      const d = decodeContractArgs(t, encodeCall(t, { kind, ref_hash: ref }, FORMAT), FORMAT) as { kind: Record<string, Record<string, unknown>> };
+      const [name] = Object.keys(kind);
+      expect(Object.keys(d.kind)).toEqual([name]);
+    }
+    const sp = decodeContractArgs(t, encodeCall(t, { kind: { SetParams: params }, ref_hash: ref }, FORMAT), FORMAT) as {
+      kind: { SetParams: { proposal_bond: { geode: string }; award_allowance: string; board: null } };
+    };
+    expect(sp.kind.SetParams.proposal_bond.geode).toBe("10");
+    expect(sp.kind.SetParams.award_allowance).toBe("0");
+    expect(sp.kind.SetParams.board).toBeNull();
+    expect(() => encodeCall(t, { kind: { SetParams: { ...params, quorum_bps: undefined } }, ref_hash: ref }, FORMAT)).toThrow();
+  });
+});

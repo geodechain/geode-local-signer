@@ -3,7 +3,7 @@
 import type { ContractDef, SkippedMessage, ToolDef } from "../types.ts";
 
 /** Hash of the generator inputs; the server announces it and the local signer must match it. */
-export const REGISTRY_VERSION = "fed5291e39230db7";
+export const REGISTRY_VERSION = "e0263641dd27d15b";
 
 export const CONTRACTS: readonly ContractDef[] = [
   {
@@ -110,6 +110,13 @@ export const CONTRACTS: readonly ContractDef[] = [
     "address": "5EfsiTAckWjzbCUS9nuBYHqy5M2bzNNbFgJVuD94JbBEuqBH",
     "abiFile": "swarm_board.json",
     "codeHash": "0x4867aa2353970ba463f4b92a4697f9b0794b99f18c84cf972f34f103c5bc6880"
+  },
+  {
+    "name": "SwarmTreasury",
+    "slug": "swarmtreasury",
+    "address": "5Cbh4C9CzViCF4t3dp9oGCUUwTRM1cUZbFpUHF7Tud7A6tRd",
+    "abiFile": "swarm_treasury.json",
+    "codeHash": "0x212485833c5ae683adc70e0df8bda5b5a9d61973780392a0fcb7cea9b17ef2e6"
   },
   {
     "name": "ToolRegistry",
@@ -9347,6 +9354,792 @@ export const TOOLS: readonly ToolDef[] = [
     }
   },
   {
+    "name": "geode_swarmtreasury_deposit",
+    "contract": "SwarmTreasury",
+    "message": "deposit",
+    "index": 0,
+    "selector": "0x2d10c9bd",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Members only: buy shares at the current price (pot ÷ total shares). Payable: the GEODE sent is deposited. Fails if fewer than `min_shares` would be minted (slippage guard). Shares are whole units (a string of digits), not GEODE. Returns the shares minted. Fails while paused.",
+    "args": [
+      {
+        "abiName": "min_shares",
+        "kind": "u128",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 36,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_donate",
+    "contract": "SwarmTreasury",
+    "message": "donate",
+    "index": 1,
+    "selector": "0x3a139bdc",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Anyone: add GEODE to the pot without receiving shares (income, a gift). Raises the value of every share. Payable: the GEODE sent. `ref_hash` hashes an off-chain reference.",
+    "args": [
+      {
+        "abiName": "ref_hash",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 32,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_absorb",
+    "contract": "SwarmTreasury",
+    "message": "absorb",
+    "index": 2,
+    "selector": "0xaa5e3344",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone: count GEODE that arrived by plain transfer into the pot. Returns the amount absorbed (may be 0).",
+    "args": [],
+    "returnTypeId": 36,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_withdraw",
+    "contract": "SwarmTreasury",
+    "message": "withdraw",
+    "index": 3,
+    "selector": "0x410fcc9d",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Rage-quit: burn `shares` of yours for their pro-rata part of the pot (shares × pot ÷ total shares). Fails if you'd receive less than `min_amount` GEODE, or while your shares are locked by a deposit lock or a yes vote. Shares are whole units (a string of digits), not GEODE. Returns the amount paid.",
+    "args": [
+      {
+        "abiName": "shares",
+        "kind": "u128",
+        "source": "agent"
+      },
+      {
+        "abiName": "min_amount",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 36,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_claim_rewards",
+    "contract": "SwarmTreasury",
+    "message": "claim_rewards",
+    "index": 4,
+    "selector": "0x8027650c",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Claim your share of every past Distribute proposal. Any time. Returns the amount paid.",
+    "args": [],
+    "returnTypeId": 36,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_propose",
+    "contract": "SwarmTreasury",
+    "message": "propose",
+    "index": 5,
+    "selector": "0xcb14b5b5",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Members only: open a proposal. `kind` is {\"Spend\": {\"recipient\": <address>, \"amount\": \"<GEODE>\"}}, {\"Award\": {\"member\": <address>, \"shares\": \"<shares>\"}}, {\"Distribute\": {\"amount\": \"<GEODE>\"}} or {\"SetParams\": {…all of the treasury's params (see `geode_swarmtreasury_params`)…}}. `ref_hash` hashes the off-chain rationale. Payable: send exactly the params' `proposal_bond`. Returns the proposal id.",
+    "args": [
+      {
+        "abiName": "kind",
+        "kind": "variant",
+        "source": "agent",
+        "type": {
+          "kind": "variant",
+          "variants": [
+            {
+              "name": "Spend",
+              "fields": [
+                {
+                  "name": "recipient",
+                  "type": {
+                    "kind": "accountId"
+                  }
+                },
+                {
+                  "name": "amount",
+                  "type": {
+                    "kind": "balance"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Award",
+              "fields": [
+                {
+                  "name": "member",
+                  "type": {
+                    "kind": "accountId"
+                  }
+                },
+                {
+                  "name": "shares",
+                  "type": {
+                    "kind": "u128"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Distribute",
+              "fields": [
+                {
+                  "name": "amount",
+                  "type": {
+                    "kind": "balance"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "SetParams",
+              "fields": [
+                {
+                  "name": "_0",
+                  "type": {
+                    "kind": "struct",
+                    "fields": [
+                      {
+                        "name": "board",
+                        "type": {
+                          "kind": "option",
+                          "inner": {
+                            "kind": "accountId"
+                          }
+                        }
+                      },
+                      {
+                        "name": "quorum_bps",
+                        "type": {
+                          "kind": "u16"
+                        }
+                      },
+                      {
+                        "name": "voting_period_ms",
+                        "type": {
+                          "kind": "u64"
+                        }
+                      },
+                      {
+                        "name": "grace_period_ms",
+                        "type": {
+                          "kind": "u64"
+                        }
+                      },
+                      {
+                        "name": "proposal_bond",
+                        "type": {
+                          "kind": "balance"
+                        }
+                      },
+                      {
+                        "name": "min_deposit",
+                        "type": {
+                          "kind": "balance"
+                        }
+                      },
+                      {
+                        "name": "deposit_lock_ms",
+                        "type": {
+                          "kind": "u64"
+                        }
+                      },
+                      {
+                        "name": "spend_allowance",
+                        "type": {
+                          "kind": "balance"
+                        }
+                      },
+                      {
+                        "name": "award_allowance",
+                        "type": {
+                          "kind": "u128"
+                        }
+                      },
+                      {
+                        "name": "allowance_period_ms",
+                        "type": {
+                          "kind": "u64"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "unnamed": true
+            }
+          ]
+        }
+      },
+      {
+        "abiName": "ref_hash",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 38,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_vote",
+    "contract": "SwarmTreasury",
+    "message": "vote",
+    "index": 6,
+    "selector": "0x083be260",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Members only: vote yes or no, weighted by your shares now (shares acquired after the proposal opened can't vote on it). One vote per account, final; a yes vote locks your shares until the proposal is processed.",
+    "args": [
+      {
+        "abiName": "proposal_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "approve",
+        "kind": "bool",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 32,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_process",
+    "contract": "SwarmTreasury",
+    "message": "process",
+    "index": 7,
+    "selector": "0xe9bd0058",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone, after the voting and grace periods: tally the proposal and, if it passed (yes > no and yes ≥ the quorum), carry it out. Returns the final status. Never paused.",
+    "args": [
+      {
+        "abiName": "proposal_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 40,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_cancel_proposal",
+    "contract": "SwarmTreasury",
+    "message": "cancel_proposal",
+    "index": 8,
+    "selector": "0xe204dd12",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Proposer only, while nobody has voted: cancel the proposal and get the bond back.",
+    "args": [
+      {
+        "abiName": "proposal_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 32,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_params",
+    "contract": "SwarmTreasury",
+    "message": "params",
+    "index": 18,
+    "selector": "0xf5353fe9",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The treasury's parameters: linked Swarm Board (membership), quorum, voting/grace periods, proposal bond, minimum deposit, deposit lock, and root's per-period spend/award allowances. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 44,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_is_paused",
+    "contract": "SwarmTreasury",
+    "message": "is_paused",
+    "index": 19,
+    "selector": "0xfa7d505b",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Whether deposits, new proposals and root allowance actions are paused (votes, processing, withdrawals and claims always work). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 45,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_is_member",
+    "contract": "SwarmTreasury",
+    "message": "is_member",
+    "index": 20,
+    "selector": "0x4efcf717",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Whether an account may deposit, propose and vote (root, the allow-list, or a Writer/Admin of the linked Swarm Board). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 45,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_is_allowed",
+    "contract": "SwarmTreasury",
+    "message": "is_allowed",
+    "index": 21,
+    "selector": "0xb3151833",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Whether an account is on the treasury's own allow-list. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 45,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_allowed_count",
+    "contract": "SwarmTreasury",
+    "message": "allowed_count",
+    "index": 22,
+    "selector": "0xa2fceba7",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of accounts on the allow-list. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 46,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_get_member",
+    "contract": "SwarmTreasury",
+    "message": "get_member",
+    "index": 23,
+    "selector": "0xc32af15e",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A shareholder's record: shares, GEODE deposited, shares awarded, withdrawn, rewards claimed and owed, and lock time. Null if never a holder. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 47,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_holder_count",
+    "contract": "SwarmTreasury",
+    "message": "holder_count",
+    "index": 24,
+    "selector": "0xce83a421",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of accounts holding shares. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 46,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_pending_rewards",
+    "contract": "SwarmTreasury",
+    "message": "pending_rewards",
+    "index": 25,
+    "selector": "0x46daed48",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "GEODE an account can claim now from past distributions. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 49,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_total_shares",
+    "contract": "SwarmTreasury",
+    "message": "total_shares",
+    "index": 26,
+    "selector": "0xaca19d26",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Total shares outstanding. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 49,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_pot",
+    "contract": "SwarmTreasury",
+    "message": "pot",
+    "index": 27,
+    "selector": "0xd096c0d0",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "GEODE in the shared pot (backs the shares). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 49,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_surplus",
+    "contract": "SwarmTreasury",
+    "message": "surplus",
+    "index": 28,
+    "selector": "0x18c1324f",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "GEODE in the contract not yet counted into the pot (`geode_swarmtreasury_absorb` adds it). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 49,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_liabilities",
+    "contract": "SwarmTreasury",
+    "message": "liabilities",
+    "index": 29,
+    "selector": "0x969217fb",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "(pot, rewards reserved, proposal bonds held), in planck. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_value_of",
+    "contract": "SwarmTreasury",
+    "message": "value_of",
+    "index": 30,
+    "selector": "0x3af089f6",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "GEODE that `shares` are worth now. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "shares",
+        "kind": "u128",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 49,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_shares_for_deposit",
+    "contract": "SwarmTreasury",
+    "message": "shares_for_deposit",
+    "index": 31,
+    "selector": "0x7f16d90c",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Shares a deposit of `amount` GEODE would mint now (null if not possible). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "amount",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 52,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_get_proposal",
+    "contract": "SwarmTreasury",
+    "message": "get_proposal",
+    "index": 32,
+    "selector": "0xba4dc5ec",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A proposal: proposer, kind, rationale hash, bond, voting and grace ends, quorum, share snapshot, yes/no, voters and status. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "proposal_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 54,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_proposal_count",
+    "contract": "SwarmTreasury",
+    "message": "proposal_count",
+    "index": 33,
+    "selector": "0x38fddd01",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of proposals ever opened (ids 0..count-1). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 56,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_is_passing",
+    "contract": "SwarmTreasury",
+    "message": "is_passing",
+    "index": 34,
+    "selector": "0xd33755ae",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Whether a proposal would pass if tallied now. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "proposal_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 45,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_vote_of",
+    "contract": "SwarmTreasury",
+    "message": "vote_of",
+    "index": 35,
+    "selector": "0xa992d8c2",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "How an account voted on a proposal: true, false or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "proposal_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "voter",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 57,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
     "name": "geode_toolregistry_register_service",
     "contract": "ToolRegistry",
     "message": "register_service",
@@ -10674,6 +11467,56 @@ export const SKIPPED: readonly SkippedMessage[] = [
     "contract": "SwarmBoard",
     "message": "fees_accrued",
     "selector": "0x26842f34"
+  },
+  {
+    "contract": "SwarmTreasury",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "SwarmTreasury",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "SwarmTreasury",
+    "message": "set_member",
+    "selector": "0xb38d4a71"
+  },
+  {
+    "contract": "SwarmTreasury",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "SwarmTreasury",
+    "message": "allowance_spend",
+    "selector": "0x4fb7b9f1"
+  },
+  {
+    "contract": "SwarmTreasury",
+    "message": "allowance_award",
+    "selector": "0x0b8c239b"
+  },
+  {
+    "contract": "SwarmTreasury",
+    "message": "lower_allowances",
+    "selector": "0xbf1e24d2"
+  },
+  {
+    "contract": "SwarmTreasury",
+    "message": "root",
+    "selector": "0x0859bfce"
+  },
+  {
+    "contract": "SwarmTreasury",
+    "message": "pending_root",
+    "selector": "0x38cb58ec"
+  },
+  {
+    "contract": "SwarmTreasury",
+    "message": "allowance_left",
+    "selector": "0xec7824e3"
   },
   {
     "contract": "ToolRegistry",
