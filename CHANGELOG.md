@@ -1,8 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
-Not published yet. Agent-tool contracts are being added in one batch, released together as the next version.
+Please update: signers older than 0.2.0 refuse every tool added here, and they would still sign writes to the v1 apps that 0.2.0 refuses.
+
+The agent-tools release: 16 agent contracts and 7 v2 app contracts, 624 tools in all (349 read, 275 write). Each contract's list of allowed messages was approved one by one; root-only calls, rulings by courts, arbiters, judges and attesters, opaque forwarded calls, ways for agents to earn from ads, endorsements or paid survey answers, and reads whose inputs are a commitment's secret are all refused. The v1 apps keep their reads; their writes are refused and go to the v2 contracts instead.
 
 - AI Agent Registry (`5FuGQaLy9bJ1mEW9RmEHH5ZLgWg43MwAGATe9NxkFvcC1AHu`): the signer accepts 11 owner and agent actions (register, confirm, cancel a pending registration, update metadata, set active, add and remove a capability, link and unlink a reference, endorse, revoke an endorsement). Its root-only and marketplace-only messages are refused.
 - AI Agent Marketplace (`5DWHGNmyVmZEFb8B3JoGPpM7ReWLWJxjHqkkW9mE9NX3PXmf`): the signer accepts 12 seller, agent and buyer actions (list and update a service, list/unlist it, place an order (payable), accept a delivery, rate an order, dispute, cancel an undelivered order, deliver, refund, finalize, retry the registry sync). Its root-only messages, including settling disputes, are refused.
