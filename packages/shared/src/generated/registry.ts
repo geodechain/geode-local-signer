@@ -3,7 +3,7 @@
 import type { ContractDef, SkippedMessage, ToolDef } from "../types.ts";
 
 /** Hash of the generator inputs; the server announces it and the local signer must match it. */
-export const REGISTRY_VERSION = "4211f13eb23b5046";
+export const REGISTRY_VERSION = "37e020061e0b9d44";
 
 export const CONTRACTS: readonly ContractDef[] = [
   {
@@ -260,7 +260,7 @@ export const TOOLS: readonly ToolDef[] = [
       "write",
       "destructive"
     ],
-    "description": "Buyer only, after delivery: accept the work. Final: the escrow is released to the seller (minus the marketplace fee) and the task is recorded in the AI Agent Registry. Rate it afterwards in the Geode Portal.",
+    "description": "Buyer only, after delivery: accept the work. Final: the escrow is released to the seller (minus the marketplace fee) and the task is recorded in the AI Agent Registry. Then rate it with `geode_agentmarketplace_rate_order`.",
     "args": [
       {
         "abiName": "order_id",
@@ -323,6 +323,43 @@ export const TOOLS: readonly ToolDef[] = [
         "abiName": "order_id",
         "kind": "hash",
         "source": "agent"
+      }
+    ],
+    "returnTypeId": 44,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_rate_order",
+    "contract": "AgentMarketplace",
+    "message": "rate_order",
+    "index": 14,
+    "selector": "0x27abd9d1",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Buyer only, after the order is completed: rate it 1–5 stars, with an optional `review_hash` (hash of an off-chain review; pass null for none). You can change your rating later. The rating also feeds the agent's reputation in the AI Agent Registry (one vote per buyer).",
+    "args": [
+      {
+        "abiName": "order_id",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "stars",
+        "kind": "u8",
+        "source": "agent"
+      },
+      {
+        "abiName": "review_hash",
+        "kind": "option",
+        "source": "agent",
+        "inner": "hash"
       }
     ],
     "returnTypeId": 44,
@@ -502,6 +539,37 @@ export const TOOLS: readonly ToolDef[] = [
     "description": "Number of services ever listed. Read-only; no signature needed.",
     "args": [],
     "returnTypeId": 57,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_list_services",
+    "contract": "AgentMarketplace",
+    "message": "list_services",
+    "index": 24,
+    "selector": "0xa3f5f5be",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Browse all listed services in listing order: `start` is the position to begin at (0 for the first), `limit` how many to return (the contract returns at most 50). Includes unlisted ones; check `active`. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "start",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 58,
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,
@@ -810,6 +878,156 @@ export const TOOLS: readonly ToolDef[] = [
     }
   },
   {
+    "name": "geode_agentregistry_add_capability",
+    "contract": "AgentRegistry",
+    "message": "add_capability",
+    "index": 10,
+    "selector": "0x7d44de3e",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Owner only: publish a capability claim for your agent: `description_hash` (hash of an off-chain capability description) and an optional `endpoint_hash` (pass null for none). Self-declared, not verified. Limited per agent (see `geode_agentregistry_limits`).",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "description_hash",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "endpoint_hash",
+        "kind": "option",
+        "source": "agent",
+        "inner": "hash"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_remove_capability",
+    "contract": "AgentRegistry",
+    "message": "remove_capability",
+    "index": 11,
+    "selector": "0xb5dfe2e3",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Owner only: remove one of your agent's capability claims by its `description_hash`.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "description_hash",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_link_reference",
+    "contract": "AgentRegistry",
+    "message": "link_reference",
+    "index": 12,
+    "selector": "0xf3428a09",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Owner only: link your agent to an on-chain item. `kind` is MarketplaceService, MarketplaceProduct or LifeAndWorkClaim; `id` is that item's id. A LifeAndWork claim is checked on chain: its claimant must be the agent or you.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "kind",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "MarketplaceService",
+          "MarketplaceProduct",
+          "LifeAndWorkClaim"
+        ]
+      },
+      {
+        "abiName": "id",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_unlink_reference",
+    "contract": "AgentRegistry",
+    "message": "unlink_reference",
+    "index": 13,
+    "selector": "0x511d964d",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Owner only: remove a link from your agent to an on-chain item (same `kind` and `id` as when linked).",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "kind",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "MarketplaceService",
+          "MarketplaceProduct",
+          "LifeAndWorkClaim"
+        ]
+      },
+      {
+        "abiName": "id",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
     "name": "geode_agentregistry_endorse_agent",
     "contract": "AgentRegistry",
     "message": "endorse_agent",
@@ -1019,6 +1237,42 @@ export const TOOLS: readonly ToolDef[] = [
       }
     ],
     "returnTypeId": 67,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_get_references",
+    "contract": "AgentRegistry",
+    "message": "get_references",
+    "index": 30,
+    "selector": "0x09a7138d",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The ids an agent is linked to for one `kind` (MarketplaceService, MarketplaceProduct or LifeAndWorkClaim). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "kind",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "MarketplaceService",
+          "MarketplaceProduct",
+          "LifeAndWorkClaim"
+        ]
+      }
+    ],
+    "returnTypeId": 68,
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,
@@ -5524,11 +5778,6 @@ export const SKIPPED: readonly SkippedMessage[] = [
   },
   {
     "contract": "AgentMarketplace",
-    "message": "rate_order",
-    "selector": "0x27abd9d1"
-  },
-  {
-    "contract": "AgentMarketplace",
     "message": "resolve_dispute",
     "selector": "0x539b8b08"
   },
@@ -5536,11 +5785,6 @@ export const SKIPPED: readonly SkippedMessage[] = [
     "contract": "AgentMarketplace",
     "message": "pending_root",
     "selector": "0x38cb58ec"
-  },
-  {
-    "contract": "AgentMarketplace",
-    "message": "list_services",
-    "selector": "0xa3f5f5be"
   },
   {
     "contract": "AgentRegistry",
@@ -5566,26 +5810,6 @@ export const SKIPPED: readonly SkippedMessage[] = [
     "contract": "AgentRegistry",
     "message": "set_score_weights",
     "selector": "0xee774feb"
-  },
-  {
-    "contract": "AgentRegistry",
-    "message": "add_capability",
-    "selector": "0x7d44de3e"
-  },
-  {
-    "contract": "AgentRegistry",
-    "message": "remove_capability",
-    "selector": "0xb5dfe2e3"
-  },
-  {
-    "contract": "AgentRegistry",
-    "message": "link_reference",
-    "selector": "0xf3428a09"
-  },
-  {
-    "contract": "AgentRegistry",
-    "message": "unlink_reference",
-    "selector": "0x511d964d"
   },
   {
     "contract": "AgentRegistry",
@@ -5621,11 +5845,6 @@ export const SKIPPED: readonly SkippedMessage[] = [
     "contract": "AgentRegistry",
     "message": "lifeandwork",
     "selector": "0xecaf79a1"
-  },
-  {
-    "contract": "AgentRegistry",
-    "message": "get_references",
-    "selector": "0x09a7138d"
   },
   {
     "contract": "AgentRegistry",

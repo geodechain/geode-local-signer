@@ -286,3 +286,35 @@ describe("decodeContractArgs is strict for Option, enum, u16 and u32 arguments",
   });
 });
 
+
+describe("the unlocked agent-tool calls round-trip through the signer's decoder", () => {
+  const H = "0x" + "cd".repeat(32);
+
+  it("rate_order with and without a review hash", () => {
+    const t = tool("geode_agentmarketplace_rate_order");
+    for (const review_hash of [null, H]) {
+      const args = { order_id: H, stars: 5, review_hash };
+      expect(decodeContractArgs(t, encodeCall(t, args, FORMAT), FORMAT)).toEqual(args);
+    }
+  });
+
+  it("link_reference for every LinkKind, and refuses an unknown kind", () => {
+    const t = tool("geode_agentregistry_link_reference");
+    for (const kind of ["MarketplaceService", "MarketplaceProduct", "LifeAndWorkClaim"]) {
+      const args = { agent: ALICE, kind, id: H };
+      expect(decodeContractArgs(t, encodeCall(t, args, FORMAT), FORMAT)).toEqual(args);
+    }
+    expect(() => encodeCall(t, { agent: ALICE, kind: "Profile", id: H }, FORMAT)).toThrow(/one of/);
+    const bad = encodeCall(t, { agent: ALICE, kind: "LifeAndWorkClaim", id: H }, FORMAT);
+    bad[4 + 32] = 3; // the kind byte, after selector + agent
+    expect(() => decodeContractArgs(t, bad, FORMAT)).toThrow(/enum index 3/);
+  });
+
+  it("add_capability with and without an endpoint hash", () => {
+    const t = tool("geode_agentregistry_add_capability");
+    for (const endpoint_hash of [null, H]) {
+      const args = { agent: BOB, description_hash: H, endpoint_hash };
+      expect(decodeContractArgs(t, encodeCall(t, args, FORMAT), FORMAT)).toEqual(args);
+    }
+  });
+});
