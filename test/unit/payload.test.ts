@@ -644,3 +644,35 @@ describe("Trigger Registry create_trigger and check_and_fire round-trip", () => 
     expect(() => encodeCall(t, { id: "2", witness: [null, null, null, null] }, FORMAT)).toThrow(/more than 3 items/);
   });
 });
+
+describe("AgentRing post_intent, propose_deal and reveal round-trip", () => {
+  const H = "0x" + "de".repeat(32);
+  const leg = (payer: string, receiver: string, kind: string, refund: string) => ({
+    payer, receiver, kind, chain: kind === "Native" ? "geode" : "eip155:1", asset: kind === "Native" ? "GEODE" : "eip155:1/slip44:60",
+    amount: "1000000000000", from_addr: kind === "Native" ? "" : "0xabc", to_addr: kind === "Native" ? "" : "0xdef", refund_after_s: refund, deliver_window_s: "0", bond: "0", intent: null,
+  });
+
+  it("post_intent bounds chain ids at 64 bytes", () => {
+    const t = tool("geode_agentring_post_intent");
+    const spec = { give: { chain: "geode", asset: "GEODE", amount: "5000000000000" }, give_from: "", want: { chain: "eip155:1", asset: "eip155:1/slip44:60", amount: "1000" }, want_to: "0xdef", min_fill: "0", allow_bonded: false, expires_at: "1767225600000", terms_hash: null };
+    const d = decodeContractArgs(t, encodeCall(t, { spec }, FORMAT), FORMAT) as { spec: typeof spec };
+    expect(d.spec).toEqual(spec);
+    expect(() => encodeCall(t, { spec: { ...spec, give: { ...spec.give, chain: "x".repeat(65) } } }, FORMAT)).toThrow(/64/);
+  });
+
+  it("propose_deal with a fixed 32-byte hash and at most 4 legs", () => {
+    const t = tool("geode_agentring_propose_deal");
+    const legs = [leg(ALICE, BOB, "Native", "1767229200"), leg(BOB, ALICE, "Htlc", "1767232800")];
+    const d = decodeContractArgs(t, encodeCall(t, { hash: H, legs, accept_by: "1767225600000" }, FORMAT), FORMAT) as { hash: string; legs: { kind: string; to_addr: string }[] };
+    expect(d.hash).toBe(H);
+    expect(d.legs.map((l) => [l.kind, l.to_addr])).toEqual([["Native", ""], ["Htlc", "0xdef"]]);
+    expect(() => encodeCall(t, { hash: H, legs: Array(5).fill(legs[0]), accept_by: "1" }, FORMAT)).toThrow(/more than 4 items/);
+    expect(() => encodeCall(t, { hash: "0x" + "de".repeat(31), legs, accept_by: "1" }, FORMAT)).toThrow();
+  });
+
+  it("reveal takes exactly 32 bytes", () => {
+    const t = tool("geode_agentring_reveal");
+    expect(decodeContractArgs(t, encodeCall(t, { id: "1", preimage: H }, FORMAT), FORMAT)).toEqual({ id: "1", preimage: H });
+    expect(() => encodeCall(t, { id: "1", preimage: H + "00" }, FORMAT)).toThrow();
+  });
+});

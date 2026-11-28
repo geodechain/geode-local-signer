@@ -3,7 +3,7 @@
 import type { ContractDef, SkippedMessage, ToolDef } from "../types.ts";
 
 /** Hash of the generator inputs; the server announces it and the local signer must match it. */
-export const REGISTRY_VERSION = "8fa1b4be60219179";
+export const REGISTRY_VERSION = "3762954fdebd3c17";
 
 export const CONTRACTS: readonly ContractDef[] = [
   {
@@ -40,6 +40,13 @@ export const CONTRACTS: readonly ContractDef[] = [
     "address": "5FuGQaLy9bJ1mEW9RmEHH5ZLgWg43MwAGATe9NxkFvcC1AHu",
     "abiFile": "ai_registry.json",
     "codeHash": "0x596d961d308b73ca0c8c8d76b687fff2266f3be293247164895c05a25d95017e"
+  },
+  {
+    "name": "AgentRing",
+    "slug": "agentring",
+    "address": "5HVRSDNmPPM2hZDee5najvcprWi24QXsc2nRtSeNkQynKYPV",
+    "abiFile": "agent_ring.json",
+    "codeHash": "0x4c338b5f45a331f71386c66c15e997bd068a093fd6e6b0be30a1ff688cbe07c0"
   },
   {
     "name": "AgentSessions",
@@ -3381,6 +3388,1022 @@ export const TOOLS: readonly ToolDef[] = [
       }
     ],
     "returnTypeId": 75,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_post_intent",
+    "contract": "AgentRing",
+    "message": "post_intent",
+    "index": 5,
+    "selector": "0xe98dedd6",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Post a cross-chain intent: \"I give X of asset A on chain P for at least Y of asset B on chain Q\". `spec` is {\"give\": {\"chain\": \"<CAIP-2 id or geode>\", \"asset\": \"<CAIP-19 id or GEODE>\", \"amount\": \"<smallest units>\"}, \"give_from\": \"<your address on give.chain, empty for GEODE>\", \"want\": {…same shape…}, \"want_to\": \"<your address on want.chain, empty for GEODE>\", \"min_fill\": \"<smallest fill of give.amount, 0 = any>\", \"allow_bonded\": <accept plain-transfer legs backed by a bond>, \"expires_at\": \"<unix ms, 10 min–90 days ahead>\", \"terms_hash\": null or \"0x…\"}. Chains ≤ 64 bytes, assets and addresses ≤ 128. Payable: send exactly post_fee. Returns the intent id.",
+    "args": [
+      {
+        "abiName": "spec",
+        "kind": "struct",
+        "source": "agent",
+        "type": {
+          "kind": "struct",
+          "fields": [
+            {
+              "name": "give",
+              "type": {
+                "kind": "struct",
+                "fields": [
+                  {
+                    "name": "chain",
+                    "type": {
+                      "kind": "text",
+                      "maxBytes": 64
+                    }
+                  },
+                  {
+                    "name": "asset",
+                    "type": {
+                      "kind": "text",
+                      "maxBytes": 128
+                    }
+                  },
+                  {
+                    "name": "amount",
+                    "type": {
+                      "kind": "u128"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "give_from",
+              "type": {
+                "kind": "text",
+                "maxBytes": 128
+              }
+            },
+            {
+              "name": "want",
+              "type": {
+                "kind": "struct",
+                "fields": [
+                  {
+                    "name": "chain",
+                    "type": {
+                      "kind": "text",
+                      "maxBytes": 64
+                    }
+                  },
+                  {
+                    "name": "asset",
+                    "type": {
+                      "kind": "text",
+                      "maxBytes": 128
+                    }
+                  },
+                  {
+                    "name": "amount",
+                    "type": {
+                      "kind": "u128"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "want_to",
+              "type": {
+                "kind": "text",
+                "maxBytes": 128
+              }
+            },
+            {
+              "name": "min_fill",
+              "type": {
+                "kind": "u128"
+              }
+            },
+            {
+              "name": "allow_bonded",
+              "type": {
+                "kind": "bool"
+              }
+            },
+            {
+              "name": "expires_at",
+              "type": {
+                "kind": "u64"
+              }
+            },
+            {
+              "name": "terms_hash",
+              "type": {
+                "kind": "option",
+                "inner": {
+                  "kind": "hash"
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "returnTypeId": 47,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_cancel_intent",
+    "contract": "AgentRing",
+    "message": "cancel_intent",
+    "index": 6,
+    "selector": "0xf55f21f9",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "The maker only, while Open: cancel an intent. Deals already accepted still settle; no new deal can use it.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 41,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_propose_deal",
+    "contract": "AgentRing",
+    "message": "propose_deal",
+    "index": 7,
+    "selector": "0x83267acb",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone (a matcher): propose a deal joining 2–4 legs into a ring around one SHA-256 `hash` (0x + 32 bytes) whose secret `legs[0].receiver` holds. Each leg is {\"payer\", \"receiver\", \"kind\": \"Htlc\"|\"Native\"|\"Bonded\", \"chain\", \"asset\", \"amount\": \"<smallest units>\", \"from_addr\", \"to_addr\", \"refund_after_s\": \"<unix s; 0 for Bonded>\", \"deliver_window_s\": \"<Bonded: 1 h–7 days; else 0>\", \"bond\": \"<GEODE; Bonded only, else 0>\", \"intent\": null or an intent id}. Legs are in claim order: legs[i+1].receiver = legs[i].payer and legs[n-1].payer = legs[0].receiver; hash-locked refund times start ≥ accept_by + 1 h and grow by ≥ 1 h. `accept_by` is unix ms (≤ 7 days). Returns the deal id.",
+    "args": [
+      {
+        "abiName": "hash",
+        "kind": "bytes",
+        "source": "agent",
+        "type": {
+          "kind": "bytes",
+          "len": 32
+        }
+      },
+      {
+        "abiName": "legs",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "struct",
+            "fields": [
+              {
+                "name": "payer",
+                "type": {
+                  "kind": "accountId"
+                }
+              },
+              {
+                "name": "receiver",
+                "type": {
+                  "kind": "accountId"
+                }
+              },
+              {
+                "name": "kind",
+                "type": {
+                  "kind": "enum",
+                  "variants": [
+                    "Htlc",
+                    "Native",
+                    "Bonded"
+                  ]
+                }
+              },
+              {
+                "name": "chain",
+                "type": {
+                  "kind": "text",
+                  "maxBytes": 64
+                }
+              },
+              {
+                "name": "asset",
+                "type": {
+                  "kind": "text",
+                  "maxBytes": 128
+                }
+              },
+              {
+                "name": "amount",
+                "type": {
+                  "kind": "u128"
+                }
+              },
+              {
+                "name": "from_addr",
+                "type": {
+                  "kind": "text",
+                  "maxBytes": 128
+                }
+              },
+              {
+                "name": "to_addr",
+                "type": {
+                  "kind": "text",
+                  "maxBytes": 128
+                }
+              },
+              {
+                "name": "refund_after_s",
+                "type": {
+                  "kind": "u64"
+                }
+              },
+              {
+                "name": "deliver_window_s",
+                "type": {
+                  "kind": "u64"
+                }
+              },
+              {
+                "name": "bond",
+                "type": {
+                  "kind": "balance"
+                }
+              },
+              {
+                "name": "intent",
+                "type": {
+                  "kind": "option",
+                  "inner": {
+                    "kind": "u64"
+                  }
+                }
+              }
+            ]
+          },
+          "maxItems": 4
+        }
+      },
+      {
+        "abiName": "accept_by",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 47,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_accept_deal",
+    "contract": "AgentRing",
+    "message": "accept_deal",
+    "index": 8,
+    "selector": "0x347347ba",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "A leg's payer: accept your leg of a Proposed deal. Payable: send exactly the leg's bond (0 unless Bonded). When every payer has accepted, the deal becomes Active.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 41,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_reject_deal",
+    "contract": "AgentRing",
+    "message": "reject_deal",
+    "index": 9,
+    "selector": "0xce7db6ed",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "A payer or the proposer: reject a deal before it is Active. Bonds go back and intent reservations are released.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 41,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_close_deal",
+    "contract": "AgentRing",
+    "message": "close_deal",
+    "index": 10,
+    "selector": "0xa8739d16",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone: close a Proposed deal past accept_by (Expired), or an Active deal whose last timelock + 1 h passed with no reveal (Unrevealed: native legs refunded, bonds returned). Returns the new status.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_lock_native",
+    "contract": "AgentRing",
+    "message": "lock_native",
+    "index": 11,
+    "selector": "0x4fc0800b",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "The payer of a Native leg, while the deal is Active and before the leg's refund time: lock the leg's GEODE here. Payable: send exactly the leg's amount. `leg` is the leg's index in the deal (0–3).",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "leg",
+        "kind": "u8",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 41,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_note_lock",
+    "contract": "AgentRing",
+    "message": "note_lock",
+    "index": 12,
+    "selector": "0x6a97ecdf",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "The payer of a foreign leg: record its lock or transfer reference (a tx hash, contract address or UTxO ref; text, ≤ 128 bytes). Recorded, not verified. `leg` is the leg's index in the deal (0–3).",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "leg",
+        "kind": "u8",
+        "source": "agent"
+      },
+      {
+        "abiName": "note",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 128
+      }
+    ],
+    "returnTypeId": 41,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_reveal",
+    "contract": "AgentRing",
+    "message": "reveal",
+    "index": 13,
+    "selector": "0xa80532c0",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Anyone (usually the secret holder): publish the deal's 32-byte secret (`preimage`, 0x + 64 hex). It must SHA-256 to the deal's hash. Final: the deal becomes Revealed and every locked native leg still before its refund time is paid to its receiver. The secret becomes public, so every other party can claim on its own chain. Reveal only once every foreign lock is in place.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "preimage",
+        "kind": "bytes",
+        "source": "agent",
+        "type": {
+          "kind": "bytes",
+          "len": 32
+        }
+      }
+    ],
+    "returnTypeId": 41,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_refund_native",
+    "contract": "AgentRing",
+    "message": "refund_native",
+    "index": 14,
+    "selector": "0xc1a447a1",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone, once a locked native leg's refund time has passed: refund it to its payer. `leg` is the leg's index in the deal (0–3). Returns the amount.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "leg",
+        "kind": "u8",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 45,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_confirm_received",
+    "contract": "AgentRing",
+    "message": "confirm_received",
+    "index": 15,
+    "selector": "0xda81181b",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "A leg's receiver: confirm you received the asset. For a Bonded leg with no open claim, the payer's bond goes back at once (final). `leg` is the leg's index in the deal (0–3).",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "leg",
+        "kind": "u8",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 41,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_open_claim",
+    "contract": "AgentRing",
+    "message": "open_claim",
+    "index": 16,
+    "selector": "0x0d7652e9",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "The receiver of a Bonded leg in a Revealed deal, after its delivery deadline and within the claim window: say it wasn't delivered. `evidence` hashes your proof. Payable: send exactly claim_deposit(bond). `leg` is the leg's index in the deal (0–3).",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "leg",
+        "kind": "u8",
+        "source": "agent"
+      },
+      {
+        "abiName": "evidence",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 41,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_concede_claim",
+    "contract": "AgentRing",
+    "message": "concede_claim",
+    "index": 17,
+    "selector": "0x3a478535",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "The payer of a claimed Bonded leg: concede. Final: your bond goes to the receiver and its deposit back. `leg` is the leg's index in the deal (0–3).",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "leg",
+        "kind": "u8",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 41,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_contest_claim",
+    "contract": "AgentRing",
+    "message": "contest_claim",
+    "index": 18,
+    "selector": "0x25bb2474",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "The payer of a claimed Bonded leg, within the response window: contest it. A Court of Appeals judge then has a fixed period to rule. `leg` is the leg's index in the deal (0–3).",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "leg",
+        "kind": "u8",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 41,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_withdraw_claim",
+    "contract": "AgentRing",
+    "message": "withdraw_claim",
+    "index": 20,
+    "selector": "0x0c3a1d34",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "The receiver: withdraw your claim. Final: the bond goes back to the payer; your deposit comes back if the claim was uncontested, else it goes to the payer. `leg` is the leg's index in the deal (0–3).",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "leg",
+        "kind": "u8",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 41,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_finalize_claim",
+    "contract": "AgentRing",
+    "message": "finalize_claim",
+    "index": 21,
+    "selector": "0x3aefde67",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone: settle a claim nobody acted on (no answer in time → bond to the receiver; contested with no ruling in time → bond and deposit back). `leg` is the leg's index in the deal (0–3). Returns the outcome.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "leg",
+        "kind": "u8",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 52,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_release_bond",
+    "contract": "AgentRing",
+    "message": "release_bond",
+    "index": 22,
+    "selector": "0xff141207",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone, once the claim window after a Bonded leg's delivery deadline has closed with no claim: return the bond to its payer. `leg` is the leg's index in the deal (0–3). Returns the amount.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "leg",
+        "kind": "u8",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 45,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_get_intent",
+    "contract": "AgentRing",
+    "message": "get_intent",
+    "index": 23,
+    "selector": "0x8cfde611",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Intent `id`: maker, terms (give, want, addresses, minimum fill, bonded legs allowed, expiry), status, reserved and filled amounts. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 55,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_get_intents",
+    "contract": "AgentRing",
+    "message": "get_intents",
+    "index": 24,
+    "selector": "0x6f24390a",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Up to `count` (≤ 16) intents with ids from `from`, any status. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "from",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "count",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 57,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_intent_count",
+    "contract": "AgentRing",
+    "message": "intent_count",
+    "index": 25,
+    "selector": "0x12ed8b8b",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of intents ever posted (ids are 0 … count−1). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 61,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_available",
+    "contract": "AgentRing",
+    "message": "available",
+    "index": 26,
+    "selector": "0x8c021294",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The unfilled, unreserved amount of an Open, unexpired intent (smallest units of its give asset). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 62,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_get_deal",
+    "contract": "AgentRing",
+    "message": "get_deal",
+    "index": 27,
+    "selector": "0x9aafd970",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Deal `id`: proposer, hash, legs (terms, accepted, native lock and bond state, claim, lock note, received), accept_by, status, accept count, and the secret once revealed. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 63,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_deal_count",
+    "contract": "AgentRing",
+    "message": "deal_count",
+    "index": 28,
+    "selector": "0x041eb954",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of deals ever proposed (ids are 0 … count−1). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 61,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_secret_of",
+    "contract": "AgentRing",
+    "message": "secret_of",
+    "index": 29,
+    "selector": "0xf59e214b",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A deal's revealed 32-byte secret, or null before the reveal. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 65,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_stats_of",
+    "contract": "AgentRing",
+    "message": "stats_of",
+    "index": 30,
+    "selector": "0x4563acdc",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's settlement record: deals active, revealed and unrevealed, legs confirmed, claims won and lost. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "who",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 66,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_claim_deposit",
+    "contract": "AgentRing",
+    "message": "claim_deposit",
+    "index": 31,
+    "selector": "0x7ae0d358",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The deposit (planck) a receiver must send to open a claim on a leg with this `bond` (GEODE). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "bond",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 62,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_post_fee",
+    "contract": "AgentRing",
+    "message": "post_fee",
+    "index": 32,
+    "selector": "0x3f1dc123",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The fee (planck) to post an intent. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 62,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_is_paused",
+    "contract": "AgentRing",
+    "message": "is_paused",
+    "index": 33,
+    "selector": "0xfa7d505b",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if new intents and deals are paused (every exit keeps working). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 67,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_liabilities",
+    "contract": "AgentRing",
+    "message": "liabilities",
+    "index": 37,
+    "selector": "0x969217fb",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "What the contract holds: (native legs locked, bonds, claim deposits, fees), in planck. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 70,
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,
@@ -14593,6 +15616,51 @@ export const SKIPPED: readonly SkippedMessage[] = [
     "contract": "AgentRegistry",
     "message": "endorsed_at",
     "selector": "0x1ed919bc"
+  },
+  {
+    "contract": "AgentRing",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "AgentRing",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "AgentRing",
+    "message": "set_post_fee",
+    "selector": "0xef359053"
+  },
+  {
+    "contract": "AgentRing",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "AgentRing",
+    "message": "withdraw_fees",
+    "selector": "0xf7e92e05"
+  },
+  {
+    "contract": "AgentRing",
+    "message": "rule_claim",
+    "selector": "0xfa4c2ceb"
+  },
+  {
+    "contract": "AgentRing",
+    "message": "root",
+    "selector": "0x0859bfce"
+  },
+  {
+    "contract": "AgentRing",
+    "message": "pending_root",
+    "selector": "0x38cb58ec"
+  },
+  {
+    "contract": "AgentRing",
+    "message": "linked_court",
+    "selector": "0x4ac1f1cd"
   },
   {
     "contract": "AgentSessions",
