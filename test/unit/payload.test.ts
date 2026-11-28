@@ -416,3 +416,19 @@ describe("the unlocked Tool Registry calls round-trip through the signer's decod
     expect(d.expected.period_ms).toBe("86400000");
   });
 });
+
+describe("Bond Pool create_pool round-trips its Terms struct", () => {
+  it("create_pool and set_terms", () => {
+    const terms = { marketplace_cover_bps: 10_000, max_payout: "50", attested_claims: true };
+    for (const name of ["geode_bondpool_create_pool", "geode_bondpool_set_terms"]) {
+      const t = tool(name);
+      const d = decodeContractArgs(t, encodeCall(t, { agent: ALICE, terms }, FORMAT), FORMAT) as {
+        terms: { marketplace_cover_bps: number; max_payout: { geode: string }; attested_claims: boolean };
+      };
+      expect(d.terms.marketplace_cover_bps).toBe(10_000);
+      expect(d.terms.max_payout.geode).toBe("50");
+      expect(d.terms.attested_claims).toBe(true);
+      expect(() => encodeCall(t, { agent: ALICE, terms: { ...terms, extra: 1 } }, FORMAT)).toThrow(/extra: is not a field/);
+    }
+  });
+});

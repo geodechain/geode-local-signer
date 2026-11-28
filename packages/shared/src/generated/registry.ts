@@ -3,7 +3,7 @@
 import type { ContractDef, SkippedMessage, ToolDef } from "../types.ts";
 
 /** Hash of the generator inputs; the server announces it and the local signer must match it. */
-export const REGISTRY_VERSION = "08440a5a654e53e1";
+export const REGISTRY_VERSION = "48962cb2c61853dd";
 
 export const CONTRACTS: readonly ContractDef[] = [
   {
@@ -19,6 +19,13 @@ export const CONTRACTS: readonly ContractDef[] = [
     "address": "5FuGQaLy9bJ1mEW9RmEHH5ZLgWg43MwAGATe9NxkFvcC1AHu",
     "abiFile": "ai_registry.json",
     "codeHash": "0x596d961d308b73ca0c8c8d76b687fff2266f3be293247164895c05a25d95017e"
+  },
+  {
+    "name": "BondPool",
+    "slug": "bondpool",
+    "address": "5H5eiNHa1Gj4uKr9HcuF8iSdQigYAZvm93Zh5BRU4qcA45sh",
+    "abiFile": "bond_pool.json",
+    "codeHash": "0x00c01d7365d5475c214ecf68f1a2f982d80fa4385e0d53f8ce8220766470f40b"
   },
   {
     "name": "Court",
@@ -1377,6 +1384,813 @@ export const TOOLS: readonly ToolDef[] = [
       }
     ],
     "returnTypeId": 75,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_create_pool",
+    "contract": "BondPool",
+    "message": "create_pool",
+    "index": 5,
+    "selector": "0x2deeb80e",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Create the insurance pool for `agent`. You must be the agent key or its owner in the AI Agent Registry, and the agent confirmed and active. `terms` is {\"marketplace_cover_bps\": <0–50000; payout = order price × bps / 10000; 0 = no Marketplace cover>, \"max_payout\": \"<GEODE cap per payout, > 0>\", \"attested_claims\": <true to accept attested claims>}. Payable: any GEODE sent becomes the operator's opening first-loss bond (0 is allowed).",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "terms",
+        "kind": "struct",
+        "source": "agent",
+        "type": {
+          "kind": "struct",
+          "fields": [
+            {
+              "name": "marketplace_cover_bps",
+              "type": {
+                "kind": "u32"
+              }
+            },
+            {
+              "name": "max_payout",
+              "type": {
+                "kind": "balance"
+              }
+            },
+            {
+              "name": "attested_claims",
+              "type": {
+                "kind": "bool"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "returnTypeId": 34,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_set_terms",
+    "contract": "BondPool",
+    "message": "set_terms",
+    "index": 6,
+    "selector": "0xf592546d",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Operator only: schedule new terms for the pool; they take effect after a 21-day delay (a later call replaces a schedule not yet in effect). `terms` is {\"marketplace_cover_bps\": <0–50000; payout = order price × bps / 10000; 0 = no Marketplace cover>, \"max_payout\": \"<GEODE cap per payout, > 0>\", \"attested_claims\": <true to accept attested claims>}.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "terms",
+        "kind": "struct",
+        "source": "agent",
+        "type": {
+          "kind": "struct",
+          "fields": [
+            {
+              "name": "marketplace_cover_bps",
+              "type": {
+                "kind": "u32"
+              }
+            },
+            {
+              "name": "max_payout",
+              "type": {
+                "kind": "balance"
+              }
+            },
+            {
+              "name": "attested_claims",
+              "type": {
+                "kind": "bool"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "returnTypeId": 34,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_stake",
+    "contract": "BondPool",
+    "message": "stake",
+    "index": 7,
+    "selector": "0x5adb38de",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Agent key or operator: add to the pool's first-loss bond. Payable: the GEODE sent is added.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 34,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_request_unstake",
+    "contract": "BondPool",
+    "message": "request_unstake",
+    "index": 8,
+    "selector": "0xfd83c46b",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Operator only: queue `amount` (GEODE) of the bond to leave after the 21-day unbonding period. It stays at risk until withdrawn. Replaces an earlier request; 0 cancels.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "amount",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 34,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_withdraw_stake",
+    "contract": "BondPool",
+    "message": "withdraw_stake",
+    "index": 9,
+    "selector": "0x7b229581",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Operator only: withdraw a matured unstake request to yourself. Returns the amount.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 38,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_back",
+    "contract": "BondPool",
+    "message": "back",
+    "index": 10,
+    "selector": "0x261f26d1",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Back `agent`'s pool and receive shares. Backers earn premiums and take losses only after the operator's bond. Payable: the GEODE sent is your stake. Returns the shares minted.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 38,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_request_unbond",
+    "contract": "BondPool",
+    "message": "request_unbond",
+    "index": 11,
+    "selector": "0x27f7da9e",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Queue `shares` of your backing to leave after the 21-day unbonding period. They stay at risk and keep earning premiums until withdrawn. Replaces an earlier request; 0 cancels.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "shares",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 34,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_withdraw_unbonded",
+    "contract": "BondPool",
+    "message": "withdraw_unbonded",
+    "index": 12,
+    "selector": "0x42407d6c",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Burn your matured unbonding shares and receive their current value. Returns the amount.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 38,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_pay_premium",
+    "contract": "BondPool",
+    "message": "pay_premium",
+    "index": 13,
+    "selector": "0x4c743cc5",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Pay a premium to `agent`'s backers (usually the operator, as the price of being insured). Payable: the GEODE sent; the protocol fee (`geode_bondpool_fee_bps`) is taken from it and the rest goes to the backers.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 34,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_claim_order",
+    "contract": "BondPool",
+    "message": "claim_order",
+    "index": 14,
+    "selector": "0x47ebc63b",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone: pay the buyer of a failed AI Agent Marketplace order from the agent's pool (refunded after a dispute or a missed deadline, per the pool's Marketplace cover). The money always goes to the buyer. Returns the payout.",
+    "args": [
+      {
+        "abiName": "order_id",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 38,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_open_claim",
+    "contract": "BondPool",
+    "message": "open_claim",
+    "index": 15,
+    "selector": "0x0d7652e9",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Open an attested claim of `amount` (GEODE) against `agent`'s pool, if the pool accepts attested claims. `reference` and `evidence_hash` are hashes of off-chain references and evidence. Payable: send exactly `geode_bondpool_claim_deposit(amount)`. Returns the claim id.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "amount",
+        "kind": "balance",
+        "source": "agent"
+      },
+      {
+        "abiName": "reference",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "evidence_hash",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 40,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_concede_claim",
+    "contract": "BondPool",
+    "message": "concede_claim",
+    "index": 16,
+    "selector": "0x3a478535",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Agent key or operator: accept a claim. Final: it's paid in full (or what the pool has left) and the claimant's deposit is returned.",
+    "args": [
+      {
+        "abiName": "claim_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 38,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_contest_claim",
+    "contract": "BondPool",
+    "message": "contest_claim",
+    "index": 17,
+    "selector": "0x25bb2474",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Agent key or operator: contest an Open claim within the response window, with an off-chain `response_hash`. It then waits for a Court of Appeals judge.",
+    "args": [
+      {
+        "abiName": "claim_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "response_hash",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 34,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_finalize_claim",
+    "contract": "BondPool",
+    "message": "finalize_claim",
+    "index": 19,
+    "selector": "0x3aefde67",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone, after a deadline: an Open claim past its response window is paid in full (silence = consent); a Contested claim past the Court period lapses (nothing paid, deposit returned). Returns the new status.",
+    "args": [
+      {
+        "abiName": "claim_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 42,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_withdraw_claim",
+    "contract": "BondPool",
+    "message": "withdraw_claim",
+    "index": 20,
+    "selector": "0x0c3a1d34",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Claimant only: drop your claim. Before it's contested your deposit is returned; once contested it goes to the pool. Final.",
+    "args": [
+      {
+        "abiName": "claim_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 34,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_get_pool",
+    "contract": "BondPool",
+    "message": "get_pool",
+    "index": 21,
+    "selector": "0x1a8beae4",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An agent's pool: operator, bond and any unstake request, backer assets and shares, current and pending terms, open claims and totals paid. Null if none. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 44,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_effective_terms",
+    "contract": "BondPool",
+    "message": "effective_terms",
+    "index": 22,
+    "selector": "0x02216831",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The terms in force for an agent's pool now (pending terms apply once their delay has passed). Null if no pool. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 46,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_available_cover",
+    "contract": "BondPool",
+    "message": "available_cover",
+    "index": 23,
+    "selector": "0x99a4f3dc",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "GEODE the pool can still pay out (bond + backer assets − amounts held for open claims). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 47,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_committed_cover",
+    "contract": "BondPool",
+    "message": "committed_cover",
+    "index": 24,
+    "selector": "0x0d57ad4b",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "GEODE currently held against open claims in the pool. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 47,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_get_position",
+    "contract": "BondPool",
+    "message": "get_position",
+    "index": 25,
+    "selector": "0x941d9844",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A backer's position in an agent's pool: shares, unbonding shares and when they mature. Null if none. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "backer",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 48,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_position_value",
+    "contract": "BondPool",
+    "message": "position_value",
+    "index": 26,
+    "selector": "0xa4baf922",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The current GEODE value of a backer's shares in an agent's pool. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "backer",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 47,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_get_claim",
+    "contract": "BondPool",
+    "message": "get_claim",
+    "index": 27,
+    "selector": "0x648d5065",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A claim: agent, claimant, kind (Marketplace order or Attested), amount, paid, deposit, times, response and status. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "claim_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_claim_count",
+    "contract": "BondPool",
+    "message": "claim_count",
+    "index": 28,
+    "selector": "0x5cc10eea",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of claims ever opened (ids 0..count-1). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 52,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_claim_of_order",
+    "contract": "BondPool",
+    "message": "claim_of_order",
+    "index": 29,
+    "selector": "0x65213164",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The claim id already paid for a Marketplace order, if any (each order can be claimed once). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "order_id",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_claim_deposit",
+    "contract": "BondPool",
+    "message": "claim_deposit",
+    "index": 30,
+    "selector": "0x7ae0d358",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The deposit (GEODE) needed to open an attested claim of `amount`. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "amount",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 47,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_liabilities",
+    "contract": "BondPool",
+    "message": "liabilities",
+    "index": 31,
+    "selector": "0x969217fb",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Everything the contract owes, as (bonds + backer assets, held claim deposits, accrued fees), in planck. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 54,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_fee_bps",
+    "contract": "BondPool",
+    "message": "fee_bps",
+    "index": 32,
+    "selector": "0xf18316c5",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The protocol fee taken from premiums, in basis points (100 = 1%). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 56,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_is_paused",
+    "contract": "BondPool",
+    "message": "is_paused",
+    "index": 33,
+    "selector": "0xfa7d505b",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Whether new pools, stakes, backing, premiums and claims are paused. Marketplace order claims and withdrawals always work. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 57,
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,
@@ -7770,6 +8584,51 @@ export const SKIPPED: readonly SkippedMessage[] = [
     "contract": "AgentRegistry",
     "message": "endorsed_at",
     "selector": "0x1ed919bc"
+  },
+  {
+    "contract": "BondPool",
+    "message": "set_fee_bps",
+    "selector": "0xd3f73e00"
+  },
+  {
+    "contract": "BondPool",
+    "message": "withdraw_fees",
+    "selector": "0xf7e92e05"
+  },
+  {
+    "contract": "BondPool",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "BondPool",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "BondPool",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "BondPool",
+    "message": "rule_claim",
+    "selector": "0xfa4c2ceb"
+  },
+  {
+    "contract": "BondPool",
+    "message": "root",
+    "selector": "0x0859bfce"
+  },
+  {
+    "contract": "BondPool",
+    "message": "pending_root",
+    "selector": "0x38cb58ec"
+  },
+  {
+    "contract": "BondPool",
+    "message": "linked_contracts",
+    "selector": "0x7e516b73"
   },
   {
     "contract": "Court",
