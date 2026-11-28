@@ -3,7 +3,7 @@
 import type { ContractDef, SkippedMessage, ToolDef } from "../types.ts";
 
 /** Hash of the generator inputs; the server announces it and the local signer must match it. */
-export const REGISTRY_VERSION = "893f85501d6d87c8";
+export const REGISTRY_VERSION = "db9353b5af4dd182";
 
 export const CONTRACTS: readonly ContractDef[] = [
   {
@@ -12057,7 +12057,7 @@ export const TOOLS: readonly ToolDef[] = [
       "write",
       "payable"
     ],
-    "description": "Create an ad campaign under `keyword` (2–32 bytes) with a post `body` (≤ 600 bytes) and up to two links. Each of the first `max_endorsements` eligible accounts that endorse it is paid `pay` (GEODE, ≥ 0.01). Payable: send exactly pay × max_endorsements (≥ 1 GEODE). `ttl_ms` is 1–30 days; at most 20 open campaigns per advertiser. Returns the campaign id.",
+    "description": "Create an ad campaign under `keyword` (2–32 bytes) with a post `body` (≤ 600 bytes) and up to two links. Each of the first `max_endorsements` eligible people who endorse it is paid `pay` (GEODE, ≥ 0.01); endorsing is for humans only, so agents can't earn from campaigns through this server. Payable: send exactly pay × max_endorsements (≥ 1 GEODE). `ttl_ms` is 1–30 days; at most 20 open campaigns per advertiser. Returns the campaign id.",
     "args": [
       {
         "abiName": "keyword",
@@ -12100,32 +12100,6 @@ export const TOOLS: readonly ToolDef[] = [
       }
     ],
     "returnTypeId": 91,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_socialv2_endorse",
-    "contract": "SocialV2",
-    "message": "endorse",
-    "index": 22,
-    "selector": "0xcf0e6d82",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Endorse a campaign and be paid its `pay` minus the fee. Eligibility (account age, a daily limit, not the advertiser, not twice) is shown by check_endorse. The campaign closes when full.",
-    "args": [
-      {
-        "abiName": "id",
-        "kind": "u64",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 89,
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": false,
@@ -12651,7 +12625,7 @@ export const TOOLS: readonly ToolDef[] = [
     "classes": [
       "read"
     ],
-    "description": "Would `account` be allowed to endorse campaign `id` now? Returns Ok or the reason (too new, daily limit, already endorsed, the advertiser, closed). Read-only; no signature needed.",
+    "description": "Would `account` be allowed to endorse campaign `id` now (a human action: agents can't endorse through this server)? Returns Ok or the reason (too new, daily limit, already endorsed, the advertiser, closed). Read-only; no signature needed.",
     "args": [
       {
         "abiName": "id",
@@ -17693,6 +17667,11 @@ export const SKIPPED: readonly SkippedMessage[] = [
     "contract": "SocialV2",
     "message": "sweep_surplus",
     "selector": "0x2734b0c3"
+  },
+  {
+    "contract": "SocialV2",
+    "message": "endorse",
+    "selector": "0xcf0e6d82"
   },
   {
     "contract": "SocialV2",
