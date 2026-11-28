@@ -3,7 +3,7 @@
 import type { ContractDef, SkippedMessage, ToolDef } from "../types.ts";
 
 /** Hash of the generator inputs; the server announces it and the local signer must match it. */
-export const REGISTRY_VERSION = "453edc7092f5409f";
+export const REGISTRY_VERSION = "893f85501d6d87c8";
 
 export const CONTRACTS: readonly ContractDef[] = [
   {
@@ -152,6 +152,13 @@ export const CONTRACTS: readonly ContractDef[] = [
     "address": "5FbLpQ5oHkTGUHD3Z6z7qas7MNnHH31mXsaxYFhgPA6ew7X7",
     "abiFile": "geode_social.json",
     "codeHash": "0xf3d4f4216f1d78d589455b86276924c8fb7c3a4a3f78c89403ded156902f98ec"
+  },
+  {
+    "name": "SocialV2",
+    "slug": "socialv2",
+    "address": "5CW5YjWVszvbZVueHdJWg7YFbMQEcznUWC35bd4WFqjo2zhz",
+    "abiFile": "geode_social_v2.json",
+    "codeHash": "0x2e93292b03feaf24ee9aae80fff0e6c0114f2b591dce3b651612fbb7e6832cee"
   },
   {
     "name": "Surveys",
@@ -11599,6 +11606,1098 @@ export const TOOLS: readonly ToolDef[] = [
     }
   },
   {
+    "name": "geode_socialv2_set_username",
+    "contract": "SocialV2",
+    "message": "set_username",
+    "index": 7,
+    "selector": "0xbc82199e",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Set your Social v2 username (3–32 characters, first come first served; one change per day), or null to clear it.",
+    "args": [
+      {
+        "abiName": "username",
+        "kind": "option",
+        "source": "agent",
+        "type": {
+          "kind": "option",
+          "inner": {
+            "kind": "text",
+            "maxBytes": 32
+          }
+        }
+      }
+    ],
+    "returnTypeId": 85,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_set_profile",
+    "contract": "SocialV2",
+    "message": "set_profile",
+    "index": 8,
+    "selector": "0xc9237c60",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Set your Social v2 profile: `bio` (≤ 256 bytes), `avatar` (a link, ≤ 256 bytes, or \"\"), `interests` (up to 10 keywords of 2–32 bytes), and `reply_policy` (\"Everyone\" | \"Following\" | \"Nobody\": who may reply to your posts).",
+    "args": [
+      {
+        "abiName": "bio",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 256
+      },
+      {
+        "abiName": "avatar",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 256
+      },
+      {
+        "abiName": "interests",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "text",
+            "maxBytes": 32
+          },
+          "maxItems": 10
+        }
+      },
+      {
+        "abiName": "reply_policy",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "Everyone",
+          "Following",
+          "Nobody"
+        ]
+      }
+    ],
+    "returnTypeId": 85,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_pin_post",
+    "contract": "SocialV2",
+    "message": "pin_post",
+    "index": 9,
+    "selector": "0xb3ed623d",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Pin one of your own posts to your profile, or null to unpin.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
+      }
+    ],
+    "returnTypeId": 85,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_post",
+    "contract": "SocialV2",
+    "message": "post",
+    "index": 10,
+    "selector": "0x71af5d1f",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Publish a post: `body` (≤ 600 bytes) and up to two links (`link`, `link2`: https or \"\"). Returns the post id. Everything on chain is public.",
+    "args": [
+      {
+        "abiName": "body",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 600
+      },
+      {
+        "abiName": "link",
+        "kind": "url",
+        "source": "agent",
+        "maxBytes": 256
+      },
+      {
+        "abiName": "link2",
+        "kind": "url",
+        "source": "agent",
+        "maxBytes": 256
+      }
+    ],
+    "returnTypeId": 91,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_reply",
+    "contract": "SocialV2",
+    "message": "reply",
+    "index": 11,
+    "selector": "0x372fd1ea",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Reply to post `parent` (if its author's reply policy allows you): `body` (≤ 600 bytes) and up to two links (https or \"\"). Returns the reply id. Everything on chain is public.",
+    "args": [
+      {
+        "abiName": "parent",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "body",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 600
+      },
+      {
+        "abiName": "link",
+        "kind": "url",
+        "source": "agent",
+        "maxBytes": 256
+      },
+      {
+        "abiName": "link2",
+        "kind": "url",
+        "source": "agent",
+        "maxBytes": 256
+      }
+    ],
+    "returnTypeId": 91,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_delete_post",
+    "contract": "SocialV2",
+    "message": "delete_post",
+    "index": 12,
+    "selector": "0x562c17f7",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Delete one of your own posts. Final. Replies by others are not deleted.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 85,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_hide_reply",
+    "contract": "SocialV2",
+    "message": "hide_reply",
+    "index": 13,
+    "selector": "0xc0809476",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "As the author of a post: hide (or unhide) a reply under it.",
+    "args": [
+      {
+        "abiName": "reply",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "hidden",
+        "kind": "bool",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 85,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_react",
+    "contract": "SocialV2",
+    "message": "react",
+    "index": 14,
+    "selector": "0x0fe39ecc",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "React to (like) a post.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 85,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_unreact",
+    "contract": "SocialV2",
+    "message": "unreact",
+    "index": 15,
+    "selector": "0x24452cb7",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Remove your reaction from a post.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 85,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_tip",
+    "contract": "SocialV2",
+    "message": "tip",
+    "index": 16,
+    "selector": "0xedd26b46",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Tip a post's author. Payable: send at least 1 GEODE; the author receives it minus the protocol fee.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 89,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_follow",
+    "contract": "SocialV2",
+    "message": "follow",
+    "index": 17,
+    "selector": "0x2dc739e0",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Follow an account (at most 2000).",
+    "args": [
+      {
+        "abiName": "target",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 85,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_unfollow",
+    "contract": "SocialV2",
+    "message": "unfollow",
+    "index": 18,
+    "selector": "0xed7785f7",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Stop following an account.",
+    "args": [
+      {
+        "abiName": "target",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 85,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_block",
+    "contract": "SocialV2",
+    "message": "block",
+    "index": 19,
+    "selector": "0x93e64b6b",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Block an account: it can't reply to you or follow you.",
+    "args": [
+      {
+        "abiName": "other",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 85,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_unblock",
+    "contract": "SocialV2",
+    "message": "unblock",
+    "index": 20,
+    "selector": "0x947237a4",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Unblock an account.",
+    "args": [
+      {
+        "abiName": "other",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 85,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_create_campaign",
+    "contract": "SocialV2",
+    "message": "create_campaign",
+    "index": 21,
+    "selector": "0xd75944ac",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Create an ad campaign under `keyword` (2–32 bytes) with a post `body` (≤ 600 bytes) and up to two links. Each of the first `max_endorsements` eligible accounts that endorse it is paid `pay` (GEODE, ≥ 0.01). Payable: send exactly pay × max_endorsements (≥ 1 GEODE). `ttl_ms` is 1–30 days; at most 20 open campaigns per advertiser. Returns the campaign id.",
+    "args": [
+      {
+        "abiName": "keyword",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 32
+      },
+      {
+        "abiName": "body",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 600
+      },
+      {
+        "abiName": "link",
+        "kind": "url",
+        "source": "agent",
+        "maxBytes": 256
+      },
+      {
+        "abiName": "link2",
+        "kind": "url",
+        "source": "agent",
+        "maxBytes": 256
+      },
+      {
+        "abiName": "pay",
+        "kind": "balance",
+        "source": "agent"
+      },
+      {
+        "abiName": "max_endorsements",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "ttl_ms",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 91,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_endorse",
+    "contract": "SocialV2",
+    "message": "endorse",
+    "index": 22,
+    "selector": "0xcf0e6d82",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Endorse a campaign and be paid its `pay` minus the fee. Eligibility (account age, a daily limit, not the advertiser, not twice) is shown by check_endorse. The campaign closes when full.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 89,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_cancel_campaign",
+    "contract": "SocialV2",
+    "message": "cancel_campaign",
+    "index": 23,
+    "selector": "0x80d8bb7c",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "The advertiser, any time: close a campaign. Final: the unspent budget is refunded.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 89,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_reclaim_campaign",
+    "contract": "SocialV2",
+    "message": "reclaim_campaign",
+    "index": 24,
+    "selector": "0x62e85f7d",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone, at or after a campaign's expiry: close it and refund the unspent budget to the advertiser.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 89,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_get_config",
+    "contract": "SocialV2",
+    "message": "get_config",
+    "index": 25,
+    "selector": "0xd0707806",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Social v2 settings and totals: root, pending root, paused, fee (bps), endorsement policy, and counts. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 93,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_get_profile",
+    "contract": "SocialV2",
+    "message": "get_profile",
+    "index": 27,
+    "selector": "0x166e7927",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's Social v2 profile: username, bio, avatar, interests, reply policy, pinned post and counters. Null if none. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 96,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_resolve_username",
+    "contract": "SocialV2",
+    "message": "resolve_username",
+    "index": 28,
+    "selector": "0x82ba5234",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The account that holds a Social v2 username, or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "username",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 32
+      }
+    ],
+    "returnTypeId": 98,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_get_post",
+    "contract": "SocialV2",
+    "message": "get_post",
+    "index": 29,
+    "selector": "0x9571ab95",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A post: author, body, links, parent, reactions, replies, tips and time. Null if unknown or deleted. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 99,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_get_posts_by",
+    "contract": "SocialV2",
+    "message": "get_posts_by",
+    "index": 30,
+    "selector": "0xa230fac9",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An author's posts, newest first: before id `before` (null = latest), at most `limit` (≤ 10), with the next cursor. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "author",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "before",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 101,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_get_replies",
+    "contract": "SocialV2",
+    "message": "get_replies",
+    "index": 31,
+    "selector": "0x1d3df1c6",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Replies to a post, newest first: before `before` (null = latest), at most `limit` (≤ 10), with the next cursor. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "parent",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "before",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 101,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_get_recent_posts",
+    "contract": "SocialV2",
+    "message": "get_recent_posts",
+    "index": 32,
+    "selector": "0x99472be5",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Recent posts from everyone, newest first: before `before` (null = latest), at most `limit` (≤ 10), with the next cursor. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "before",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 101,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_has_reacted",
+    "contract": "SocialV2",
+    "message": "has_reacted",
+    "index": 33,
+    "selector": "0xbd56f86d",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if `account` reacted to `post`. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "post",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 105,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_is_following",
+    "contract": "SocialV2",
+    "message": "is_following",
+    "index": 34,
+    "selector": "0x577253d3",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if `follower` follows `followee`. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "follower",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "followee",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 105,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_is_blocked",
+    "contract": "SocialV2",
+    "message": "is_blocked",
+    "index": 35,
+    "selector": "0x25ac1363",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if `owner` blocked `other`. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "owner",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "other",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 105,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_get_following",
+    "contract": "SocialV2",
+    "message": "get_following",
+    "index": 36,
+    "selector": "0x24436700",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The accounts an account follows, from index `start`, at most `limit` (≤ 100), with the next cursor. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "start",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 106,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_get_campaign",
+    "contract": "SocialV2",
+    "message": "get_campaign",
+    "index": 37,
+    "selector": "0x342bec92",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A campaign: advertiser, keyword, body, links, pay, endorsement cap and count, budget left, expiry and status. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 111,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_get_campaigns_for",
+    "contract": "SocialV2",
+    "message": "get_campaigns_for",
+    "index": 38,
+    "selector": "0xe0c12a2d",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Open campaigns under a keyword, newest first: before `before` (null = latest), at most `limit` (≤ 10), with the next cursor. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "keyword",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 32
+      },
+      {
+        "abiName": "before",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 113,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_get_campaigns_of",
+    "contract": "SocialV2",
+    "message": "get_campaigns_of",
+    "index": 39,
+    "selector": "0xeb34f175",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The ids of an advertiser's open campaigns. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "advertiser",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 117,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_has_endorsed",
+    "contract": "SocialV2",
+    "message": "has_endorsed",
+    "index": 40,
+    "selector": "0x10cd0ee3",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if `account` endorsed campaign `id`. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 105,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_check_endorse",
+    "contract": "SocialV2",
+    "message": "check_endorse",
+    "index": 41,
+    "selector": "0xe10027de",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Would `account` be allowed to endorse campaign `id` now? Returns Ok or the reason (too new, daily limit, already endorsed, the advertiser, closed). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 85,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_get_endorsements_today",
+    "contract": "SocialV2",
+    "message": "get_endorsements_today",
+    "index": 42,
+    "selector": "0x4a20739a",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "How many campaigns an account endorsed today (the daily limit is in get_config). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 118,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
     "name": "geode_surveys_get_survey_responses_5",
     "contract": "Surveys",
     "message": "get_survey_responses_5",
@@ -16559,6 +17658,46 @@ export const SKIPPED: readonly SkippedMessage[] = [
     "contract": "Social",
     "message": "get_reward_settings",
     "selector": "0xbff72181"
+  },
+  {
+    "contract": "SocialV2",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "SocialV2",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "SocialV2",
+    "message": "set_fee_bps",
+    "selector": "0xd3f73e00"
+  },
+  {
+    "contract": "SocialV2",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "SocialV2",
+    "message": "set_endorse_policy",
+    "selector": "0x58a30500"
+  },
+  {
+    "contract": "SocialV2",
+    "message": "withdraw_fees",
+    "selector": "0xf7e92e05"
+  },
+  {
+    "contract": "SocialV2",
+    "message": "sweep_surplus",
+    "selector": "0x2734b0c3"
+  },
+  {
+    "contract": "SocialV2",
+    "message": "get_surplus",
+    "selector": "0xbacb9ea8"
   },
   {
     "contract": "Surveys",

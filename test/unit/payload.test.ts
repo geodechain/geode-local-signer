@@ -733,3 +733,21 @@ describe("Market v2 round-trips", () => {
     expect(() => decodeContractArgs(t, bad, FORMAT)).toThrow(/1025 bytes exceeds its 1024-byte bound/);
   });
 });
+
+describe("Social v2 round-trips", () => {
+  it("set_profile takes up to 10 interest keywords of at most 32 bytes", () => {
+    const t = tool("geode_socialv2_set_profile");
+    const args = { bio: "[MCP-TEST] agent", avatar: "", interests: ["agents", "geode"], reply_policy: "Following" };
+    expect(decodeContractArgs(t, encodeCall(t, args, FORMAT), FORMAT)).toEqual(args);
+    expect(() => encodeCall(t, { ...args, interests: Array(11).fill("ab") }, FORMAT)).toThrow(/more than 10 items/);
+    expect(() => encodeCall(t, { ...args, interests: ["x".repeat(33)] }, FORMAT)).toThrow(/32/);
+  });
+
+  it("post bounds the body at 600 bytes and requires https links", () => {
+    const t = tool("geode_socialv2_post");
+    const args = { body: "[MCP-TEST] hello", link: "https://example.com", link2: "" };
+    expect(decodeContractArgs(t, encodeCall(t, args, FORMAT), FORMAT)).toEqual(args);
+    expect(() => encodeCall(t, { ...args, body: "x".repeat(601) }, FORMAT)).toThrow(/600/);
+    expect(() => encodeCall(t, { ...args, link: "http://example.com" }, FORMAT)).toThrow();
+  });
+});
