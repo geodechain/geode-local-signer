@@ -86,6 +86,8 @@ export const ARG_LIMITS = {
   MAX_LIST_ITEMS: 64,
   /** Largest fixed byte array ([u8; N]). */
   MAX_FIXED_BYTES: 256,
+  /** Largest raw-bytes ("blob") argument, e.g. a sealed delivery address or fulfilment. */
+  MAX_BLOB_BYTES: 4096,
   /** Largest variant count for enum/variant kinds (the index is one byte). */
   MAX_VARIANTS: 256,
   /** Largest contract call data (selector + args) the server builds or the signer accepts. */

@@ -22,9 +22,9 @@ const TERMS = { domain: "mcp.geodeapps.com", url: "https://geodechain.com/tos/",
 
 const tool = (name: string): ToolDef => TOOLS.find((t) => t.name === name)!;
 const addr = (contract: string): string => CONTRACTS.find((c) => c.name === contract)!.address;
-const POST = tool("geode_market_message_the_seller");
-const POST_ARGS = { order_id: "0x" + "11".repeat(32), photo_or_youtube_url: "", message: "[MCP-TEST] hi" };
-const CHECKOUT = tool("geode_market_checkout_cart");
+const POST = tool("geode_marketv2_post_message");
+const POST_ARGS = { order: "1", body: "[MCP-TEST] hi" };
+const CHECKOUT = tool("geode_bondpool_back");
 
 function contractCall(t: ToolDef, args: Record<string, unknown>, o: { value?: bigint; dest?: string } = {}): unknown {
   const data = encodeCall(t, args, FORMAT, () => new TextEncoder().encode("agent:test"));
@@ -75,8 +75,8 @@ describe("signing a well-formed intent", () => {
 
   it("reports what it verified: tool, contract, value and validity window", async () => {
     const { signer, address } = await withAccount();
-    const r = signer.signIntent(intent(address, CHECKOUT.name, contractCall(CHECKOUT, { deliver_to_address: "digital" }, { value: 25n * GEODE })));
-    expect(r.verified).toMatchObject({ tool: CHECKOUT.name, contract: "Market", value_geode: "25", valid_for_blocks: 64, spec_version: 20261018, transaction_version: 2 });
+    const r = signer.signIntent(intent(address, CHECKOUT.name, contractCall(CHECKOUT, { agent: address }, { value: 25n * GEODE })));
+    expect(r.verified).toMatchObject({ tool: CHECKOUT.name, contract: "BondPool", value_geode: "25", valid_for_blocks: 64, spec_version: 20261018, transaction_version: 2 });
   });
 });
 
@@ -88,7 +88,7 @@ describe("refusals", () => {
 
   it("refuses a payload that claims a different tool", async () => {
     const { signer, address } = await withAccount();
-    refused(() => signer.signIntent(intent(address, "geode_market_bookmark_a_store", contractCall(POST, POST_ARGS))), /REFUSED/);
+    refused(() => signer.signIntent(intent(address, "geode_agentregistry_endorse_agent", contractCall(POST, POST_ARGS))), /REFUSED/);
   });
 
   it("refuses another chain and a transaction that never expires", async () => {
@@ -128,9 +128,9 @@ describe("refusals", () => {
 
   it("suggests updating when the server's tool list differs, and still refuses", async () => {
     const { signer, address } = await withAccount();
-    const unknown = { ...intent(address, "geode_market_bookmark_a_store", contractCall(POST, POST_ARGS)), registry_version: "ffffffffffffffff" };
+    const unknown = { ...intent(address, "geode_agentregistry_endorse_agent", contractCall(POST, POST_ARGS)), registry_version: "ffffffffffffffff" };
     refused(() => signer.signIntent(unknown), /update your signer/);
-    const same = { ...intent(address, "geode_market_bookmark_a_store", contractCall(POST, POST_ARGS)), registry_version: REGISTRY_VERSION };
+    const same = { ...intent(address, "geode_agentregistry_endorse_agent", contractCall(POST, POST_ARGS)), registry_version: REGISTRY_VERSION };
     expect(() => signer.signIntent(same)).toThrow(SignerError);
     expect(() => signer.signIntent(same)).not.toThrow(/update your signer/);
   });
@@ -171,14 +171,14 @@ describe("refusals", () => {
 describe("the signer's own spending caps", () => {
   it("refuses a single payment over its per-transaction cap", async () => {
     const { signer, address } = await withAccount({ perTxGeode: "10" });
-    expect(() => signer.signIntent(intent(address, CHECKOUT.name, contractCall(CHECKOUT, { deliver_to_address: "d" }, { value: 11n * GEODE })))).toThrow(/REFUSED/);
-    expect(signer.signIntent(intent(address, CHECKOUT.name, contractCall(CHECKOUT, { deliver_to_address: "d" }, { value: 10n * GEODE }))).ok).toBe(true);
+    expect(() => signer.signIntent(intent(address, CHECKOUT.name, contractCall(CHECKOUT, { agent: address }, { value: 11n * GEODE })))).toThrow(/REFUSED/);
+    expect(signer.signIntent(intent(address, CHECKOUT.name, contractCall(CHECKOUT, { agent: address }, { value: 10n * GEODE }))).ok).toBe(true);
   });
 
   it("counts what it has signed over a rolling 24 hours, and forgets it after", async () => {
     let now = Date.parse("2026-09-28T12:00:00Z");
     const { signer, address } = await withAccount({ perTxGeode: "10", perDayGeode: "15", now: () => now });
-    const pay = (n: bigint) => intent(address, CHECKOUT.name, contractCall(CHECKOUT, { deliver_to_address: "d" }, { value: n * GEODE }));
+    const pay = (n: bigint) => intent(address, CHECKOUT.name, contractCall(CHECKOUT, { agent: address }, { value: n * GEODE }));
     expect(signer.signIntent(pay(10n)).ok).toBe(true);
     expect(() => signer.signIntent(pay(6n))).toThrow(/24-hour cap/);
     expect(signer.signIntent(pay(5n)).ok).toBe(true);

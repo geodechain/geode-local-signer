@@ -51,8 +51,8 @@ export function checkArgType(t: ArgType, depth = 0): void {
   if (depth > ARG_LIMITS.MAX_DEPTH) throw new ArgTypeError(`argument nesting deeper than ${ARG_LIMITS.MAX_DEPTH}`);
   switch (t.kind) {
     case "blob":
-      if (t.maxBytes === undefined || !Number.isInteger(t.maxBytes) || t.maxBytes < 1 || t.maxBytes > ARG_LIMITS.MAX_FIXED_BYTES) {
-        throw new ArgTypeError(`blob needs a byte bound of 1–${ARG_LIMITS.MAX_FIXED_BYTES}`);
+      if (t.maxBytes === undefined || !Number.isInteger(t.maxBytes) || t.maxBytes < 1 || t.maxBytes > ARG_LIMITS.MAX_BLOB_BYTES) {
+        throw new ArgTypeError(`blob needs a byte bound of 1–${ARG_LIMITS.MAX_BLOB_BYTES}`);
       }
       return;
     case "text":

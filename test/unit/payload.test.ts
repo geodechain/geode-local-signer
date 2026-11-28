@@ -62,12 +62,12 @@ describe("pinned layout matches polkadot.js with real Geode metadata", () => {
   });
 
   it("decodes a contracts.call payload field by field", () => {
-    const t = tool("geode_market_message_the_seller");
-    const bytes = buildPayload({ address: ALICE, method: contractCall(t, { order_id: "0x" + "11".repeat(32), photo_or_youtube_url: "", message: "[MCP-TEST] hi" }), nonce: 42 });
+    const t = tool("geode_marketv2_post_message");
+    const bytes = buildPayload({ address: ALICE, method: contractCall(t, { order: "1", body: "[MCP-TEST] hi" }), nonce: 42 });
     const p = decodeSigningPayload(bytes);
     expect(p.call.kind).toBe("contracts.call");
     if (p.call.kind !== "contracts.call") return;
-    expect(p.call.dest).toBe(addr("Market"));
+    expect(p.call.dest).toBe(addr("MarketV2"));
     expect(p.call.value).toBe(0n);
     expect(p.call.gasLimit).toEqual({ refTime: 5_000_000_000n, proofSize: 100_000n });
     expect(p.call.storageDepositLimit).toBe(GEODE);
@@ -88,8 +88,8 @@ describe("pinned layout matches polkadot.js with real Geode metadata", () => {
   });
 
   it("hashes payloads longer than 256 bytes before signing, and the signature verifies", () => {
-    const t = tool("geode_market_message_the_seller");
-    const bytes = buildPayload({ address: ALICE, method: contractCall(t, { order_id: "0x" + "11".repeat(32), photo_or_youtube_url: "", message: "x".repeat(400) }) });
+    const t = tool("geode_marketv2_post_message");
+    const bytes = buildPayload({ address: ALICE, method: contractCall(t, { order: "1", body: "x".repeat(400) }) });
     expect(bytes.length).toBeGreaterThan(256);
     expect(signingMessage(bytes)).toHaveLength(32);
     const pair = new Keyring({ type: "sr25519" }).addFromUri("//McpTest");
@@ -99,8 +99,8 @@ describe("pinned layout matches polkadot.js with real Geode metadata", () => {
 });
 
 describe("verifyPayload pins the runtime version", () => {
-  const send = tool("geode_market_message_the_seller");
-  const args = { order_id: "0x" + "11".repeat(32), photo_or_youtube_url: "", message: "[MCP-TEST] hi" };
+  const send = tool("geode_marketv2_post_message");
+  const args = { order: "1", body: "[MCP-TEST] hi" };
   const OFF_PIN = [
     { specVersion: 0xffffffff, transactionVersion: 2 },
     { specVersion: 0xdeadbeef, transactionVersion: 2 },
@@ -166,8 +166,8 @@ describe("verifyPayload pins the runtime version", () => {
 });
 
 describe("verifyPayload accepts only allowed, matching calls", () => {
-  const send = tool("geode_market_message_the_seller");
-  const args = { order_id: "0x" + "11".repeat(32), photo_or_youtube_url: "", message: "[MCP-TEST] hi" };
+  const send = tool("geode_marketv2_post_message");
+  const args = { order: "1", body: "[MCP-TEST] hi" };
   const good = () => buildPayload({ address: ALICE, method: contractCall(send, args) });
 
   it("accepts a well-formed intent and decodes its arguments", () => {
@@ -177,7 +177,7 @@ describe("verifyPayload accepts only allowed, matching calls", () => {
   });
 
   it("rejects a payload that claims a different tool", () => {
-    expect(() => verifyPayload(good(), OPTS("geode_market_bookmark_a_store"))).toThrow(/claims/);
+    expect(() => verifyPayload(good(), OPTS("geode_agentregistry_endorse_agent"))).toThrow(/claims/);
   });
 
   it("rejects other chains, immortal eras, long eras, tips and asset fees", () => {
@@ -224,8 +224,8 @@ describe("verifyPayload accepts only allowed, matching calls", () => {
   });
 
   it("rejects value above the per-transaction cap", () => {
-    const pay = tool("geode_market_checkout_cart");
-    const p = buildPayload({ address: ALICE, method: contractCall(pay, { deliver_to_address: "x" }, { value: 1001n * GEODE }) });
+    const pay = tool("geode_bondpool_back");
+    const p = buildPayload({ address: ALICE, method: contractCall(pay, { agent: BOB }, { value: 1001n * GEODE }) });
     expect(() => verifyPayload(p, OPTS(pay.name))).toThrow(/exceeds the per-transaction cap/);
   });
 
@@ -700,5 +700,36 @@ describe("Messaging v2 round-trips", () => {
     const env = [[BOB, "0x" + "ab".repeat(80)]];
     expect(decodeContractArgs(keys, encodeCall(keys, { group_id: "1", epoch: 2, envelopes: env }, FORMAT), FORMAT)).toEqual({ group_id: "1", epoch: 2, envelopes: env });
     expect(() => encodeCall(keys, { group_id: "1", epoch: 2, envelopes: [[BOB, "0x" + "ab".repeat(129)]] }, FORMAT)).toThrow(/129 bytes; the maximum is 128/);
+  });
+});
+
+describe("Market v2 round-trips", () => {
+  const listing = {
+    kind: "Physical", title: "[MCP-TEST] mug", description: "", category: "home", brand: "", photos: ["https://example.com/a.png"], info_link: "",
+    delivery_info: "ships in 3 days", location: "", price: "2.5", stock: null, handling_days: 3, confirm_days: 7, zeno_bps: 0,
+  };
+
+  it("create_listing bounds every text and at most 3 photos", () => {
+    const t = tool("geode_marketv2_create_listing");
+    const d = decodeContractArgs(t, encodeCall(t, { input: listing }, FORMAT), FORMAT) as { input: { kind: string; title: string; photos: string[]; price: { geode: string }; stock: unknown } };
+    expect([d.input.kind, d.input.title, d.input.photos, d.input.price.geode, d.input.stock]).toEqual(["Physical", "[MCP-TEST] mug", ["https://example.com/a.png"], "2.5", null]);
+    expect(() => encodeCall(t, { input: { ...listing, title: "x".repeat(201) } }, FORMAT)).toThrow(/200/);
+    expect(() => encodeCall(t, { input: { ...listing, photos: ["a", "b", "c", "d"] } }, FORMAT)).toThrow(/more than 3 items/);
+  });
+
+  it("place_order takes a sealed delivery blob of up to 512 bytes", () => {
+    const t = tool("geode_marketv2_place_order");
+    const sealed = "0x" + "c3".repeat(512);
+    expect(decodeContractArgs(t, encodeCall(t, { listing: "4", quantity: 1, buyer_key: null, delivery: sealed }, FORMAT), FORMAT)).toEqual({ listing: "4", quantity: 1, buyer_key: null, delivery: sealed });
+    expect(decodeContractArgs(t, encodeCall(t, { listing: "4", quantity: 1, buyer_key: "0x" + "0b".repeat(32), delivery: "0x" }, FORMAT), FORMAT)).toMatchObject({ delivery: "0x" });
+    expect(() => encodeCall(t, { listing: "4", quantity: 1, buyer_key: null, delivery: sealed + "00" }, FORMAT)).toThrow(/513 bytes; the maximum is 512/);
+  });
+
+  it("fulfil takes up to 1024 bytes, and the decoder refuses more", () => {
+    const t = tool("geode_marketv2_fulfil");
+    const info = "0x" + "d4".repeat(1024);
+    expect(decodeContractArgs(t, encodeCall(t, { order: "9", info }, FORMAT), FORMAT)).toEqual({ order: "9", info });
+    const bad = Uint8Array.from(Buffer.from(t.selector.slice(2) + "0900000000000000" + "0510" + "00".repeat(1025), "hex"));
+    expect(() => decodeContractArgs(t, bad, FORMAT)).toThrow(/1025 bytes exceeds its 1024-byte bound/);
   });
 });

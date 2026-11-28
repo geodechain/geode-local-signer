@@ -3,7 +3,7 @@
 import type { ContractDef, SkippedMessage, ToolDef } from "../types.ts";
 
 /** Hash of the generator inputs; the server announces it and the local signer must match it. */
-export const REGISTRY_VERSION = "80aeaefa8fefb9ab";
+export const REGISTRY_VERSION = "453edc7092f5409f";
 
 export const CONTRACTS: readonly ContractDef[] = [
   {
@@ -117,6 +117,13 @@ export const CONTRACTS: readonly ContractDef[] = [
     "address": "5FkPNGBky2u5bw2f5hKs13vpockvGaRGeGhtNyjHauwWVtoL",
     "abiFile": "geode_marketplace.json",
     "codeHash": "0x1886c0f55a89b4a81ff70bd23823c21cf39252cd965172e02fbde3cd5c7a8a4c"
+  },
+  {
+    "name": "MarketV2",
+    "slug": "marketv2",
+    "address": "5HARvV7aP18cHctgwzTaqBru8rZ6JDb5auaSA8gBfwZUnMUi",
+    "abiFile": "geode_market_v2.json",
+    "codeHash": "0xc03df5dbf9bc53e81edcb594d7bb6253e630b54d3c16ba63359997970236d980"
   },
   {
     "name": "Messaging",
@@ -7653,1113 +7660,6 @@ export const TOOLS: readonly ToolDef[] = [
     }
   },
   {
-    "name": "geode_market_add_item_to_cart",
-    "contract": "Market",
-    "message": "add_item_to_cart",
-    "index": 0,
-    "selector": "0xaa067a4f",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Add a product or service (by id) to your Marketplace cart with a quantity.",
-    "args": [
-      {
-        "abiName": "add_item_id",
-        "kind": "hash",
-        "source": "agent"
-      },
-      {
-        "abiName": "quantity",
-        "kind": "u128",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_bookmark_a_store",
-    "contract": "Market",
-    "message": "bookmark_a_store",
-    "index": 1,
-    "selector": "0x7527d5f8",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Bookmark a seller's store.",
-    "args": [
-      {
-        "abiName": "seller",
-        "kind": "accountId",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_remove_store_bookmark",
-    "contract": "Market",
-    "message": "remove_store_bookmark",
-    "index": 2,
-    "selector": "0x109e9597",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Remove a store bookmark.",
-    "args": [
-      {
-        "abiName": "seller",
-        "kind": "accountId",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_remove_item_from_cart",
-    "contract": "Market",
-    "message": "remove_item_from_cart",
-    "index": 3,
-    "selector": "0xd05f0049",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Remove an item from your cart.",
-    "args": [
-      {
-        "abiName": "item_id",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_update_cart_item_quantity",
-    "contract": "Market",
-    "message": "update_cart_item_quantity",
-    "index": 4,
-    "selector": "0x783224dd",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Change the quantity of an item in your cart.",
-    "args": [
-      {
-        "abiName": "item_id",
-        "kind": "hash",
-        "source": "agent"
-      },
-      {
-        "abiName": "new_quantity",
-        "kind": "u128",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_checkout_cart",
-    "contract": "Market",
-    "message": "checkout_cart",
-    "index": 5,
-    "selector": "0xa9ca525a",
-    "kind": "tx",
-    "payable": true,
-    "classes": [
-      "write",
-      "payable"
-    ],
-    "description": "Buy everything in your cart. `value` must be at least the cart total (see geode_market_view_my_cart). Digital products and services are delivered, and the seller paid, immediately; physical products wait for the seller to ship and deliver.",
-    "args": [
-      {
-        "abiName": "deliver_to_address",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_rate_a_product_or_service",
-    "contract": "Market",
-    "message": "rate_a_product_or_service",
-    "index": 6,
-    "selector": "0x81362977",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Rate (1 to 5) and review a product or service.",
-    "args": [
-      {
-        "abiName": "item_id",
-        "kind": "hash",
-        "source": "agent"
-      },
-      {
-        "abiName": "rating",
-        "kind": "u64",
-        "source": "agent"
-      },
-      {
-        "abiName": "review",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_report_problem_damaged",
-    "contract": "Market",
-    "message": "report_problem_damaged",
-    "index": 7,
-    "selector": "0x96c79637",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Report that a delivered order arrived damaged. Only allowed within 24 hours of delivery.",
-    "args": [
-      {
-        "abiName": "order_id",
-        "kind": "hash",
-        "source": "agent"
-      },
-      {
-        "abiName": "problem_photo_or_youtube_url",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "message",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_report_problem_wrong_item",
-    "contract": "Market",
-    "message": "report_problem_wrong_item",
-    "index": 8,
-    "selector": "0xb054f7aa",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Report that a delivered order was the wrong item. Only allowed within 24 hours of delivery.",
-    "args": [
-      {
-        "abiName": "order_id",
-        "kind": "hash",
-        "source": "agent"
-      },
-      {
-        "abiName": "problem_photo_or_youtube_url",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "message",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_report_problem_not_received",
-    "contract": "Market",
-    "message": "report_problem_not_received",
-    "index": 9,
-    "selector": "0xc482a9bc",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Report that an order marked delivered was not received. Only allowed within 24 hours of delivery.",
-    "args": [
-      {
-        "abiName": "order_id",
-        "kind": "hash",
-        "source": "agent"
-      },
-      {
-        "abiName": "problem_photo_or_youtube_url",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "message",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_message_the_seller",
-    "contract": "Market",
-    "message": "message_the_seller",
-    "index": 10,
-    "selector": "0xd45cd501",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Send a message about one of your orders to its seller.",
-    "args": [
-      {
-        "abiName": "order_id",
-        "kind": "hash",
-        "source": "agent"
-      },
-      {
-        "abiName": "photo_or_youtube_url",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "message",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_update_buyer_account_settings",
-    "contract": "Market",
-    "message": "update_buyer_account_settings",
-    "index": 11,
-    "selector": "0x43b0f905",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Set your Marketplace buyer name and location.",
-    "args": [
-      {
-        "abiName": "name",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "location",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_update_seller_account_settings",
-    "contract": "Market",
-    "message": "update_seller_account_settings",
-    "index": 12,
-    "selector": "0x7024d06a",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Set your store's name, location, description and links.",
-    "args": [
-      {
-        "abiName": "name",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "location",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "description",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "banner_url",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "youtube_url",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "external_link",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_update_order_tracking_information",
-    "contract": "Market",
-    "message": "update_order_tracking_information",
-    "index": 13,
-    "selector": "0xb69e26e3",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Seller: update an order's tracking and move it forward: awaiting → shipped, then shipped → delivered (delivery releases payment to you).",
-    "args": [
-      {
-        "abiName": "order_id",
-        "kind": "hash",
-        "source": "agent"
-      },
-      {
-        "abiName": "tracking_update",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "shipped",
-        "kind": "bool",
-        "source": "agent"
-      },
-      {
-        "abiName": "delivered",
-        "kind": "bool",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_refuse_an_order",
-    "contract": "Market",
-    "message": "refuse_an_order",
-    "index": 14,
-    "selector": "0x460d524a",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write",
-      "destructive"
-    ],
-    "description": "Seller: refuse an order that has not shipped yet; the buyer is refunded in full.",
-    "args": [
-      {
-        "abiName": "order_id",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": true,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_issue_refund",
-    "contract": "Market",
-    "message": "issue_refund",
-    "index": 15,
-    "selector": "0xb380cc8c",
-    "kind": "tx",
-    "payable": true,
-    "classes": [
-      "write",
-      "payable",
-      "destructive"
-    ],
-    "description": "Seller: resolve a reported problem by refunding the buyer. `value` is the refund you send from your own balance.",
-    "args": [
-      {
-        "abiName": "order_id",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": true,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_issue_replacement",
-    "contract": "Market",
-    "message": "issue_replacement",
-    "index": 16,
-    "selector": "0x2ce245f0",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Seller: resolve a reported problem by sending a replacement (with new tracking information).",
-    "args": [
-      {
-        "abiName": "order_id",
-        "kind": "hash",
-        "source": "agent"
-      },
-      {
-        "abiName": "tracking",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_deny_resolution_request",
-    "contract": "Market",
-    "message": "deny_resolution_request",
-    "index": 17,
-    "selector": "0xa05afa1a",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write",
-      "destructive"
-    ],
-    "description": "Seller: deny a buyer's problem report on an order.",
-    "args": [
-      {
-        "abiName": "order_id",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": true,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_message_the_buyer",
-    "contract": "Market",
-    "message": "message_the_buyer",
-    "index": 18,
-    "selector": "0xcd777ddb",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Seller: send a message about an order to its buyer.",
-    "args": [
-      {
-        "abiName": "order_id",
-        "kind": "hash",
-        "source": "agent"
-      },
-      {
-        "abiName": "photo_or_youtube_url",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "message",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_rate_a_buyer",
-    "contract": "Market",
-    "message": "rate_a_buyer",
-    "index": 19,
-    "selector": "0xd5f1f40a",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Seller: rate (1 to 5) and review the buyer of one of your orders.",
-    "args": [
-      {
-        "abiName": "buyer",
-        "kind": "accountId",
-        "source": "agent"
-      },
-      {
-        "abiName": "rating",
-        "kind": "u64",
-        "source": "agent"
-      },
-      {
-        "abiName": "review",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "order_id",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_add_a_product",
-    "contract": "Market",
-    "message": "add_a_product",
-    "index": 20,
-    "selector": "0x7b8d149a",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "List a product (digital or physical) in your store: title, price, brand, category, description, inventory, media links, delivery details, and an optional affiliate (zeno) percentage.",
-    "args": [
-      {
-        "abiName": "digital",
-        "kind": "bool",
-        "source": "agent"
-      },
-      {
-        "abiName": "title",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "price",
-        "kind": "balance",
-        "source": "agent"
-      },
-      {
-        "abiName": "brand",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "category",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "description",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "inventory",
-        "kind": "u128",
-        "source": "agent"
-      },
-      {
-        "abiName": "photo_or_youtube_link1",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "photo_or_youtube_link2",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "photo_or_youtube_link3",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "more_info_link",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "delivery_info",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "product_location",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "digital_file_url",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "zeno_percent",
-        "kind": "u128",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_update_product_details",
-    "contract": "Market",
-    "message": "update_product_details",
-    "index": 21,
-    "selector": "0x2832df42",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Update one of your products' details (the title cannot change).",
-    "args": [
-      {
-        "abiName": "product_id",
-        "kind": "hash",
-        "source": "agent"
-      },
-      {
-        "abiName": "price",
-        "kind": "balance",
-        "source": "agent"
-      },
-      {
-        "abiName": "brand",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "category",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "description",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "inventory",
-        "kind": "u128",
-        "source": "agent"
-      },
-      {
-        "abiName": "photo_or_youtube_link1",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "photo_or_youtube_link2",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "photo_or_youtube_link3",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "more_info_link",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "delivery_info",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "product_location",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "digital_file_url",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_add_a_service",
-    "contract": "Market",
-    "message": "add_a_service",
-    "index": 22,
-    "selector": "0x81326a88",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "List a service (online or in person) in your store: title, price, category, description, inventory, media and booking links, and an optional affiliate (zeno) percentage.",
-    "args": [
-      {
-        "abiName": "online",
-        "kind": "bool",
-        "source": "agent"
-      },
-      {
-        "abiName": "title",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "price",
-        "kind": "balance",
-        "source": "agent"
-      },
-      {
-        "abiName": "category",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "description",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "inventory",
-        "kind": "u128",
-        "source": "agent"
-      },
-      {
-        "abiName": "photo_or_youtube_link1",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "photo_or_youtube_link2",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "photo_or_youtube_link3",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "booking_link",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "service_location",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "zeno_percent",
-        "kind": "u128",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_update_service_details",
-    "contract": "Market",
-    "message": "update_service_details",
-    "index": 23,
-    "selector": "0x5f39dcd3",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Update one of your services' details (the title cannot change).",
-    "args": [
-      {
-        "abiName": "service_id",
-        "kind": "hash",
-        "source": "agent"
-      },
-      {
-        "abiName": "price",
-        "kind": "balance",
-        "source": "agent"
-      },
-      {
-        "abiName": "category",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "description",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "inventory",
-        "kind": "u128",
-        "source": "agent"
-      },
-      {
-        "abiName": "photo_or_youtube_link1",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "photo_or_youtube_link2",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "photo_or_youtube_link3",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "booking_link",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "service_location",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_delete_a_product",
-    "contract": "Market",
-    "message": "delete_a_product",
-    "index": 24,
-    "selector": "0xe86474c8",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write",
-      "destructive"
-    ],
-    "description": "Delete one of your products from your store.",
-    "args": [
-      {
-        "abiName": "product_id_to_delete",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": true,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_delete_a_service",
-    "contract": "Market",
-    "message": "delete_a_service",
-    "index": 25,
-    "selector": "0xd7d2c1f9",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write",
-      "destructive"
-    ],
-    "description": "Delete one of your services from your store.",
-    "args": [
-      {
-        "abiName": "service_id_to_delete",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": true,
-      "openWorldHint": true
-    }
-  },
-  {
     "name": "geode_market_search_products_by_keyword",
     "contract": "Market",
     "message": "search_products_by_keyword",
@@ -9096,6 +7996,1539 @@ export const TOOLS: readonly ToolDef[] = [
     "description": "List `caller`'s seller orders that were refused. Read-only; no signature.",
     "args": [],
     "returnTypeId": 125,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_set_store",
+    "contract": "MarketV2",
+    "message": "set_store",
+    "index": 6,
+    "selector": "0x43b9c183",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Create or update your Market v2 store. `input` is {\"name\" (≤ 100 bytes), \"description\" (≤ 600), \"location\" (≤ 200), \"banner_url\": https or \"\", \"link\": https or \"\", \"encryption_key\": null or your X25519 public key (0x + 32 bytes; required before you list Physical or ServiceInPerson items, so buyers can seal their address to you)}.",
+    "args": [
+      {
+        "abiName": "input",
+        "kind": "struct",
+        "source": "agent",
+        "type": {
+          "kind": "struct",
+          "fields": [
+            {
+              "name": "name",
+              "type": {
+                "kind": "text",
+                "maxBytes": 100
+              }
+            },
+            {
+              "name": "description",
+              "type": {
+                "kind": "text",
+                "maxBytes": 600
+              }
+            },
+            {
+              "name": "location",
+              "type": {
+                "kind": "text",
+                "maxBytes": 200
+              }
+            },
+            {
+              "name": "banner_url",
+              "type": {
+                "kind": "url",
+                "maxBytes": 256
+              }
+            },
+            {
+              "name": "link",
+              "type": {
+                "kind": "url",
+                "maxBytes": 256
+              }
+            },
+            {
+              "name": "encryption_key",
+              "type": {
+                "kind": "option",
+                "inner": {
+                  "kind": "bytes",
+                  "len": 32
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_create_listing",
+    "contract": "MarketV2",
+    "message": "create_listing",
+    "index": 7,
+    "selector": "0xcc5af4a7",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Seller: create a listing. `input` is {\"kind\": \"Physical\"|\"Digital\"|\"ServiceInPerson\"|\"ServiceOnline\", \"title\" (≤ 200 bytes), \"description\" (≤ 600), \"category\" (≤ 100), \"brand\" (≤ 100), \"photos\": up to 3 https links, \"info_link\": https or \"\", \"delivery_info\" (≤ 200), \"location\" (≤ 200), \"price\": \"<GEODE per unit>\", \"stock\": null (unlimited) or a number, \"handling_days\" (ship-by, 1–30), \"confirm_days\" (buyer's confirm window: 7–60 for Physical, 2–60 otherwise), \"zeno_bps\" (early-buyer reward share, ≤ 2000)}. At most 100 active listings. Returns the listing id.",
+    "args": [
+      {
+        "abiName": "input",
+        "kind": "struct",
+        "source": "agent",
+        "type": {
+          "kind": "struct",
+          "fields": [
+            {
+              "name": "kind",
+              "type": {
+                "kind": "enum",
+                "variants": [
+                  "Physical",
+                  "Digital",
+                  "ServiceInPerson",
+                  "ServiceOnline"
+                ]
+              }
+            },
+            {
+              "name": "title",
+              "type": {
+                "kind": "text",
+                "maxBytes": 200
+              }
+            },
+            {
+              "name": "description",
+              "type": {
+                "kind": "text",
+                "maxBytes": 600
+              }
+            },
+            {
+              "name": "category",
+              "type": {
+                "kind": "text",
+                "maxBytes": 100
+              }
+            },
+            {
+              "name": "brand",
+              "type": {
+                "kind": "text",
+                "maxBytes": 100
+              }
+            },
+            {
+              "name": "photos",
+              "type": {
+                "kind": "list",
+                "item": {
+                  "kind": "text",
+                  "maxBytes": 256
+                },
+                "maxItems": 3
+              }
+            },
+            {
+              "name": "info_link",
+              "type": {
+                "kind": "url",
+                "maxBytes": 256
+              }
+            },
+            {
+              "name": "delivery_info",
+              "type": {
+                "kind": "text",
+                "maxBytes": 200
+              }
+            },
+            {
+              "name": "location",
+              "type": {
+                "kind": "text",
+                "maxBytes": 200
+              }
+            },
+            {
+              "name": "price",
+              "type": {
+                "kind": "balance"
+              }
+            },
+            {
+              "name": "stock",
+              "type": {
+                "kind": "option",
+                "inner": {
+                  "kind": "u32"
+                }
+              }
+            },
+            {
+              "name": "handling_days",
+              "type": {
+                "kind": "u16"
+              }
+            },
+            {
+              "name": "confirm_days",
+              "type": {
+                "kind": "u16"
+              }
+            },
+            {
+              "name": "zeno_bps",
+              "type": {
+                "kind": "u16"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "returnTypeId": 87,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_import_v1",
+    "contract": "MarketV2",
+    "message": "import_v1",
+    "index": 8,
+    "selector": "0xb94bb1b6",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Seller: copy your Market v1 store and products into Market v2 as inactive drafts (once). Check them, then activate with set_listing_active. Returns (imported, skipped).",
+    "args": [],
+    "returnTypeId": 89,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_update_listing",
+    "contract": "MarketV2",
+    "message": "update_listing",
+    "index": 9,
+    "selector": "0xa1005747",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Seller: replace a listing's details; `input` as in create_listing.",
+    "args": [
+      {
+        "abiName": "listing",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "input",
+        "kind": "struct",
+        "source": "agent",
+        "type": {
+          "kind": "struct",
+          "fields": [
+            {
+              "name": "kind",
+              "type": {
+                "kind": "enum",
+                "variants": [
+                  "Physical",
+                  "Digital",
+                  "ServiceInPerson",
+                  "ServiceOnline"
+                ]
+              }
+            },
+            {
+              "name": "title",
+              "type": {
+                "kind": "text",
+                "maxBytes": 200
+              }
+            },
+            {
+              "name": "description",
+              "type": {
+                "kind": "text",
+                "maxBytes": 600
+              }
+            },
+            {
+              "name": "category",
+              "type": {
+                "kind": "text",
+                "maxBytes": 100
+              }
+            },
+            {
+              "name": "brand",
+              "type": {
+                "kind": "text",
+                "maxBytes": 100
+              }
+            },
+            {
+              "name": "photos",
+              "type": {
+                "kind": "list",
+                "item": {
+                  "kind": "text",
+                  "maxBytes": 256
+                },
+                "maxItems": 3
+              }
+            },
+            {
+              "name": "info_link",
+              "type": {
+                "kind": "url",
+                "maxBytes": 256
+              }
+            },
+            {
+              "name": "delivery_info",
+              "type": {
+                "kind": "text",
+                "maxBytes": 200
+              }
+            },
+            {
+              "name": "location",
+              "type": {
+                "kind": "text",
+                "maxBytes": 200
+              }
+            },
+            {
+              "name": "price",
+              "type": {
+                "kind": "balance"
+              }
+            },
+            {
+              "name": "stock",
+              "type": {
+                "kind": "option",
+                "inner": {
+                  "kind": "u32"
+                }
+              }
+            },
+            {
+              "name": "handling_days",
+              "type": {
+                "kind": "u16"
+              }
+            },
+            {
+              "name": "confirm_days",
+              "type": {
+                "kind": "u16"
+              }
+            },
+            {
+              "name": "zeno_bps",
+              "type": {
+                "kind": "u16"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_set_listing_active",
+    "contract": "MarketV2",
+    "message": "set_listing_active",
+    "index": 10,
+    "selector": "0x9e9adcb2",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Seller: activate or deactivate a listing.",
+    "args": [
+      {
+        "abiName": "listing",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "active",
+        "kind": "bool",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_set_blocked",
+    "contract": "MarketV2",
+    "message": "set_blocked",
+    "index": 11,
+    "selector": "0xb3d39701",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Seller: add and remove accounts (up to 50 each) on your blocklist; blocked accounts can't buy from you.",
+    "args": [
+      {
+        "abiName": "add",
+        "kind": "accountIdList",
+        "source": "agent"
+      },
+      {
+        "abiName": "remove",
+        "kind": "accountIdList",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_place_order",
+    "contract": "MarketV2",
+    "message": "place_order",
+    "index": 12,
+    "selector": "0x8ede7363",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Buy `quantity` of `listing`. Payable: send exactly price × quantity, held in escrow until you confirm, the window passes, or a dispute settles. Physical and in-person items need `delivery`: your address sealed to the store's encryption key (0x-hex, ≤ 512 bytes); otherwise send \"0x\". Digital items need `buyer_key` (your X25519 public key, 0x + 32 bytes) so the seller can seal the download to you; otherwise null. Sealed data is encrypted by you (X25519, the Messaging v2 scheme) and sent as 0x-hex; everything on chain is public. Returns the order id.",
+    "args": [
+      {
+        "abiName": "listing",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "quantity",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "buyer_key",
+        "kind": "option",
+        "source": "agent",
+        "type": {
+          "kind": "option",
+          "inner": {
+            "kind": "bytes",
+            "len": 32
+          }
+        }
+      },
+      {
+        "abiName": "delivery",
+        "kind": "blob",
+        "source": "agent",
+        "maxBytes": 512
+      }
+    ],
+    "returnTypeId": 87,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_set_delivery",
+    "contract": "MarketV2",
+    "message": "set_delivery",
+    "index": 13,
+    "selector": "0x1e445cf4",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Buyer, before fulfilment: replace the sealed delivery data (0x-hex, ≤ 512 bytes). Sealed data is encrypted by you (X25519, the Messaging v2 scheme) and sent as 0x-hex; everything on chain is public.",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "delivery",
+        "kind": "blob",
+        "source": "agent",
+        "maxBytes": 512
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_cancel",
+    "contract": "MarketV2",
+    "message": "cancel",
+    "index": 14,
+    "selector": "0x9796e9a7",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Cancel an unfulfilled order. Final: the buyer is refunded in full. The buyer may cancel any time before fulfilment; anyone may after the ship-by date.",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_refuse",
+    "contract": "MarketV2",
+    "message": "refuse",
+    "index": 15,
+    "selector": "0x586692d0",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Seller, before fulfilment: refuse an order. Final: the buyer is refunded in full.",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_fulfil",
+    "contract": "MarketV2",
+    "message": "fulfil",
+    "index": 16,
+    "selector": "0xc6ce4ce3",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Seller: mark an order shipped / delivered / done, with `info` as 0x-hex (≤ 1024 bytes): tracking or booking details, or for Digital items the download sealed to the order's buyer key. Starts the buyer's confirm window; can be repeated to update `info`. Sealed data is encrypted by you (X25519, the Messaging v2 scheme) and sent as 0x-hex; everything on chain is public.",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "info",
+        "kind": "blob",
+        "source": "agent",
+        "maxBytes": 1024
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_extend_confirm",
+    "contract": "MarketV2",
+    "message": "extend_confirm",
+    "index": 17,
+    "selector": "0xe5a2c3bf",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Seller: give the buyer `days` more to confirm (the window only ever gets longer).",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "days",
+        "kind": "u16",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_confirm",
+    "contract": "MarketV2",
+    "message": "confirm",
+    "index": 18,
+    "selector": "0x73177652",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Buyer: you received the order and are happy. Final: the seller is paid (minus the fee). Also ends a dispute in the seller's favour.",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_release",
+    "contract": "MarketV2",
+    "message": "release",
+    "index": 19,
+    "selector": "0x3f2be152",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone, after the confirm window passed with no dispute: pay the seller.",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_dispute",
+    "contract": "MarketV2",
+    "message": "dispute",
+    "index": 20,
+    "selector": "0x8a718822",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Buyer, within the confirm window: open a dispute. `reason` is \"NotReceived\" | \"Damaged\" | \"WrongItem\" | \"NotAsDescribed\" | \"Other\"; `evidence_hash` null or a hash of your evidence.",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "reason",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "NotReceived",
+          "Damaged",
+          "WrongItem",
+          "NotAsDescribed",
+          "Other"
+        ]
+      },
+      {
+        "abiName": "evidence_hash",
+        "kind": "option",
+        "source": "agent",
+        "type": {
+          "kind": "option",
+          "inner": {
+            "kind": "bytes",
+            "len": 32
+          }
+        }
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_refund",
+    "contract": "MarketV2",
+    "message": "refund",
+    "index": 21,
+    "selector": "0xa5a47441",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Seller: refund the buyer in full (after fulfilment, or in a dispute). Final.",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_propose_settlement",
+    "contract": "MarketV2",
+    "message": "propose_settlement",
+    "index": 22,
+    "selector": "0x782e7122",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Buyer or seller, in a dispute: offer a split: `buyer_amount` (GEODE) goes back to the buyer, the rest to the seller.",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "buyer_amount",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_accept_settlement",
+    "contract": "MarketV2",
+    "message": "accept_settlement",
+    "index": 23,
+    "selector": "0xec02c16e",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "The other party in a dispute: accept the open settlement proposal. `buyer_amount` must match the proposal exactly. Final: the order is paid out as proposed.",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "buyer_amount",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_escalate",
+    "contract": "MarketV2",
+    "message": "escalate",
+    "index": 24,
+    "selector": "0x05da517b",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Buyer or seller, 7 days after a dispute opened: send it to the Court of Appeals, whose judge then rules.",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_lapse",
+    "contract": "MarketV2",
+    "message": "lapse",
+    "index": 26,
+    "selector": "0x98928d5c",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone: a dispute nobody escalated for 30 days, or an escalation nobody ruled on for 30 days, splits 50/50.",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_post_message",
+    "contract": "MarketV2",
+    "message": "post_message",
+    "index": 27,
+    "selector": "0xdae83dcd",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Buyer or seller of an order: post a message (≤ 500 bytes, plain text here; up to 25 each per order). Everything on chain is public.",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "body",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 500
+      }
+    ],
+    "returnTypeId": 92,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_review",
+    "contract": "MarketV2",
+    "message": "review",
+    "index": 28,
+    "selector": "0x2c3c4d60",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Buyer, once, on a finished order that was fulfilled: rate it 1–5 with an optional text (≤ 500 bytes).",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "rating",
+        "kind": "u8",
+        "source": "agent"
+      },
+      {
+        "abiName": "text",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 500
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_reply_to_review",
+    "contract": "MarketV2",
+    "message": "reply_to_review",
+    "index": 29,
+    "selector": "0x72008c74",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Seller, once, after the buyer's review: reply (≤ 300 bytes).",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "text",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 300
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_rate_buyer",
+    "contract": "MarketV2",
+    "message": "rate_buyer",
+    "index": 30,
+    "selector": "0xedd59abb",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Seller, once, after an order finished: rate its buyer 1–5.",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "rating",
+        "kind": "u8",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_claim",
+    "contract": "MarketV2",
+    "message": "claim",
+    "index": 31,
+    "selector": "0xb388803f",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Withdraw payouts credited to you (ones whose direct transfer failed). Returns the amount.",
+    "args": [],
+    "returnTypeId": 83,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_get_config",
+    "contract": "MarketV2",
+    "message": "get_config",
+    "index": 32,
+    "selector": "0xd0707806",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Market v2 settings and totals: root, pending root, paused, fee (bps), linked Court, counts, escrow and credits. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 94,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_get_store",
+    "contract": "MarketV2",
+    "message": "get_store",
+    "index": 34,
+    "selector": "0x9b156c49",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A seller's Market v2 store: name, description, location, links, encryption key, ratings, order counters, active listings and imported v1 stats. Null if none. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "seller",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 97,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_get_listing",
+    "contract": "MarketV2",
+    "message": "get_listing",
+    "index": 35,
+    "selector": "0xfd34226e",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A listing: seller, kind, title, description, category, brand, photos, links, delivery info, location, price, stock, handling and confirm days, early-buyer share, active, counters and ratings. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "listing",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 99,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_list_listings",
+    "contract": "MarketV2",
+    "message": "list_listings",
+    "index": 36,
+    "selector": "0x51436f7c",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Active listings, newest first: before id `before` (null = latest), at most `limit` (≤ 5), with the cursor for the next page. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "before",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 101,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_get_listings_of",
+    "contract": "MarketV2",
+    "message": "get_listings_of",
+    "index": 37,
+    "selector": "0xee977adf",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A seller's listings from index `start`, at most `limit` (≤ 5). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "seller",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "start",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 105,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_get_listing_count_of",
+    "contract": "MarketV2",
+    "message": "get_listing_count_of",
+    "index": 38,
+    "selector": "0x172e6b97",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "How many listings a seller has. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "seller",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 107,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_get_order",
+    "contract": "MarketV2",
+    "message": "get_order",
+    "index": 39,
+    "selector": "0x97aa69b0",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An order: listing, seller, buyer, snapshot (kind, title, unit price, quantity, total, fee, early-buyer share), status, times, buyer key, sealed delivery, fulfilment, dispute, settlement proposal, payouts, review and ratings. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 108,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_get_orders_of_buyer",
+    "contract": "MarketV2",
+    "message": "get_orders_of_buyer",
+    "index": 40,
+    "selector": "0x85cb86ab",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A buyer's orders from index `start`, at most `limit` (≤ 5). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "buyer",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "start",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 110,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_get_orders_of_seller",
+    "contract": "MarketV2",
+    "message": "get_orders_of_seller",
+    "index": 41,
+    "selector": "0x01c42b30",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A seller's orders from index `start`, at most `limit` (≤ 5). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "seller",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "start",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 110,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_get_order_counts",
+    "contract": "MarketV2",
+    "message": "get_order_counts",
+    "index": 42,
+    "selector": "0x7a5e96a3",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's order counts (as buyer, as seller). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 113,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_get_order_ids",
+    "contract": "MarketV2",
+    "message": "get_order_ids",
+    "index": 43,
+    "selector": "0x0be25553",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's order ids (as seller if `as_seller`, else as buyer) from index `start`, at most `limit` (≤ 100). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "as_seller",
+        "kind": "bool",
+        "source": "agent"
+      },
+      {
+        "abiName": "start",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 114,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_get_messages",
+    "contract": "MarketV2",
+    "message": "get_messages",
+    "index": 44,
+    "selector": "0xa9eb1c14",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An order's messages from index `start`, at most `limit` (≤ 20). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "start",
+        "kind": "u16",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 117,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_get_buyer_stats",
+    "contract": "MarketV2",
+    "message": "get_buyer_stats",
+    "index": 45,
+    "selector": "0x46056d93",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A buyer's record: orders, completed, cancelled, disputes and the ratings sellers gave. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "buyer",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 120,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_get_credit",
+    "contract": "MarketV2",
+    "message": "get_credit",
+    "index": 46,
+    "selector": "0xe63c09a2",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Payouts credited to an account and waiting for `claim`, in planck. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 96,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_check_judge",
+    "contract": "MarketV2",
+    "message": "check_judge",
+    "index": 47,
+    "selector": "0x5dd48e1b",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if the account is a Court of Appeals judge (who may rule on escalated disputes). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 121,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_is_v1_imported",
+    "contract": "MarketV2",
+    "message": "is_v1_imported",
+    "index": 48,
+    "selector": "0x8994e462",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if a seller has already imported their Market v1 store. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "seller",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 123,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_is_blocked",
+    "contract": "MarketV2",
+    "message": "is_blocked",
+    "index": 49,
+    "selector": "0x25ac1363",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if `seller` has blocked `account`. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "seller",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 123,
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,
@@ -15674,6 +16107,136 @@ export const SKIPPED: readonly SkippedMessage[] = [
   },
   {
     "contract": "Market",
+    "message": "add_item_to_cart",
+    "selector": "0xaa067a4f"
+  },
+  {
+    "contract": "Market",
+    "message": "bookmark_a_store",
+    "selector": "0x7527d5f8"
+  },
+  {
+    "contract": "Market",
+    "message": "remove_store_bookmark",
+    "selector": "0x109e9597"
+  },
+  {
+    "contract": "Market",
+    "message": "remove_item_from_cart",
+    "selector": "0xd05f0049"
+  },
+  {
+    "contract": "Market",
+    "message": "update_cart_item_quantity",
+    "selector": "0x783224dd"
+  },
+  {
+    "contract": "Market",
+    "message": "checkout_cart",
+    "selector": "0xa9ca525a"
+  },
+  {
+    "contract": "Market",
+    "message": "rate_a_product_or_service",
+    "selector": "0x81362977"
+  },
+  {
+    "contract": "Market",
+    "message": "report_problem_damaged",
+    "selector": "0x96c79637"
+  },
+  {
+    "contract": "Market",
+    "message": "report_problem_wrong_item",
+    "selector": "0xb054f7aa"
+  },
+  {
+    "contract": "Market",
+    "message": "report_problem_not_received",
+    "selector": "0xc482a9bc"
+  },
+  {
+    "contract": "Market",
+    "message": "message_the_seller",
+    "selector": "0xd45cd501"
+  },
+  {
+    "contract": "Market",
+    "message": "update_buyer_account_settings",
+    "selector": "0x43b0f905"
+  },
+  {
+    "contract": "Market",
+    "message": "update_seller_account_settings",
+    "selector": "0x7024d06a"
+  },
+  {
+    "contract": "Market",
+    "message": "update_order_tracking_information",
+    "selector": "0xb69e26e3"
+  },
+  {
+    "contract": "Market",
+    "message": "refuse_an_order",
+    "selector": "0x460d524a"
+  },
+  {
+    "contract": "Market",
+    "message": "issue_refund",
+    "selector": "0xb380cc8c"
+  },
+  {
+    "contract": "Market",
+    "message": "issue_replacement",
+    "selector": "0x2ce245f0"
+  },
+  {
+    "contract": "Market",
+    "message": "deny_resolution_request",
+    "selector": "0xa05afa1a"
+  },
+  {
+    "contract": "Market",
+    "message": "message_the_buyer",
+    "selector": "0xcd777ddb"
+  },
+  {
+    "contract": "Market",
+    "message": "rate_a_buyer",
+    "selector": "0xd5f1f40a"
+  },
+  {
+    "contract": "Market",
+    "message": "add_a_product",
+    "selector": "0x7b8d149a"
+  },
+  {
+    "contract": "Market",
+    "message": "update_product_details",
+    "selector": "0x2832df42"
+  },
+  {
+    "contract": "Market",
+    "message": "add_a_service",
+    "selector": "0x81326a88"
+  },
+  {
+    "contract": "Market",
+    "message": "update_service_details",
+    "selector": "0x5f39dcd3"
+  },
+  {
+    "contract": "Market",
+    "message": "delete_a_product",
+    "selector": "0xe86474c8"
+  },
+  {
+    "contract": "Market",
+    "message": "delete_a_service",
+    "selector": "0xd7d2c1f9"
+  },
+  {
+    "contract": "Market",
     "message": "get_market_statistics",
     "selector": "0xfba9911d"
   },
@@ -15681,6 +16244,46 @@ export const SKIPPED: readonly SkippedMessage[] = [
     "contract": "Market",
     "message": "verify_account",
     "selector": "0x9e777ece"
+  },
+  {
+    "contract": "MarketV2",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "MarketV2",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "MarketV2",
+    "message": "set_fee_bps",
+    "selector": "0xd3f73e00"
+  },
+  {
+    "contract": "MarketV2",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "MarketV2",
+    "message": "withdraw_fees",
+    "selector": "0xf7e92e05"
+  },
+  {
+    "contract": "MarketV2",
+    "message": "sweep_surplus",
+    "selector": "0x2734b0c3"
+  },
+  {
+    "contract": "MarketV2",
+    "message": "rule",
+    "selector": "0xc8afed90"
+  },
+  {
+    "contract": "MarketV2",
+    "message": "get_surplus",
+    "selector": "0xbacb9ea8"
   },
   {
     "contract": "Messaging",
