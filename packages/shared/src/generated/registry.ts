@@ -3,7 +3,7 @@
 import type { ContractDef, SkippedMessage, ToolDef } from "../types.ts";
 
 /** Hash of the generator inputs; the server announces it and the local signer must match it. */
-export const REGISTRY_VERSION = "db9353b5af4dd182";
+export const REGISTRY_VERSION = "83d762c55b1d97a1";
 
 export const CONTRACTS: readonly ContractDef[] = [
   {
@@ -110,6 +110,13 @@ export const CONTRACTS: readonly ContractDef[] = [
     "address": "5FYNEXcseSEH9hbNwK9ZtrAMhfymuCZ6Gys1oSu4Bka9TafY",
     "abiFile": "life_and_work.json",
     "codeHash": "0x2efcac2f70cac4495cf1c7040342a98b4e66dab46796105c017c6a0aeeb4f109"
+  },
+  {
+    "name": "LifeAndWorkV2",
+    "slug": "lifeandworkv2",
+    "address": "5CkVnDith5MYRmNN5KhhZsXAFNzBxKm7B5YJLDW8djKQUWzC",
+    "abiFile": "geode_lifeandwork_v2.json",
+    "codeHash": "0x2816056b4424ad3d2694dacca0594a1a9aac08f25424d01a80914706c2c5a58c"
   },
   {
     "name": "Market",
@@ -7660,6 +7667,1004 @@ export const TOOLS: readonly ToolDef[] = [
       }
     ],
     "returnTypeId": 63,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_register",
+    "contract": "LifeAndWorkV2",
+    "message": "register",
+    "index": 6,
+    "selector": "0x229b553f",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Start your LifeAndWork v2 account age (used by the endorsement rule). Making a claim, registering as an issuer or committing IP also does this.",
+    "args": [],
+    "returnTypeId": 86,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_make_claim",
+    "contract": "LifeAndWorkV2",
+    "message": "make_claim",
+    "index": 7,
+    "selector": "0xd2f769d3",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Make a claim about yourself: `kind` (\"WorkHistory\" | \"Education\" | \"Expertise\" | \"GoodDeed\"; IP uses commit_ip + reveal_ip), `text` (≤ 600 bytes; fixed once made, and the same text can't be claimed twice), `link` (https or \"\"), and up to 5 `tags` (2–32 bytes each). Returns the claim id. Everything on chain is public.",
+    "args": [
+      {
+        "abiName": "kind",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "WorkHistory",
+          "Education",
+          "Expertise",
+          "GoodDeed",
+          "IntellectualProperty"
+        ]
+      },
+      {
+        "abiName": "text",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 600
+      },
+      {
+        "abiName": "link",
+        "kind": "url",
+        "source": "agent",
+        "maxBytes": 600
+      },
+      {
+        "abiName": "tags",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "text",
+            "maxBytes": 32
+          },
+          "maxItems": 5
+        }
+      }
+    ],
+    "returnTypeId": 92,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_commit_ip",
+    "contract": "LifeAndWorkV2",
+    "message": "commit_ip",
+    "index": 8,
+    "selector": "0x196e202a",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Step 1 of an intellectual-property claim: publish only `commitment` = sha256(file_hash ‖ owner ‖ salt), the 96 bytes of the SCALE-encoded tuple (32-byte file hash, your 32-byte account id, 32-byte random salt). Compute it locally: never send the file hash or salt anywhere before reveal_ip, or someone could commit first.",
+    "args": [
+      {
+        "abiName": "commitment",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 86,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_reveal_ip",
+    "contract": "LifeAndWorkV2",
+    "message": "reveal_ip",
+    "index": 9,
+    "selector": "0xd9a09818",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Step 2 of an IP claim, at least one block after commit_ip and within 7 days: reveal `file_hash` and `salt` with the claim's `text` (≤ 600 bytes), `link` and up to 5 `tags`. The claim records the commit block as proof of priority. Returns the claim id. Everything on chain is public.",
+    "args": [
+      {
+        "abiName": "file_hash",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "salt",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "text",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 600
+      },
+      {
+        "abiName": "link",
+        "kind": "url",
+        "source": "agent",
+        "maxBytes": 600
+      },
+      {
+        "abiName": "tags",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "text",
+            "maxBytes": 32
+          },
+          "maxItems": 5
+        }
+      }
+    ],
+    "returnTypeId": 92,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_import_v1_claim",
+    "contract": "LifeAndWorkV2",
+    "message": "import_v1_claim",
+    "index": 10,
+    "selector": "0xa8e9acbb",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Copy one of your own LifeAndWork v1 claims (by its v1 id) into v2, marked imported; v1 endorsements are not carried over. Returns the new claim id.",
+    "args": [
+      {
+        "abiName": "v1_claim_id",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 92,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_edit_claim",
+    "contract": "LifeAndWorkV2",
+    "message": "edit_claim",
+    "index": 11,
+    "selector": "0x423f62c0",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "The claimant: change a claim's link, tags (up to 5) and whether it is listed in search. The text can't change.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "link",
+        "kind": "url",
+        "source": "agent",
+        "maxBytes": 600
+      },
+      {
+        "abiName": "tags",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "text",
+            "maxBytes": 32
+          },
+          "maxItems": 5
+        }
+      },
+      {
+        "abiName": "listed",
+        "kind": "bool",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 86,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_retire_claim",
+    "contract": "LifeAndWorkV2",
+    "message": "retire_claim",
+    "index": 12,
+    "selector": "0x788caa0a",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "The claimant: retire a claim (kept for history, out of search, can't be endorsed or attested). Reversible with unretire_claim.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 86,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_unretire_claim",
+    "contract": "LifeAndWorkV2",
+    "message": "unretire_claim",
+    "index": 13,
+    "selector": "0x3281c1c5",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "The claimant: bring a retired claim back.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 86,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_endorse",
+    "contract": "LifeAndWorkV2",
+    "message": "endorse",
+    "index": 14,
+    "selector": "0xcf0e6d82",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Endorse someone else's claim (a reputation signal; no GEODE moves). Eligibility (account age, a daily limit, not your own claim, not twice) is shown by check_endorse.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 94,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_withdraw_endorsement",
+    "contract": "LifeAndWorkV2",
+    "message": "withdraw_endorsement",
+    "index": 15,
+    "selector": "0xf8df7c6e",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Withdraw your endorsement of a claim.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 94,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_register_issuer",
+    "contract": "LifeAndWorkV2",
+    "message": "register_issuer",
+    "index": 16,
+    "selector": "0x8bc5d334",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Register as an attestation issuer (e.g. an employer or school), or update your `name` (≤ 64 bytes) and `url` (https, ≤ 256 bytes). Only the root can mark an issuer verified.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 64
+      },
+      {
+        "abiName": "url",
+        "kind": "url",
+        "source": "agent",
+        "maxBytes": 256
+      }
+    ],
+    "returnTypeId": 86,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_attest",
+    "contract": "LifeAndWorkV2",
+    "message": "attest",
+    "index": 17,
+    "selector": "0xdfadfe37",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "As a registered issuer: attest to a claim with an optional `note` (≤ 140 bytes), until `expires_at` (unix ms) or null for no expiry.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "note",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 140
+      },
+      {
+        "abiName": "expires_at",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
+      }
+    ],
+    "returnTypeId": 86,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_revoke_attestation",
+    "contract": "LifeAndWorkV2",
+    "message": "revoke_attestation",
+    "index": 18,
+    "selector": "0x83937dde",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "As the issuer: revoke your attestation of a claim.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 86,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_get_config",
+    "contract": "LifeAndWorkV2",
+    "message": "get_config",
+    "index": 19,
+    "selector": "0xd0707806",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "LifeAndWork v2 settings and totals: root, pending root, paused, endorsement policy, linked v1 contract and counts. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 96,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_get_claim",
+    "contract": "LifeAndWorkV2",
+    "message": "get_claim",
+    "index": 20,
+    "selector": "0x648d5065",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A claim: owner, kind, text, link, tags, listed/retired, imported, IP commit block, endorsement and attestation counts, time. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 98,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_get_claim_id_by_hash",
+    "contract": "LifeAndWorkV2",
+    "message": "get_claim_id_by_hash",
+    "index": 21,
+    "selector": "0x72155662",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The v2 claim id for a v1-compatible claim content hash, or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "hash",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 100,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_get_v1_import",
+    "contract": "LifeAndWorkV2",
+    "message": "get_v1_import",
+    "index": 22,
+    "selector": "0x5a4e8cd3",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The v2 claim id a v1 claim was imported as, or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "v1_claim_id",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 100,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_get_full_details",
+    "contract": "LifeAndWorkV2",
+    "message": "get_full_details",
+    "index": 23,
+    "selector": "0xf3937204",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A claim by its v1-compatible hash in the v1 layout (for old clients). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "claim_id",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 101,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_verify_account",
+    "contract": "LifeAndWorkV2",
+    "message": "verify_account",
+    "index": 24,
+    "selector": "0x9e777ece",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's LifeAndWork v2 resume: claims by kind, endorsements and attestations. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "owner",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 104,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_get_claims_of",
+    "contract": "LifeAndWorkV2",
+    "message": "get_claims_of",
+    "index": 25,
+    "selector": "0x0630ff23",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's claim ids from index `start`, at most `limit` (≤ 100). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "start",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 106,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_get_claims_by_tag",
+    "contract": "LifeAndWorkV2",
+    "message": "get_claims_by_tag",
+    "index": 26,
+    "selector": "0x917374af",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Listed claims with tag `tag`, optionally only of `kind` (\"WorkHistory\" | \"Education\" | \"Expertise\" | \"GoodDeed\" | \"IntellectualProperty\", or null), newest first: before `before` (null = latest), at most `limit` (≤ 8), with the next cursor. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "kind",
+        "kind": "option",
+        "source": "agent",
+        "type": {
+          "kind": "option",
+          "inner": {
+            "kind": "enum",
+            "variants": [
+              "WorkHistory",
+              "Education",
+              "Expertise",
+              "GoodDeed",
+              "IntellectualProperty"
+            ]
+          }
+        }
+      },
+      {
+        "abiName": "tag",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 32
+      },
+      {
+        "abiName": "before",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 106,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_get_recent_claims",
+    "contract": "LifeAndWorkV2",
+    "message": "get_recent_claims",
+    "index": 27,
+    "selector": "0x96c10720",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Recent listed claims, optionally of one kind, newest first: before `before` (null = latest), at most `limit` (≤ 8), with the next cursor. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "kind",
+        "kind": "option",
+        "source": "agent",
+        "type": {
+          "kind": "option",
+          "inner": {
+            "kind": "enum",
+            "variants": [
+              "WorkHistory",
+              "Education",
+              "Expertise",
+              "GoodDeed",
+              "IntellectualProperty"
+            ]
+          }
+        }
+      },
+      {
+        "abiName": "before",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 106,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_get_endorsers_page",
+    "contract": "LifeAndWorkV2",
+    "message": "get_endorsers_page",
+    "index": 28,
+    "selector": "0xd8cfaf24",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The accounts that endorsed a claim, from index `start`, at most `limit` (≤ 100). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "start",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 111,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_has_endorsed",
+    "contract": "LifeAndWorkV2",
+    "message": "has_endorsed",
+    "index": 29,
+    "selector": "0x10cd0ee3",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if `account` endorsed claim `id`. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 114,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_check_endorse",
+    "contract": "LifeAndWorkV2",
+    "message": "check_endorse",
+    "index": 30,
+    "selector": "0xe10027de",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Would `account` be allowed to endorse claim `id` now? Returns Ok or the reason. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 86,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_get_endorsements_today",
+    "contract": "LifeAndWorkV2",
+    "message": "get_endorsements_today",
+    "index": 31,
+    "selector": "0x4a20739a",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "How many claims an account endorsed today (the daily limit is in get_config). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 115,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_get_first_seen",
+    "contract": "LifeAndWorkV2",
+    "message": "get_first_seen",
+    "index": 32,
+    "selector": "0x63c59be0",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "When an account first registered (its account age starts here), or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 100,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_get_issuer",
+    "contract": "LifeAndWorkV2",
+    "message": "get_issuer",
+    "index": 33,
+    "selector": "0x19e10eae",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An issuer: name, URL, verified flag, attestation count. Null if not registered. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "issuer",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 116,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_get_attestation",
+    "contract": "LifeAndWorkV2",
+    "message": "get_attestation",
+    "index": 34,
+    "selector": "0x7546d261",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "One issuer's attestation of a claim: note, time, expiry, revoked. Null if none. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "issuer",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 118,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_get_attestations",
+    "contract": "LifeAndWorkV2",
+    "message": "get_attestations",
+    "index": 35,
+    "selector": "0xc43a7ee4",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A claim's attestations from index `start`, at most `limit` (≤ 20), with each issuer's details. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "start",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 121,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_get_ip_commit",
+    "contract": "LifeAndWorkV2",
+    "message": "get_ip_commit",
+    "index": 36,
+    "selector": "0xee6970c3",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An IP commitment: owner, block and time, and whether it was revealed. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "commitment",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 125,
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,
@@ -17177,6 +18182,41 @@ export const SKIPPED: readonly SkippedMessage[] = [
     "contract": "LifeAndWork",
     "message": "get_reward_settings",
     "selector": "0xbff72181"
+  },
+  {
+    "contract": "LifeAndWorkV2",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "LifeAndWorkV2",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "LifeAndWorkV2",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "LifeAndWorkV2",
+    "message": "set_endorse_policy",
+    "selector": "0x58a30500"
+  },
+  {
+    "contract": "LifeAndWorkV2",
+    "message": "set_issuer_verified",
+    "selector": "0x9620b4ec"
+  },
+  {
+    "contract": "LifeAndWorkV2",
+    "message": "sweep",
+    "selector": "0x6edcf23a"
+  },
+  {
+    "contract": "LifeAndWorkV2",
+    "message": "ip_commitment",
+    "selector": "0xb6ffe4b9"
   },
   {
     "contract": "Market",

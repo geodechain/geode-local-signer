@@ -751,3 +751,21 @@ describe("Social v2 round-trips", () => {
     expect(() => encodeCall(t, { ...args, link: "http://example.com" }, FORMAT)).toThrow();
   });
 });
+
+describe("LifeAndWork v2 round-trips", () => {
+  it("make_claim bounds text, link and at most 5 tags", () => {
+    const t = tool("geode_lifeandworkv2_make_claim");
+    const args = { kind: "Expertise", text: "[MCP-TEST] Rust and ink! contracts", link: "", tags: ["rust", "ink"] };
+    expect(decodeContractArgs(t, encodeCall(t, args, FORMAT), FORMAT)).toEqual(args);
+    expect(() => encodeCall(t, { ...args, tags: Array(6).fill("ab") }, FORMAT)).toThrow(/more than 5 items/);
+    expect(() => encodeCall(t, { ...args, text: "x".repeat(601) }, FORMAT)).toThrow(/600/);
+    expect(() => encodeCall(t, { ...args, kind: "IntellectualProperty2" }, FORMAT)).toThrow();
+  });
+
+  it("attest takes an optional expiry", () => {
+    const t = tool("geode_lifeandworkv2_attest");
+    for (const expires_at of [null, "1767225600000"]) {
+      expect(decodeContractArgs(t, encodeCall(t, { id: "5", note: "[MCP-TEST] verified", expires_at }, FORMAT), FORMAT)).toEqual({ id: "5", note: "[MCP-TEST] verified", expires_at });
+    }
+  });
+});
