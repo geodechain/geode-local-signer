@@ -3,7 +3,7 @@
 import type { ContractDef, SkippedMessage, ToolDef } from "../types.ts";
 
 /** Hash of the generator inputs; the server announces it and the local signer must match it. */
-export const REGISTRY_VERSION = "d4ccce142c373a4a";
+export const REGISTRY_VERSION = "7a122d552e0271c8";
 
 export const CONTRACTS: readonly ContractDef[] = [
   {
@@ -19,6 +19,13 @@ export const CONTRACTS: readonly ContractDef[] = [
     "address": "5DWHGNmyVmZEFb8B3JoGPpM7ReWLWJxjHqkkW9mE9NX3PXmf",
     "abiFile": "ai_marketplace.json",
     "codeHash": "0x1cf5c35f3f1fabb78115309d8bc7147e26f3375fdd177525a8701b8d27f787dc"
+  },
+  {
+    "name": "AgentProxy",
+    "slug": "agentproxy",
+    "address": "5DwkLbBCnQaDif5AGNiWYKfGSL6NDXQoKMD5b65TUyEzbBSt",
+    "abiFile": "agent_proxy.json",
+    "codeHash": "0x9158b6c6c9a13e81c09473d5790d7c9fb950e9c3a0d095137e6359e0f90ab3c7"
   },
   {
     "name": "AgentRegistry",
@@ -1801,6 +1808,290 @@ export const TOOLS: readonly ToolDef[] = [
       }
     ],
     "returnTypeId": 60,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentproxy_deposit",
+    "contract": "AgentProxy",
+    "message": "deposit",
+    "index": 0,
+    "selector": "0x2d10c9bd",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Fund the organization's Agent Proxy (a policy-limited wallet owned by TOM-VALIDATOR). Payable: the GEODE sent is added to the proxy's balance. Anyone may deposit.",
+    "args": [],
+    "returnTypeId": 29,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentproxy_execute_transfer",
+    "contract": "AgentProxy",
+    "message": "execute_transfer",
+    "index": 1,
+    "selector": "0xf684d4d2",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "The proxy's agent key only: send `value` GEODE from the organization's Agent Proxy (a policy-limited wallet owned by TOM-VALIDATOR) to `to`, which must be on its transfer allow-list. Limited by the per-transaction and per-window caps; fails while paused or once the agent's term has ended.",
+    "args": [
+      {
+        "abiName": "to",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "value",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 29,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentproxy_info",
+    "contract": "AgentProxy",
+    "message": "info",
+    "index": 15,
+    "selector": "0x0190e5ac",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Everything about the organization's Agent Proxy (a policy-limited wallet owned by TOM-VALIDATOR): owner, agent and its term, paused, caps, spent and remaining in the current window, balance, and rule counts. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 39,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentproxy_agent",
+    "contract": "AgentProxy",
+    "message": "agent",
+    "index": 17,
+    "selector": "0xce9b70d6",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The proxy's current agent key, or null. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 42,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentproxy_is_paused",
+    "contract": "AgentProxy",
+    "message": "is_paused",
+    "index": 18,
+    "selector": "0xfa7d505b",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Whether the proxy's owner has paused agent spending. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 43,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentproxy_spent_in_window",
+    "contract": "AgentProxy",
+    "message": "spent_in_window",
+    "index": 19,
+    "selector": "0x933deb26",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "GEODE the agent has spent in the current cap window. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 44,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentproxy_remaining_budget",
+    "contract": "AgentProxy",
+    "message": "remaining_budget",
+    "index": 20,
+    "selector": "0x767fc6a2",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "GEODE the agent can still spend now (the smaller of the per-transaction cap, what's left in the window, and the free balance). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 44,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentproxy_is_transfer_allowed",
+    "contract": "AgentProxy",
+    "message": "is_transfer_allowed",
+    "index": 21,
+    "selector": "0x07363b14",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Whether `dest` is on the proxy's transfer allow-list. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "dest",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 43,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentproxy_call_rule",
+    "contract": "AgentProxy",
+    "message": "call_rule",
+    "index": 22,
+    "selector": "0x1a6958a8",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The proxy's call rule for a contract and 4-byte selector (\"0x…\" 4 bytes): the maximum value per call, or null if calls to it aren't allowed. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "dest",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "selector",
+        "kind": "bytes",
+        "source": "agent",
+        "type": {
+          "kind": "bytes",
+          "len": 4
+        }
+      }
+    ],
+    "returnTypeId": 45,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentproxy_check_transfer",
+    "contract": "AgentProxy",
+    "message": "check_transfer",
+    "index": 23,
+    "selector": "0xd6b53e5e",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Dry run: would the agent's transfer of `value` to `to` be allowed right now? Returns ok or the reason it would fail. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "to",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "value",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 29,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentproxy_check_call",
+    "contract": "AgentProxy",
+    "message": "check_call",
+    "index": 24,
+    "selector": "0x5a3ed088",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Dry run: would the agent's call to `dest`/`selector` with `value` be allowed right now? Returns ok or the reason. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "dest",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "selector",
+        "kind": "bytes",
+        "source": "agent",
+        "type": {
+          "kind": "bytes",
+          "len": 4
+        }
+      },
+      {
+        "abiName": "value",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 29,
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,
@@ -11332,6 +11623,76 @@ export const SKIPPED: readonly SkippedMessage[] = [
     "contract": "AgentMarketplace",
     "message": "pending_root",
     "selector": "0x38cb58ec"
+  },
+  {
+    "contract": "AgentProxy",
+    "message": "execute_call",
+    "selector": "0x4a6fd4e2"
+  },
+  {
+    "contract": "AgentProxy",
+    "message": "set_agent",
+    "selector": "0xc0762d5b"
+  },
+  {
+    "contract": "AgentProxy",
+    "message": "clear_agent",
+    "selector": "0x02c2cc9d"
+  },
+  {
+    "contract": "AgentProxy",
+    "message": "set_transfer_allowed",
+    "selector": "0x26f2a09d"
+  },
+  {
+    "contract": "AgentProxy",
+    "message": "set_call_rule",
+    "selector": "0x1e926ada"
+  },
+  {
+    "contract": "AgentProxy",
+    "message": "set_call_rules",
+    "selector": "0xb172ca0b"
+  },
+  {
+    "contract": "AgentProxy",
+    "message": "set_caps",
+    "selector": "0x01413b4f"
+  },
+  {
+    "contract": "AgentProxy",
+    "message": "pause",
+    "selector": "0x81e0c604"
+  },
+  {
+    "contract": "AgentProxy",
+    "message": "unpause",
+    "selector": "0x67616649"
+  },
+  {
+    "contract": "AgentProxy",
+    "message": "withdraw",
+    "selector": "0x410fcc9d"
+  },
+  {
+    "contract": "AgentProxy",
+    "message": "owner_call",
+    "selector": "0xd869b3fe"
+  },
+  {
+    "contract": "AgentProxy",
+    "message": "transfer_ownership",
+    "selector": "0x107e33ea"
+  },
+  {
+    "contract": "AgentProxy",
+    "message": "accept_ownership",
+    "selector": "0xb55be9f0"
+  },
+  {
+    "contract": "AgentProxy",
+    "message": "owner",
+    "selector": "0xfeaea4fa"
   },
   {
     "contract": "AgentRegistry",
