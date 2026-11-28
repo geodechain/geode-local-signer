@@ -70,6 +70,13 @@ export class ScaleReader {
     return this.uintLE(16);
   }
 
+  /** Signed little-endian two's-complement integer of `n` bytes. */
+  int(n: 1 | 2 | 4 | 8 | 16): bigint {
+    const u = this.uintLE(n);
+    const bits = BigInt(n * 8);
+    return u >= 1n << (bits - 1n) ? u - (1n << bits) : u;
+  }
+
   /** Compact<u32>-style length prefix. Rejects non-canonical encodings and lengths > remaining bytes. */
   compactLength(minElementBytes: number): number {
     const first = this.bytes[this.offset];
@@ -166,6 +173,16 @@ export class ScaleWriter {
 
   u128(v: bigint): this {
     return this.uintLE(v, 16, U128_MAX, "u128");
+  }
+
+  /** Signed little-endian two's-complement integer of `n` bytes. */
+  int(v: bigint, n: 1 | 2 | 4 | 8 | 16): this {
+    const bits = BigInt(n * 8);
+    const min = -(1n << (bits - 1n));
+    const max = (1n << (bits - 1n)) - 1n;
+    if (v < min || v > max) throw new ScaleError(`i${n * 8} out of range: ${v}`);
+    const u = v < 0n ? v + (1n << bits) : v;
+    return this.uintLE(u, n, (1n << bits) - 1n, `i${n * 8}`);
   }
 
   compactLength(n: number): this {

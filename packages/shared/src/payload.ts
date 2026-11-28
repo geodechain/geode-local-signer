@@ -12,7 +12,8 @@ import { GEODE_MAINNET, MAX_ERA_PERIOD } from "./chainSpec.ts";
 import { formatBalance, type ChainFormat } from "./codec.ts";
 import { ScaleError, ScaleReader } from "./scale.ts";
 import { toHex, tryUtf8 } from "./text.ts";
-import { OPTION_INNER_KINDS, type ArgDef, type ToolDef } from "./types.ts";
+import { ArgTypeError, argTypeOf, checkArgType } from "./argtype.ts";
+import { ARG_LIMITS, type ArgDef, type ArgType, type FieldType, type ToolDef } from "./types.ts";
 
 export class PayloadError extends Error {}
 
@@ -129,11 +130,13 @@ export function signingMessage(payload: Uint8Array): Uint8Array {
 // Decoding contract call arguments for human/agent review
 // ---------------------------------------------------------------------------------------------
 
-function readArg(r: ScaleReader, arg: Pick<ArgDef, "kind" | "inner" | "variants">, fmt: ChainFormat): unknown {
-  switch (arg.kind) {
+/** Strictly decode one value against its shape tree (the signer's own copy, from the registry). */
+function readType(r: ScaleReader, t: ArgType, fmt: ChainFormat): unknown {
+  switch (t.kind) {
     case "text":
     case "url": {
       const b = r.bytesFixed(r.compactLength(1));
+      if (t.maxBytes !== undefined && b.length > t.maxBytes) throw new ScaleError(`text of ${b.length} bytes exceeds its ${t.maxBytes}-byte bound`);
       return tryUtf8(b) ?? { hex: toHex(b) };
     }
     case "accountId":
@@ -160,28 +163,77 @@ function readArg(r: ScaleReader, arg: Pick<ArgDef, "kind" | "inner" | "variants"
       return r.u64().toString();
     case "u128":
       return r.u128().toString();
+    case "i8":
+      return Number(r.int(1));
+    case "i16":
+      return Number(r.int(2));
+    case "i32":
+      return Number(r.int(4));
+    case "i64":
+      return r.int(8).toString();
+    case "i128":
+      return r.int(16).toString();
+    case "tuple":
+      return t.items.map((item) => readType(r, item, fmt));
     case "option": {
-      // Strict: the tag must be exactly 0 (None) or 1 (Some), and the inner kind a fixed-size scalar.
-      if (arg.inner === undefined || !OPTION_INNER_KINDS.has(arg.inner)) throw new ScaleError("Option argument without a supported inner kind");
+      // Strict: the tag must be exactly 0 (None) or 1 (Some).
       const tag = r.u8();
       if (tag === 0) return null;
       if (tag !== 1) throw new ScaleError(`invalid Option tag ${tag}`);
-      return readArg(r, { kind: arg.inner }, fmt);
+      return readType(r, t.inner, fmt);
     }
     case "enum": {
       // Strict: the index must name one of the registry's variants.
-      const variants = arg.variants ?? [];
       const i = r.u8();
-      const name = variants.at(i);
-      if (name === undefined) throw new ScaleError(`enum index ${i} is not one of ${variants.length} variants`);
+      const name = t.variants.at(i);
+      if (name === undefined) throw new ScaleError(`enum index ${i} is not one of ${t.variants.length} variants`);
       return name;
     }
+    case "bytes":
+      return toHex(r.bytesFixed(t.len));
+    case "list": {
+      const n = r.compactLength(1);
+      if (n > t.maxItems) throw new ScaleError(`list of ${n} items exceeds its bound of ${t.maxItems}`);
+      return Array.from({ length: n }, () => readType(r, t.item, fmt));
+    }
+    case "struct":
+      return readFields(r, t.fields, fmt);
+    case "variant": {
+      const i = r.u8();
+      const v = t.variants.at(i);
+      if (v === undefined) throw new ScaleError(`variant index ${i} is not one of ${t.variants.length} variants`);
+      if (v.fields.length === 0) return v.name;
+      if (v.unnamed === true) {
+        const values = v.fields.map((f) => readType(r, f.type, fmt));
+        return { [v.name]: values.length === 1 ? values[0] : values };
+      }
+      return { [v.name]: readFields(r, v.fields, fmt) };
+    }
   }
+}
+
+function readFields(r: ScaleReader, fields: readonly FieldType[], fmt: ChainFormat): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  for (const f of fields) Object.defineProperty(out, f.name, { value: readType(r, f.type, fmt), enumerable: true, writable: true, configurable: true });
+  return out;
+}
+
+function readArg(r: ScaleReader, arg: Pick<ArgDef, "kind" | "maxBytes" | "inner" | "variants" | "type">, fmt: ChainFormat): unknown {
+  let t: ArgType;
+  try {
+    t = argTypeOf(arg);
+    checkArgType(t);
+  } catch (e) {
+    if (e instanceof ArgTypeError) throw new ScaleError(e.message);
+    throw e;
+  }
+  return readType(r, t, fmt);
 }
 
 /** Decode contract call data (selector ++ args) back into named arguments, strictly. */
 export function decodeContractArgs(tool: ToolDef, data: Uint8Array, fmt: ChainFormat): Record<string, unknown> {
   if (toHex(data.subarray(0, 4)) !== tool.selector) throw new PayloadError("call data selector does not match the tool");
+  if (data.length > ARG_LIMITS.MAX_CALL_DATA_BYTES) throw new PayloadError(`call data of ${data.length} bytes exceeds the ${ARG_LIMITS.MAX_CALL_DATA_BYTES}-byte limit`);
   try {
     const r = new ScaleReader(data.subarray(4));
     const out: Record<string, unknown> = {};

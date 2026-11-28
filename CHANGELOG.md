@@ -10,6 +10,7 @@ Not published yet. Agent-tool contracts are being added in one batch, released t
 - Swarm Board v0.5 (`5EfsiTAckWjzbCUS9nuBYHqy5M2bzNNbFgJVuD94JbBEuqBH`): the signer accepts 18 member actions (entries and logs, tasks from posting to payout and disputes, proposals and votes; five are payable: write and log fees, task bounty + fee, appeal bond, proposal fee). Root-only, membership-management and ruling messages are refused. The earlier v0.4 board is not supported.
 - Tool / Service Registry (`5GMbFKvr6W4P5XD1cqvhup8zsFNMMXc34hSc7KFLq7LAr6rw`): the signer accepts 8 provider and buyer actions (open/close a service, link it to an agent, redeem and refund receipts, withdraw earnings, deposit and withdraw credit, buy calls). Root-only messages are refused, and so are registering or repricing a service and subscribing, whose arguments the signer can't decode yet.
 - New argument kinds, decoded strictly: optional values (`null` for none), fieldless enums (by variant name), u16 and u32.
+- Composite arguments, decoded strictly against the signer's own copy of each argument's shape: structs, enums with data, lists (bounded, at most 64 items), tuples, fixed byte arrays, strings and signed integers. Limits: nesting depth 4, no nested options, call data at most 32 KiB, and every text within its byte bound.
 
 ## 0.1.3
 

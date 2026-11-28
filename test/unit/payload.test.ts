@@ -18,6 +18,7 @@ import {
   signingMessage,
   toHex,
   verifyPayload,
+  type ArgType,
   type ToolDef,
   type VerifyOptions,
 } from "../../packages/shared/src/index.ts";
@@ -316,5 +317,63 @@ describe("the unlocked agent-tool calls round-trip through the signer's decoder"
       const args = { agent: BOB, description_hash: H, endpoint_hash };
       expect(decodeContractArgs(t, encodeCall(t, args, FORMAT), FORMAT)).toEqual(args);
     }
+  });
+});
+
+describe("decodeContractArgs is strict for composite arguments", () => {
+  const H = "ab".repeat(32);
+  const shape: ArgType = {
+    kind: "struct",
+    fields: [
+      { name: "name", type: { kind: "option", inner: { kind: "text", maxBytes: 8 } } },
+      { name: "tags", type: { kind: "list", item: { kind: "hash" }, maxItems: 2 } },
+      {
+        name: "payload",
+        type: {
+          kind: "variant",
+          variants: [
+            { name: "Empty", fields: [] },
+            { name: "Hash", fields: [{ name: "_0", type: { kind: "hash" } }], unnamed: true },
+          ],
+        },
+      },
+      { name: "pair", type: { kind: "tuple", items: [{ kind: "i64" }, { kind: "bytes", len: 4 }] } },
+    ],
+  };
+  const t = { name: "geode_test_struct", selector: "0x12345678", args: [{ abiName: "p", kind: "struct", type: shape, source: "agent" }] } as unknown as ToolDef;
+  const data = (h: string): Uint8Array => Uint8Array.from(Buffer.from("12345678" + h, "hex"));
+  const good = { name: "bob", tags: ["0x" + H], payload: { Hash: "0x" + H }, pair: ["-5", "0xdeadbeef"] };
+
+  it("round-trips a nested struct exactly", () => {
+    expect(decodeContractArgs(t, encodeCall(t, { p: good }, FORMAT), FORMAT)).toEqual({ p: good });
+    const minimal = { name: null, tags: [], payload: "Empty", pair: ["0", "0x00000000"] };
+    expect(decodeContractArgs(t, encodeCall(t, { p: minimal }, FORMAT), FORMAT)).toEqual({ p: minimal });
+  });
+
+  it("refuses a list longer than its bound", () => {
+    // name None, 3 tags (bound 2)
+    expect(() => decodeContractArgs(t, data("00" + "0c" + H + H + H + "00" + "00".repeat(12)), FORMAT)).toThrow(/3 items exceeds its bound of 2/);
+  });
+
+  it("refuses a variant index outside the registry's variants", () => {
+    expect(() => decodeContractArgs(t, data("00" + "00" + "02" + "00".repeat(12)), FORMAT)).toThrow(/variant index 2/);
+  });
+
+  it("refuses text longer than its bound", () => {
+    // name Some("abcdefghi"), 9 bytes > 8
+    expect(() => decodeContractArgs(t, data("01" + "24" + Buffer.from("abcdefghi").toString("hex") + "00" + "00" + "00".repeat(12)), FORMAT)).toThrow(/9 bytes exceeds/);
+  });
+
+  it("refuses truncated fixed bytes and trailing bytes", () => {
+    const ok = encodeCall(t, { p: good }, FORMAT);
+    expect(() => decodeContractArgs(t, ok.subarray(0, ok.length - 1), FORMAT)).toThrow(PayloadError);
+    expect(() => decodeContractArgs(t, Uint8Array.from([...ok, 0]), FORMAT)).toThrow(PayloadError);
+  });
+
+  it("refuses a malformed shape in the tool list itself, and call data over the size limit", () => {
+    const tooDeep = (n: number): ArgType => (n === 0 ? { kind: "u8" } : { kind: "struct", fields: [{ name: "a", type: tooDeep(n - 1) }] });
+    const bad = { ...t, args: [{ abiName: "p", kind: "struct", type: tooDeep(6), source: "agent" }] } as unknown as ToolDef;
+    expect(() => decodeContractArgs(bad, data("00"), FORMAT)).toThrow(PayloadError);
+    expect(() => decodeContractArgs(t, new Uint8Array(32 * 1024 + 1).fill(0x12), FORMAT)).toThrow(/exceeds the 32768-byte limit|selector/);
   });
 });
