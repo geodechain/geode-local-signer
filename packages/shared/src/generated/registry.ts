@@ -3,7 +3,7 @@
 import type { ContractDef, SkippedMessage, ToolDef } from "../types.ts";
 
 /** Hash of the generator inputs; the server announces it and the local signer must match it. */
-export const REGISTRY_VERSION = "b922916fe91b5211";
+export const REGISTRY_VERSION = "8fa1b4be60219179";
 
 export const CONTRACTS: readonly ContractDef[] = [
   {
@@ -159,6 +159,13 @@ export const CONTRACTS: readonly ContractDef[] = [
     "address": "5GMbFKvr6W4P5XD1cqvhup8zsFNMMXc34hSc7KFLq7LAr6rw",
     "abiFile": "tool_registry.json",
     "codeHash": "0x9a36e963c2f2ab033e45750e423fd4b51650b2fb82e06205bd9a069c5d355a30"
+  },
+  {
+    "name": "TriggerRegistry",
+    "slug": "triggerregistry",
+    "address": "5G6vEwmwLhUpVnwcrsGKJZBqCJjR43NHKUTYydeNYVNyBeoz",
+    "abiFile": "trigger_registry.json",
+    "codeHash": "0x8d20b2d3a04f4448c27de5ef031bad2e60921d66e724641597960ace9bf87894"
   }
 ];
 
@@ -13205,6 +13212,1118 @@ export const TOOLS: readonly ToolDef[] = [
       "destructiveHint": false,
       "openWorldHint": true
     }
+  },
+  {
+    "name": "geode_triggerregistry_create_trigger",
+    "contract": "TriggerRegistry",
+    "message": "create_trigger",
+    "index": 6,
+    "selector": "0xa60d8deb",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Register a trigger: when its conditions hold, anyone can fire it and its one action runs. `logic` is \"All\" (AND) or \"Any\" (OR). `conditions` (1–3) are each {\"TimeWindow\": {\"not_before\": \"<unix ms>\", \"not_after\": null or \"<unix ms>\"}}, {\"WorkflowStepAccepted\": {\"workflow_id\", \"step\"}}, {\"WorkflowStatusIs\": {\"workflow_id\", \"status\": \"Open\"|\"Active\"|\"Fulfilled\"|\"Intervened\"|\"Failed\"|\"Cancelled\"|\"Closed\"}}, {\"WorkflowOverdue\": {\"workflow_id\"}}, {\"Receipt\": {\"tool_id\", \"input_prefix\": \"0x…\" (0–32 bytes), \"reference\": null or \"0x…\", \"poster\": null or an address, \"accept_posted\": bool}}, {\"BoardEntryEquals\": {\"board\", \"key\": \"0x…\", \"value_hash\": \"0x…\"}} or {\"BoardProposalPassed\": {\"board\", \"proposal_id\"}}. `action` is one of {\"EscrowAttest\": {\"escrow_id\", \"condition\", \"value\": \"0x…\", \"release\": bool}} (you must be the escrow's funder and this registry an attestor), {\"WorkflowApprove\" | \"WorkflowPause\": {\"workflow_id\"}}, {\"WorkflowExtend\": {\"workflow_id\", \"extra_ms\"}}, {\"WorkflowForceSettle\": {\"workflow_id\", \"agent_bps\", \"slash_bond\"}} (you must be the workflow's funder and this registry its reviewer/intervener), {\"WorkflowCreate\": {\"agent\", \"plan_hash\", \"steps\": [{\"spec_hash\", \"proof\": \"Receipt\"|\"Approval\", \"amount\": \"<GEODE>\", \"duration_ms\"}], \"intervener\", \"reviewer\", \"review_window_ms\", \"grace_ms\"}}, {\"MailboxNotify\": {\"recipient\", \"payload\": \"0x…\"}} or {\"MailboxPost\": {\"recipient\", \"payload\", \"payment\": \"<GEODE>\", \"ttl_ms\"}}. `expires_at` is unix ms (10 min–365 days ahead); `max_fires` 1 = one-shot (more needs `cooldown_ms` ≥ 1 min); `keeper_tip` (GEODE) is paid to whoever fires it; `revocable` false means you can never cancel it. Payable: send `create_fee` plus a deposit that covers the action costs and tips. Returns the trigger id.",
+    "args": [
+      {
+        "abiName": "label_hash",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "logic",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "All",
+          "Any"
+        ]
+      },
+      {
+        "abiName": "conditions",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "variant",
+            "variants": [
+              {
+                "name": "TimeWindow",
+                "fields": [
+                  {
+                    "name": "not_before",
+                    "type": {
+                      "kind": "u64"
+                    }
+                  },
+                  {
+                    "name": "not_after",
+                    "type": {
+                      "kind": "option",
+                      "inner": {
+                        "kind": "u64"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "WorkflowStepAccepted",
+                "fields": [
+                  {
+                    "name": "workflow_id",
+                    "type": {
+                      "kind": "u64"
+                    }
+                  },
+                  {
+                    "name": "step",
+                    "type": {
+                      "kind": "u32"
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "WorkflowStatusIs",
+                "fields": [
+                  {
+                    "name": "workflow_id",
+                    "type": {
+                      "kind": "u64"
+                    }
+                  },
+                  {
+                    "name": "status",
+                    "type": {
+                      "kind": "enum",
+                      "variants": [
+                        "Open",
+                        "Active",
+                        "Fulfilled",
+                        "Intervened",
+                        "Failed",
+                        "Cancelled",
+                        "Closed"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "WorkflowOverdue",
+                "fields": [
+                  {
+                    "name": "workflow_id",
+                    "type": {
+                      "kind": "u64"
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "Receipt",
+                "fields": [
+                  {
+                    "name": "_0",
+                    "type": {
+                      "kind": "struct",
+                      "fields": [
+                        {
+                          "name": "tool_id",
+                          "type": {
+                            "kind": "u64"
+                          }
+                        },
+                        {
+                          "name": "input_prefix",
+                          "type": {
+                            "kind": "blob",
+                            "maxBytes": 32
+                          }
+                        },
+                        {
+                          "name": "reference",
+                          "type": {
+                            "kind": "option",
+                            "inner": {
+                              "kind": "hash"
+                            }
+                          }
+                        },
+                        {
+                          "name": "poster",
+                          "type": {
+                            "kind": "option",
+                            "inner": {
+                              "kind": "accountId"
+                            }
+                          }
+                        },
+                        {
+                          "name": "accept_posted",
+                          "type": {
+                            "kind": "bool"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "unnamed": true
+              },
+              {
+                "name": "BoardEntryEquals",
+                "fields": [
+                  {
+                    "name": "board",
+                    "type": {
+                      "kind": "accountId"
+                    }
+                  },
+                  {
+                    "name": "key",
+                    "type": {
+                      "kind": "hash"
+                    }
+                  },
+                  {
+                    "name": "value_hash",
+                    "type": {
+                      "kind": "hash"
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "BoardProposalPassed",
+                "fields": [
+                  {
+                    "name": "board",
+                    "type": {
+                      "kind": "accountId"
+                    }
+                  },
+                  {
+                    "name": "proposal_id",
+                    "type": {
+                      "kind": "u64"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "maxItems": 3
+        }
+      },
+      {
+        "abiName": "action",
+        "kind": "variant",
+        "source": "agent",
+        "type": {
+          "kind": "variant",
+          "variants": [
+            {
+              "name": "EscrowAttest",
+              "fields": [
+                {
+                  "name": "escrow_id",
+                  "type": {
+                    "kind": "u64"
+                  }
+                },
+                {
+                  "name": "condition",
+                  "type": {
+                    "kind": "u8"
+                  }
+                },
+                {
+                  "name": "value",
+                  "type": {
+                    "kind": "hash"
+                  }
+                },
+                {
+                  "name": "release",
+                  "type": {
+                    "kind": "bool"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "WorkflowApprove",
+              "fields": [
+                {
+                  "name": "workflow_id",
+                  "type": {
+                    "kind": "u64"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "WorkflowPause",
+              "fields": [
+                {
+                  "name": "workflow_id",
+                  "type": {
+                    "kind": "u64"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "WorkflowExtend",
+              "fields": [
+                {
+                  "name": "workflow_id",
+                  "type": {
+                    "kind": "u64"
+                  }
+                },
+                {
+                  "name": "extra_ms",
+                  "type": {
+                    "kind": "u64"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "WorkflowForceSettle",
+              "fields": [
+                {
+                  "name": "workflow_id",
+                  "type": {
+                    "kind": "u64"
+                  }
+                },
+                {
+                  "name": "agent_bps",
+                  "type": {
+                    "kind": "u16"
+                  }
+                },
+                {
+                  "name": "slash_bond",
+                  "type": {
+                    "kind": "bool"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "WorkflowCreate",
+              "fields": [
+                {
+                  "name": "_0",
+                  "type": {
+                    "kind": "struct",
+                    "fields": [
+                      {
+                        "name": "agent",
+                        "type": {
+                          "kind": "accountId"
+                        }
+                      },
+                      {
+                        "name": "plan_hash",
+                        "type": {
+                          "kind": "hash"
+                        }
+                      },
+                      {
+                        "name": "steps",
+                        "type": {
+                          "kind": "list",
+                          "item": {
+                            "kind": "struct",
+                            "fields": [
+                              {
+                                "name": "spec_hash",
+                                "type": {
+                                  "kind": "hash"
+                                }
+                              },
+                              {
+                                "name": "proof",
+                                "type": {
+                                  "kind": "enum",
+                                  "variants": [
+                                    "Receipt",
+                                    "Approval"
+                                  ]
+                                }
+                              },
+                              {
+                                "name": "amount",
+                                "type": {
+                                  "kind": "balance"
+                                }
+                              },
+                              {
+                                "name": "duration_ms",
+                                "type": {
+                                  "kind": "u64"
+                                }
+                              }
+                            ]
+                          },
+                          "maxItems": 16
+                        }
+                      },
+                      {
+                        "name": "intervener",
+                        "type": {
+                          "kind": "option",
+                          "inner": {
+                            "kind": "accountId"
+                          }
+                        }
+                      },
+                      {
+                        "name": "reviewer",
+                        "type": {
+                          "kind": "option",
+                          "inner": {
+                            "kind": "accountId"
+                          }
+                        }
+                      },
+                      {
+                        "name": "review_window_ms",
+                        "type": {
+                          "kind": "u64"
+                        }
+                      },
+                      {
+                        "name": "grace_ms",
+                        "type": {
+                          "kind": "u64"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "unnamed": true
+            },
+            {
+              "name": "MailboxNotify",
+              "fields": [
+                {
+                  "name": "recipient",
+                  "type": {
+                    "kind": "accountId"
+                  }
+                },
+                {
+                  "name": "payload",
+                  "type": {
+                    "kind": "hash"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "MailboxPost",
+              "fields": [
+                {
+                  "name": "recipient",
+                  "type": {
+                    "kind": "accountId"
+                  }
+                },
+                {
+                  "name": "payload",
+                  "type": {
+                    "kind": "hash"
+                  }
+                },
+                {
+                  "name": "payment",
+                  "type": {
+                    "kind": "balance"
+                  }
+                },
+                {
+                  "name": "ttl_ms",
+                  "type": {
+                    "kind": "u64"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "abiName": "expires_at",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "max_fires",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "cooldown_ms",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "keeper_tip",
+        "kind": "balance",
+        "source": "agent"
+      },
+      {
+        "abiName": "revocable",
+        "kind": "bool",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 52,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_top_up",
+    "contract": "TriggerRegistry",
+    "message": "top_up",
+    "index": 7,
+    "selector": "0x29b2765c",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "The trigger's owner: add the GEODE sent to an Active trigger's deposit. Payable. Returns the new deposit.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_cancel_trigger",
+    "contract": "TriggerRegistry",
+    "message": "cancel_trigger",
+    "index": 8,
+    "selector": "0x655d8044",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "The trigger's owner, revocable triggers only: cancel an Active trigger. Final: its deposit is refunded. Returns the refund.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_close_expired",
+    "contract": "TriggerRegistry",
+    "message": "close_expired",
+    "index": 9,
+    "selector": "0x269fb146",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone, once a trigger's expires_at has passed: close it and refund its deposit to the owner. Returns the refund.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_withdraw_credit",
+    "contract": "TriggerRegistry",
+    "message": "withdraw_credit",
+    "index": 10,
+    "selector": "0x7263ae0f",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Withdraw your credit (refunds owed to you that couldn't be pushed, and returns from registry-funded workflows and posts). Returns the amount.",
+    "args": [],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_cancel_funded_workflow",
+    "contract": "TriggerRegistry",
+    "message": "cancel_funded_workflow",
+    "index": 11,
+    "selector": "0x2f9a9a99",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "The owner of a workflow this registry funded through your trigger: cancel it while it is still Open. Final: the refund is credited to you. Returns the amount.",
+    "args": [
+      {
+        "abiName": "workflow_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_settle_funded_workflow",
+    "contract": "TriggerRegistry",
+    "message": "settle_funded_workflow",
+    "index": 12,
+    "selector": "0x7999f701",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone: credit the owner with what a registry-funded workflow has refunded so far, and close the record once the workflow is closed. Returns the amount credited.",
+    "args": [
+      {
+        "abiName": "workflow_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_cancel_post",
+    "contract": "TriggerRegistry",
+    "message": "cancel_post",
+    "index": 13,
+    "selector": "0xf1d5d82c",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "The owner of a paid Mailbox post this registry sent through your trigger: cancel it while the recipient hasn't accepted it. Final: the refund is credited to you. Returns the amount.",
+    "args": [
+      {
+        "abiName": "message_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_settle_post",
+    "contract": "TriggerRegistry",
+    "message": "settle_post",
+    "index": 14,
+    "selector": "0x7b533f14",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone, after a registry-sent paid post expires: reclaim it and credit the refund to the owner (or close the record if the message is already gone). Returns the amount credited.",
+    "args": [
+      {
+        "abiName": "message_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_check_and_fire",
+    "contract": "TriggerRegistry",
+    "message": "check_and_fire",
+    "index": 15,
+    "selector": "0xeae5a340",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone (a keeper): fire trigger `id` if its conditions hold; you receive its keeper tip. `witness` is a list (up to 3, one per condition) of External Call Registry receipt ids or null; only Receipt conditions use it. Returns the workflow or message id the action created, if any. Dry-run with can_fire first.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "witness",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "option",
+            "inner": {
+              "kind": "u64"
+            }
+          },
+          "maxItems": 3
+        }
+      }
+    ],
+    "returnTypeId": 55,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_get_trigger",
+    "contract": "TriggerRegistry",
+    "message": "get_trigger",
+    "index": 16,
+    "selector": "0x31c613fb",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Trigger `id`: owner, label, logic, conditions, action, revocable, fire cap and cooldown, keeper tip, deposit left, fires, timestamps and status. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 57,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_get_triggers",
+    "contract": "TriggerRegistry",
+    "message": "get_triggers",
+    "index": 17,
+    "selector": "0xaa2fad93",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Up to 50 triggers at once (see get_trigger); null for unknown ids. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "ids",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "u64"
+          },
+          "maxItems": 50
+        }
+      }
+    ],
+    "returnTypeId": 60,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_trigger_count",
+    "contract": "TriggerRegistry",
+    "message": "trigger_count",
+    "index": 18,
+    "selector": "0xc3f4f7f6",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of triggers ever created (ids are 0 … count−1). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 62,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_evaluate",
+    "contract": "TriggerRegistry",
+    "message": "evaluate",
+    "index": 19,
+    "selector": "0x2194bdee",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Each condition's current result for trigger `id` (true/false), ignoring status, expiry, cooldown and deposit. `witness` is a list (up to 3, one per condition) of External Call Registry receipt ids or null; only Receipt conditions use it. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "witness",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "option",
+            "inner": {
+              "kind": "u64"
+            }
+          },
+          "maxItems": 3
+        }
+      }
+    ],
+    "returnTypeId": 63,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_can_fire",
+    "contract": "TriggerRegistry",
+    "message": "can_fire",
+    "index": 20,
+    "selector": "0x9abfd3ba",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Would check_and_fire pass every check before the action itself? Returns the cost of the fire (action + tip, planck) or the error it would hit. `witness` is a list (up to 3, one per condition) of External Call Registry receipt ids or null; only Receipt conditions use it. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "witness",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "option",
+            "inner": {
+              "kind": "u64"
+            }
+          },
+          "maxItems": 3
+        }
+      }
+    ],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_fire_cost",
+    "contract": "TriggerRegistry",
+    "message": "fire_cost",
+    "index": 21,
+    "selector": "0x07de1753",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The cost of one fire of trigger `id` right now (action cost + keeper tip), in planck. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_receipt_used",
+    "contract": "TriggerRegistry",
+    "message": "receipt_used",
+    "index": 22,
+    "selector": "0x595b4a2c",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if receipt `receipt_id` was already counted for trigger `id`. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "receipt_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 66,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_trigger_reference",
+    "contract": "TriggerRegistry",
+    "message": "trigger_reference",
+    "index": 23,
+    "selector": "0x7fa67d7f",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The reference hash this trigger's Mailbox posts carry as their context (blake2-256 of the registry and id). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 67,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_get_funded_workflow",
+    "contract": "TriggerRegistry",
+    "message": "get_funded_workflow",
+    "index": 24,
+    "selector": "0x38ff0588",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A workflow this registry funded for a trigger owner: owner, trigger, total locked, refunds credited, and whether it is still open. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "workflow_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 68,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_get_post",
+    "contract": "TriggerRegistry",
+    "message": "get_post",
+    "index": 25,
+    "selector": "0x9571ab95",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A paid Mailbox post this registry sent for a trigger owner: owner, trigger, payment, expiry and whether it is still open. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "message_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 70,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_credit_of",
+    "contract": "TriggerRegistry",
+    "message": "credit_of",
+    "index": 26,
+    "selector": "0xbc0673e8",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's credit waiting for withdraw_credit, in planck. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 72,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_create_fee",
+    "contract": "TriggerRegistry",
+    "message": "create_fee",
+    "index": 28,
+    "selector": "0xc281be94",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The flat fee (in planck) kept when a trigger is created. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 72,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_is_paused",
+    "contract": "TriggerRegistry",
+    "message": "is_paused",
+    "index": 29,
+    "selector": "0xfa7d505b",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if creating new triggers is paused (existing triggers keep working). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 66,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_liabilities",
+    "contract": "TriggerRegistry",
+    "message": "liabilities",
+    "index": 32,
+    "selector": "0x969217fb",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "What the registry owes: (deposits, credits, fees accrued, pending returns from workflows and posts), in planck. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 77,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
   }
 ];
 
@@ -14039,5 +15158,55 @@ export const SKIPPED: readonly SkippedMessage[] = [
     "contract": "ToolRegistry",
     "message": "fees_accrued",
     "selector": "0x26842f34"
+  },
+  {
+    "contract": "TriggerRegistry",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "TriggerRegistry",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "TriggerRegistry",
+    "message": "set_create_fee",
+    "selector": "0x7521db3d"
+  },
+  {
+    "contract": "TriggerRegistry",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "TriggerRegistry",
+    "message": "withdraw_fees",
+    "selector": "0xf7e92e05"
+  },
+  {
+    "contract": "TriggerRegistry",
+    "message": "sweep_surplus",
+    "selector": "0x2734b0c3"
+  },
+  {
+    "contract": "TriggerRegistry",
+    "message": "linked_contracts",
+    "selector": "0x7e516b73"
+  },
+  {
+    "contract": "TriggerRegistry",
+    "message": "root",
+    "selector": "0x0859bfce"
+  },
+  {
+    "contract": "TriggerRegistry",
+    "message": "pending_root",
+    "selector": "0x38cb58ec"
+  },
+  {
+    "contract": "TriggerRegistry",
+    "message": "surplus",
+    "selector": "0x18c1324f"
   }
 ];

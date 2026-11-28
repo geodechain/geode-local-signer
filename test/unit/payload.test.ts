@@ -609,3 +609,38 @@ describe("Agent Auction create_auction round-trip", () => {
     expect(() => encodeCall(t, { p: { ...p, format: { Sealed: {} } } }, FORMAT)).toThrow();
   });
 });
+
+describe("Trigger Registry create_trigger and check_and_fire round-trip", () => {
+  const H = "0x" + "bc".repeat(32);
+
+  it("a receipt condition (hex prefix) plus a time window, with a WorkflowCreate action", () => {
+    const t = tool("geode_triggerregistry_create_trigger");
+    const conditions = [
+      { TimeWindow: { not_before: "1767225600000", not_after: null } },
+      { Receipt: { tool_id: "4", input_prefix: "0x00ff", reference: null, poster: BOB, accept_posted: false } },
+    ];
+    const action = { WorkflowCreate: { agent: BOB, plan_hash: H, steps: [{ spec_hash: H, proof: "Approval", amount: "3", duration_ms: "3600000" }], intervener: null, reviewer: ALICE, review_window_ms: "600000", grace_ms: "0" } };
+    const args = { label_hash: H, logic: "All", conditions, action, expires_at: "1769904000000", max_fires: 1, cooldown_ms: "0", keeper_tip: "0.1", revocable: true };
+    const d = decodeContractArgs(t, encodeCall(t, args, FORMAT), FORMAT) as {
+      logic: string;
+      conditions: unknown[];
+      action: { WorkflowCreate: { steps: { amount: { geode: string } }[]; reviewer: string } };
+      keeper_tip: { geode: string };
+    };
+    expect(d.logic).toBe("All");
+    expect(d.conditions).toEqual(conditions);
+    expect(d.action.WorkflowCreate.steps[0]!.amount.geode).toBe("3");
+    expect(d.action.WorkflowCreate.reviewer).toBe(ALICE);
+    expect(d.keeper_tip.geode).toBe("0.1");
+    expect(() => encodeCall(t, { ...args, conditions: Array(4).fill(conditions[0]) }, FORMAT)).toThrow(/more than 3 items/);
+    const bad = (prefix: string) => [{ Receipt: { ...(conditions[1] as { Receipt: object }).Receipt, input_prefix: prefix } }];
+    expect(() => encodeCall(t, { ...args, conditions: bad("0x" + "00".repeat(33)) }, FORMAT)).toThrow(/33 bytes; the maximum is 32/);
+    expect(() => encodeCall(t, { ...args, conditions: bad("abc") }, FORMAT)).toThrow(/hex bytes/);
+  });
+
+  it("check_and_fire with witnesses", () => {
+    const t = tool("geode_triggerregistry_check_and_fire");
+    expect(decodeContractArgs(t, encodeCall(t, { id: "2", witness: [null, "17"] }, FORMAT), FORMAT)).toEqual({ id: "2", witness: [null, "17"] });
+    expect(() => encodeCall(t, { id: "2", witness: [null, null, null, null] }, FORMAT)).toThrow(/more than 3 items/);
+  });
+});
