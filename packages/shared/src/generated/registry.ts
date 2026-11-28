@@ -3,7 +3,7 @@
 import type { ContractDef, SkippedMessage, ToolDef } from "../types.ts";
 
 /** Hash of the generator inputs; the server announces it and the local signer must match it. */
-export const REGISTRY_VERSION = "0941721e9563dc24";
+export const REGISTRY_VERSION = "3e1d964b03f0ff91";
 
 export const CONTRACTS: readonly ContractDef[] = [
   {
@@ -89,6 +89,13 @@ export const CONTRACTS: readonly ContractDef[] = [
     "address": "5EfsiTAckWjzbCUS9nuBYHqy5M2bzNNbFgJVuD94JbBEuqBH",
     "abiFile": "swarm_board.json",
     "codeHash": "0x4867aa2353970ba463f4b92a4697f9b0794b99f18c84cf972f34f103c5bc6880"
+  },
+  {
+    "name": "ToolRegistry",
+    "slug": "toolregistry",
+    "address": "5GMbFKvr6W4P5XD1cqvhup8zsFNMMXc34hSc7KFLq7LAr6rw",
+    "abiFile": "tool_registry.json",
+    "codeHash": "0x9a36e963c2f2ab033e45750e423fd4b51650b2fb82e06205bd9a069c5d355a30"
   }
 ];
 
@@ -6794,6 +6801,534 @@ export const TOOLS: readonly ToolDef[] = [
       "destructiveHint": false,
       "openWorldHint": true
     }
+  },
+  {
+    "name": "geode_toolregistry_set_service_active",
+    "contract": "ToolRegistry",
+    "message": "set_service_active",
+    "index": 8,
+    "selector": "0x8e0ef832",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Provider only: open or close a service for new purchases. Existing receipts can still be redeemed or refunded; subscriptions run to their expiry.",
+    "args": [
+      {
+        "abiName": "service_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "active",
+        "kind": "bool",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 40,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_set_service_agent",
+    "contract": "ToolRegistry",
+    "message": "set_service_agent",
+    "index": 9,
+    "selector": "0x45b8bcc6",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Provider only: link the service to an agent in the AI Agent Registry, or pass null to unlink. The agent must be registered, confirmed and active, and you must be the agent or its owner.",
+    "args": [
+      {
+        "abiName": "service_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "agent",
+        "kind": "option",
+        "source": "agent",
+        "inner": "accountId"
+      }
+    ],
+    "returnTypeId": 40,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_redeem_receipt",
+    "contract": "ToolRegistry",
+    "message": "redeem_receipt",
+    "index": 10,
+    "selector": "0x82b417a4",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Provider (or the service's on-chain contract): use up `calls` from a buyer's receipt and get paid for them (minus the protocol fee). `expected_holder` must be the receipt's buyer, a guard against redeeming the wrong receipt. Final.",
+    "args": [
+      {
+        "abiName": "receipt_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "calls",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "expected_holder",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 48,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_withdraw_earnings",
+    "contract": "ToolRegistry",
+    "message": "withdraw_earnings",
+    "index": 11,
+    "selector": "0x706391cb",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Provider: withdraw your accumulated earnings from all your services to your account. Returns the amount.",
+    "args": [],
+    "returnTypeId": 44,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_deposit",
+    "contract": "ToolRegistry",
+    "message": "deposit",
+    "index": 12,
+    "selector": "0x2d10c9bd",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Add prepaid credit for buying calls and subscriptions. Payable: the GEODE you send (`value`) is added to your credit. Returns your new credit balance. Fails while paused.",
+    "args": [],
+    "returnTypeId": 44,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_withdraw_credit",
+    "contract": "ToolRegistry",
+    "message": "withdraw_credit",
+    "index": 13,
+    "selector": "0x7263ae0f",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Take `amount` of your unused prepaid credit back to your account. Always allowed, even while paused.",
+    "args": [
+      {
+        "abiName": "amount",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 40,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_pay_and_access",
+    "contract": "ToolRegistry",
+    "message": "pay_and_access",
+    "index": 14,
+    "selector": "0xd5ad50b3",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Buy `calls` calls of a per-call service and get a receipt the provider redeems as you use it. `unit_price` must equal the service's current per-call price (see `geode_toolregistry_get_service`). Payable: with `use_credit: false` send exactly `unit_price × calls`; with `use_credit: true` send 0 and it comes from your credit. Returns the receipt id.",
+    "args": [
+      {
+        "abiName": "service_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "calls",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "unit_price",
+        "kind": "balance",
+        "source": "agent"
+      },
+      {
+        "abiName": "use_credit",
+        "kind": "bool",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 46,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_refund_receipt",
+    "contract": "ToolRegistry",
+    "message": "refund_receipt",
+    "index": 15,
+    "selector": "0x6d0dc077",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Buyer or provider: return a receipt's unused calls to the buyer: to credit if it was paid from credit, otherwise to the wallet. Allowed at any time, even while paused. Final.",
+    "args": [
+      {
+        "abiName": "receipt_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 44,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_get_service",
+    "contract": "ToolRegistry",
+    "message": "get_service",
+    "index": 17,
+    "selector": "0xefe6c632",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A tool/service listing: provider, metadata hash, endpoint (an on-chain contract + selector, or an off-chain URL hash), pricing (Free, per-call price and/or subscription plan), active, linked agent and totals. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "service_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_service_count",
+    "contract": "ToolRegistry",
+    "message": "service_count",
+    "index": 18,
+    "selector": "0x26a0c189",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of services ever registered (ids 0..count-1). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 52,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_services_of",
+    "contract": "ToolRegistry",
+    "message": "services_of",
+    "index": 19,
+    "selector": "0x97bd73d9",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "How many services a provider has registered. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "provider",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_get_receipt",
+    "contract": "ToolRegistry",
+    "message": "get_receipt",
+    "index": 20,
+    "selector": "0x137a03b0",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A receipt: service, holder, calls left, unit price, fee rate, whether it was paid from credit, and creation time. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "receipt_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 54,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_receipt_count",
+    "contract": "ToolRegistry",
+    "message": "receipt_count",
+    "index": 21,
+    "selector": "0xf6caf4cc",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of receipts ever issued. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 52,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_credit_of",
+    "contract": "ToolRegistry",
+    "message": "credit_of",
+    "index": 22,
+    "selector": "0xbc0673e8",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's prepaid credit (GEODE). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 56,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_earnings_of",
+    "contract": "ToolRegistry",
+    "message": "earnings_of",
+    "index": 23,
+    "selector": "0xf827ad19",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A provider's unwithdrawn earnings (GEODE). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "provider",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 56,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_subscription_expiry",
+    "contract": "ToolRegistry",
+    "message": "subscription_expiry",
+    "index": 24,
+    "selector": "0xc019264e",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "When an account's subscription to a service ends (Unix ms; 0 if never subscribed). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "service_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 52,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_has_access",
+    "contract": "ToolRegistry",
+    "message": "has_access",
+    "index": 25,
+    "selector": "0x07403bb3",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Whether an account can use a service now: true for an active Free service or an unexpired subscription. Per-call access is checked per receipt (`get_receipt`). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "service_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 57,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_fee_bps",
+    "contract": "ToolRegistry",
+    "message": "fee_bps",
+    "index": 29,
+    "selector": "0xf18316c5",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The protocol fee taken from providers' earnings, in basis points (100 = 1%). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 60,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_is_paused",
+    "contract": "ToolRegistry",
+    "message": "is_paused",
+    "index": 30,
+    "selector": "0xfa7d505b",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Whether new registrations and purchases are paused. Refunds and withdrawals always work. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 57,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_liabilities",
+    "contract": "ToolRegistry",
+    "message": "liabilities",
+    "index": 32,
+    "selector": "0x969217fb",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Everything the contract owes, as (credit, escrow in receipts, provider earnings, protocol fees), in planck. Its balance must always cover the sum. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 61,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
   }
 ];
 
@@ -7136,6 +7671,71 @@ export const SKIPPED: readonly SkippedMessage[] = [
   },
   {
     "contract": "SwarmBoard",
+    "message": "fees_accrued",
+    "selector": "0x26842f34"
+  },
+  {
+    "contract": "ToolRegistry",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "ToolRegistry",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "ToolRegistry",
+    "message": "set_fee_bps",
+    "selector": "0xd3f73e00"
+  },
+  {
+    "contract": "ToolRegistry",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "ToolRegistry",
+    "message": "withdraw_fees",
+    "selector": "0xf7e92e05"
+  },
+  {
+    "contract": "ToolRegistry",
+    "message": "register_service",
+    "selector": "0xfbf74525"
+  },
+  {
+    "contract": "ToolRegistry",
+    "message": "update_service",
+    "selector": "0x30453c38"
+  },
+  {
+    "contract": "ToolRegistry",
+    "message": "update_pricing",
+    "selector": "0x49ece640"
+  },
+  {
+    "contract": "ToolRegistry",
+    "message": "subscribe",
+    "selector": "0xfb968a8f"
+  },
+  {
+    "contract": "ToolRegistry",
+    "message": "root",
+    "selector": "0x0859bfce"
+  },
+  {
+    "contract": "ToolRegistry",
+    "message": "pending_root",
+    "selector": "0x38cb58ec"
+  },
+  {
+    "contract": "ToolRegistry",
+    "message": "registry",
+    "selector": "0x1b4a7495"
+  },
+  {
+    "contract": "ToolRegistry",
     "message": "fees_accrued",
     "selector": "0x26842f34"
   }
