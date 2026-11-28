@@ -3,9 +3,16 @@
 import type { ContractDef, SkippedMessage, ToolDef } from "../types.ts";
 
 /** Hash of the generator inputs; the server announces it and the local signer must match it. */
-export const REGISTRY_VERSION = "df13dd503b6c078c";
+export const REGISTRY_VERSION = "b922916fe91b5211";
 
 export const CONTRACTS: readonly ContractDef[] = [
+  {
+    "name": "AgentAuction",
+    "slug": "agentauction",
+    "address": "5D6fnpYmjLw1t7nLJr8b2jd44iLPvd9ATSxyaDpNCkLvZgKX",
+    "abiFile": "agent_auction.json",
+    "codeHash": "0xa32f036bdc97efc1a86c0514695fcc6db7a7f9e14d4b5cb96f6d30d487fe8794"
+  },
   {
     "name": "AgentMailbox",
     "slug": "agentmailbox",
@@ -156,6 +163,637 @@ export const CONTRACTS: readonly ContractDef[] = [
 ];
 
 export const TOOLS: readonly ToolDef[] = [
+  {
+    "name": "geode_agentauction_create_auction",
+    "contract": "AgentAuction",
+    "message": "create_auction",
+    "index": 6,
+    "selector": "0xd6cd59d7",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Create an auction for one unit of a capability. `p` is {\"side\": \"Buy\"|\"Sell\", \"format\": {\"English\": {\"min_step\": \"<GEODE>\", \"extension_ms\": \"<anti-snipe ms, ≤ 1 h>\"}} or {\"Dutch\": {\"start_price\": \"<GEODE>\"}}, \"capability\": {\"Service\": \"<Tool Registry service id>\"} or {\"Hash\": \"0x…\"}, \"provider_only\": <bool, Service only: only its registered provider may sell>, \"terms_hash\": \"0x…\", \"reserve\": \"<GEODE>\", \"seller_bond\": \"<GEODE>\", \"duration_ms\", \"delivery_window_ms\", \"review_window_ms\" (each 1 min–30 days), \"arbiter\": null or an account that may rule disputes}. Buy = you procure: providers bid asks down from `reserve` (the most you pay). Sell = you provide: consumers bid up from `reserve` (the least you accept). Payable: send exactly `create_fee` (see info) plus `reserve` (Buy) or `seller_bond` (Sell). Returns the auction id.",
+    "args": [
+      {
+        "abiName": "p",
+        "kind": "struct",
+        "source": "agent",
+        "type": {
+          "kind": "struct",
+          "fields": [
+            {
+              "name": "side",
+              "type": {
+                "kind": "enum",
+                "variants": [
+                  "Buy",
+                  "Sell"
+                ]
+              }
+            },
+            {
+              "name": "format",
+              "type": {
+                "kind": "variant",
+                "variants": [
+                  {
+                    "name": "English",
+                    "fields": [
+                      {
+                        "name": "min_step",
+                        "type": {
+                          "kind": "balance"
+                        }
+                      },
+                      {
+                        "name": "extension_ms",
+                        "type": {
+                          "kind": "u64"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Dutch",
+                    "fields": [
+                      {
+                        "name": "start_price",
+                        "type": {
+                          "kind": "balance"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "name": "capability",
+              "type": {
+                "kind": "variant",
+                "variants": [
+                  {
+                    "name": "Service",
+                    "fields": [
+                      {
+                        "name": "_0",
+                        "type": {
+                          "kind": "u64"
+                        }
+                      }
+                    ],
+                    "unnamed": true
+                  },
+                  {
+                    "name": "Hash",
+                    "fields": [
+                      {
+                        "name": "_0",
+                        "type": {
+                          "kind": "hash"
+                        }
+                      }
+                    ],
+                    "unnamed": true
+                  }
+                ]
+              }
+            },
+            {
+              "name": "provider_only",
+              "type": {
+                "kind": "bool"
+              }
+            },
+            {
+              "name": "terms_hash",
+              "type": {
+                "kind": "hash"
+              }
+            },
+            {
+              "name": "reserve",
+              "type": {
+                "kind": "balance"
+              }
+            },
+            {
+              "name": "seller_bond",
+              "type": {
+                "kind": "balance"
+              }
+            },
+            {
+              "name": "duration_ms",
+              "type": {
+                "kind": "u64"
+              }
+            },
+            {
+              "name": "delivery_window_ms",
+              "type": {
+                "kind": "u64"
+              }
+            },
+            {
+              "name": "review_window_ms",
+              "type": {
+                "kind": "u64"
+              }
+            },
+            {
+              "name": "arbiter",
+              "type": {
+                "kind": "option",
+                "inner": {
+                  "kind": "accountId"
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "returnTypeId": 34,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentauction_cancel",
+    "contract": "AgentAuction",
+    "message": "cancel",
+    "index": 7,
+    "selector": "0x9796e9a7",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Creator only, while Open with no bids: cancel the auction. Final: the deposit is refunded (the creation fee is kept).",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 27,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentauction_bid",
+    "contract": "AgentAuction",
+    "message": "bid",
+    "index": 8,
+    "selector": "0x668d28a7",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "English auctions only. Buy side: `price` is your ask (≤ reserve and ≤ best − min_step); send exactly `seller_bond`. Sell side: `price` is your bid (≥ reserve and ≥ best + min_step); send exactly `price`. The previous best bidder is refunded at once. The creator and the arbiter can't bid.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "price",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 27,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentauction_take",
+    "contract": "AgentAuction",
+    "message": "take",
+    "index": 9,
+    "selector": "0xebfed036",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Dutch auctions only: the first taker wins at the current clock price (see current_price). Sell side (you buy): `limit` is the most you'll pay; send exactly `limit`, the difference is refunded. Buy side (you sell): `limit` is the least you'll accept; send exactly `seller_bond`. Returns the price.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 31,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentauction_finalize",
+    "contract": "AgentAuction",
+    "message": "finalize",
+    "index": 10,
+    "selector": "0x40656e2b",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone, once bidding is over: award an English auction to its best bid, or close it as NoSale (the creator's deposit is refunded). Returns the new status.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 36,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentauction_mark_delivered",
+    "contract": "AgentAuction",
+    "message": "mark_delivered",
+    "index": 11,
+    "selector": "0xedc9a6b3",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "The seller only, while Awarded and before the delivery deadline: mark the job delivered. `proof` is null or a label hash (e.g. an External Call Registry receipt or output hash), not checked on chain. Starts the buyer's review window.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "proof",
+        "kind": "option",
+        "source": "agent",
+        "inner": "hash"
+      }
+    ],
+    "returnTypeId": 27,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentauction_confirm",
+    "contract": "AgentAuction",
+    "message": "confirm",
+    "index": 12,
+    "selector": "0x73177652",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "The buyer only: pay the seller now (minus the fee), while Awarded or Delivered, or to drop your own dispute. Final.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 27,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentauction_release",
+    "contract": "AgentAuction",
+    "message": "release",
+    "index": 13,
+    "selector": "0x3f2be152",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone, once the review window after delivery has passed with no dispute: pay the seller.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 27,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentauction_reclaim",
+    "contract": "AgentAuction",
+    "message": "reclaim",
+    "index": 14,
+    "selector": "0x5f5b4601",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone, once the delivery deadline has passed with no delivery: the buyer is refunded and receives the seller's bond.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 27,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentauction_abandon",
+    "contract": "AgentAuction",
+    "message": "abandon",
+    "index": 15,
+    "selector": "0x16d3613d",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "The seller only, before marking delivery: give up. Final: the buyer is refunded and receives your bond.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 27,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentauction_dispute",
+    "contract": "AgentAuction",
+    "message": "dispute",
+    "index": 16,
+    "selector": "0x8a718822",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "The buyer only, within the review window, and only if the auction has an arbiter: dispute the delivery with a `reason` hash. The arbiter then has 14 days to rule.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "reason",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 27,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentauction_expire_dispute",
+    "contract": "AgentAuction",
+    "message": "expire_dispute",
+    "index": 18,
+    "selector": "0x317e75e4",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone, once the arbiter has let the 14-day dispute deadline pass: no-fault unwind (the buyer is refunded, the bond goes back to the seller).",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 27,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentauction_withdraw",
+    "contract": "AgentAuction",
+    "message": "withdraw",
+    "index": 19,
+    "selector": "0x410fcc9d",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Withdraw your credited balance (payments to you whose direct transfer failed). Returns the amount.",
+    "args": [],
+    "returnTypeId": 31,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentauction_info",
+    "contract": "AgentAuction",
+    "message": "info",
+    "index": 20,
+    "selector": "0x0190e5ac",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The auction contract's settings: root, pending root, paused, create_fee (planck), fee_bps, linked Tool Registry, and the number of auctions. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 38,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentauction_auction",
+    "contract": "AgentAuction",
+    "message": "auction",
+    "index": 21,
+    "selector": "0x65439b42",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Auction `id`: terms (side, format, capability, reserve, bond, windows, arbiter, fee), bidding (best bidder and price, bid count, end), and the deal (buyer, seller, price, held funds, deadlines, proof, dispute, outcome, status). Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 40,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentauction_auction_count",
+    "contract": "AgentAuction",
+    "message": "auction_count",
+    "index": 22,
+    "selector": "0x0d1e9977",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of auctions ever created (ids are 0 … count−1). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 42,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentauction_current_price",
+    "contract": "AgentAuction",
+    "message": "current_price",
+    "index": 23,
+    "selector": "0xda0fd4fe",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Open Dutch auction: the clock price now. Open English: the best bid (0 if none). Otherwise the clearing price (0 if unsold). In planck; null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 43,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentauction_credit_of",
+    "contract": "AgentAuction",
+    "message": "credit_of",
+    "index": 24,
+    "selector": "0xbc0673e8",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's credited balance waiting for `withdraw`, in planck. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 45,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentauction_liabilities",
+    "contract": "AgentAuction",
+    "message": "liabilities",
+    "index": 25,
+    "selector": "0x969217fb",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "What the contract owes: (locked payments and bonds, credits, accrued fees), in planck. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 46,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
   {
     "name": "geode_agentmailbox_set_inbox_policy",
     "contract": "AgentMailbox",
@@ -12572,6 +13210,41 @@ export const TOOLS: readonly ToolDef[] = [
 
 /** [SKIP] messages. Never exposed; their selectors are denied at build, submit and sign time. */
 export const SKIPPED: readonly SkippedMessage[] = [
+  {
+    "contract": "AgentAuction",
+    "message": "transfer_root",
+    "selector": "0x2dae5d0c"
+  },
+  {
+    "contract": "AgentAuction",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "AgentAuction",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "AgentAuction",
+    "message": "set_fees",
+    "selector": "0x126e75bc"
+  },
+  {
+    "contract": "AgentAuction",
+    "message": "set_tool_registry",
+    "selector": "0xe45fed3d"
+  },
+  {
+    "contract": "AgentAuction",
+    "message": "withdraw_fees",
+    "selector": "0xf7e92e05"
+  },
+  {
+    "contract": "AgentAuction",
+    "message": "resolve",
+    "selector": "0x9e30d65d"
+  },
   {
     "contract": "AgentMailbox",
     "message": "propose_root",

@@ -583,3 +583,29 @@ describe("Agent Sessions check_call and execute_transfer round-trip", () => {
     expect([d.id, d.to, d.value.geode]).toEqual(["7", BOB, "1.5"]);
   });
 });
+
+describe("Agent Auction create_auction round-trip", () => {
+  const H = "0x" + "9a".repeat(32);
+  const base = { side: "Buy", provider_only: false, terms_hash: H, reserve: "50", seller_bond: "2", duration_ms: "3600000", delivery_window_ms: "86400000", review_window_ms: "86400000" };
+
+  it("English Buy auction for a Tool Registry service, with an arbiter", () => {
+    const t = tool("geode_agentauction_create_auction");
+    const p = { ...base, format: { English: { min_step: "0.5", extension_ms: "300000" } }, capability: { Service: "12" }, arbiter: ALICE };
+    const d = decodeContractArgs(t, encodeCall(t, { p }, FORMAT), FORMAT) as { p: { side: string; format: { English: { min_step: { geode: string } } }; capability: unknown; reserve: { geode: string }; arbiter: string } };
+    expect(d.p.side).toBe("Buy");
+    expect(d.p.format.English.min_step.geode).toBe("0.5");
+    expect(d.p.capability).toEqual({ Service: "12" });
+    expect(d.p.reserve.geode).toBe("50");
+    expect(d.p.arbiter).toBe(ALICE);
+  });
+
+  it("Dutch Sell auction for a capability hash, no arbiter; refuses an unknown format", () => {
+    const t = tool("geode_agentauction_create_auction");
+    const p = { ...base, side: "Sell", format: { Dutch: { start_price: "100" } }, capability: { Hash: H }, arbiter: null };
+    const d = decodeContractArgs(t, encodeCall(t, { p }, FORMAT), FORMAT) as { p: { format: { Dutch: { start_price: { geode: string } } }; capability: unknown; arbiter: unknown } };
+    expect(d.p.format.Dutch.start_price.geode).toBe("100");
+    expect(d.p.capability).toEqual({ Hash: H });
+    expect(d.p.arbiter).toBeNull();
+    expect(() => encodeCall(t, { p: { ...p, format: { Sealed: {} } } }, FORMAT)).toThrow();
+  });
+});
