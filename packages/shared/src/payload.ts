@@ -139,6 +139,11 @@ function readType(r: ScaleReader, t: ArgType, fmt: ChainFormat): unknown {
       if (t.maxBytes !== undefined && b.length > t.maxBytes) throw new ScaleError(`text of ${b.length} bytes exceeds its ${t.maxBytes}-byte bound`);
       return tryUtf8(b) ?? { hex: toHex(b) };
     }
+    case "blob": {
+      const b = r.bytesFixed(r.compactLength(1));
+      if (b.length > (t.maxBytes ?? 0)) throw new ScaleError(`blob of ${b.length} bytes exceeds its ${t.maxBytes ?? 0}-byte bound`);
+      return toHex(b);
+    }
     case "accountId":
       return encodeAddress(r.bytesFixed(32), fmt.outputSs58Prefix);
     case "accountIdList": {

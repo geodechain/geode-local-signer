@@ -122,6 +122,13 @@ function encodeType(w: ScaleWriter, field: string, t: ArgType, v: unknown, fmt: 
     case "url":
       w.vecU8(parseUrl(field, v, t.maxBytes ?? 512));
       return;
+    case "blob": {
+      const max = t.maxBytes ?? 0;
+      if (typeof v !== "string" || !/^0x[0-9a-fA-F]*$/.test(v) || v.length % 2 !== 0) throw new CodecError(field, "must be 0x-prefixed hex bytes");
+      if ((v.length - 2) / 2 > max) throw new CodecError(field, `is ${(v.length - 2) / 2} bytes; the maximum is ${max}`);
+      w.vecU8(Uint8Array.from(Buffer.from(v.slice(2), "hex")));
+      return;
+    }
     case "accountId":
       w.bytes(parseAccountId(field, v, fmt));
       return;

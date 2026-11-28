@@ -2,6 +2,7 @@
 export type ArgKind =
   | "text" // Vec<u8> carrying UTF-8 text
   | "url" // Vec<u8> carrying an https URL (or empty)
+  | "blob" // Vec<u8> of raw bytes (opt-in per argument): 0x-hex on the wire, at most maxBytes bytes
   | "accountId" // AccountId (SS58 on the wire)
   | "accountIdList" // Vec<AccountId>
   | "balance" // Balance (u128 planck; decimal GEODE on the wire)
@@ -30,6 +31,7 @@ export type ArgKind =
 export type ScalarKind =
   | "text"
   | "url"
+  | "blob"
   | "accountId"
   | "accountIdList"
   | "balance"

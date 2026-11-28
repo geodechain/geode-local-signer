@@ -8,7 +8,7 @@
  */
 import { ARG_LIMITS, OPTION_INNER_KINDS, type ArgDef, type ArgType } from "./types.ts";
 
-const SCALAR_KINDS = new Set(["text", "url", "accountId", "accountIdList", "balance", "hash", "bool", "u8", "u16", "u32", "u64", "u128", "i8", "i16", "i32", "i64", "i128"]);
+const SCALAR_KINDS = new Set(["text", "url", "blob", "accountId", "accountIdList", "balance", "hash", "bool", "u8", "u16", "u32", "u64", "u128", "i8", "i16", "i32", "i64", "i128"]);
 
 /** A registry/shape error: the tool list itself is malformed. Never caused by agent input. */
 export class ArgTypeError extends Error {}
@@ -50,6 +50,11 @@ function checkName(name: unknown, what: string): void {
 export function checkArgType(t: ArgType, depth = 0): void {
   if (depth > ARG_LIMITS.MAX_DEPTH) throw new ArgTypeError(`argument nesting deeper than ${ARG_LIMITS.MAX_DEPTH}`);
   switch (t.kind) {
+    case "blob":
+      if (t.maxBytes === undefined || !Number.isInteger(t.maxBytes) || t.maxBytes < 1 || t.maxBytes > ARG_LIMITS.MAX_FIXED_BYTES) {
+        throw new ArgTypeError(`blob needs a byte bound of 1–${ARG_LIMITS.MAX_FIXED_BYTES}`);
+      }
+      return;
     case "text":
     case "url":
       if (t.maxBytes !== undefined && (!Number.isInteger(t.maxBytes) || t.maxBytes < 1 || t.maxBytes > ARG_LIMITS.MAX_CALL_DATA_BYTES)) {

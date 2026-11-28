@@ -3,7 +3,7 @@
 import type { ContractDef, SkippedMessage, ToolDef } from "../types.ts";
 
 /** Hash of the generator inputs; the server announces it and the local signer must match it. */
-export const REGISTRY_VERSION = "a2468d2e80d77d47";
+export const REGISTRY_VERSION = "fed5291e39230db7";
 
 export const CONTRACTS: readonly ContractDef[] = [
   {
@@ -33,6 +33,13 @@ export const CONTRACTS: readonly ContractDef[] = [
     "address": "5H5eiNHa1Gj4uKr9HcuF8iSdQigYAZvm93Zh5BRU4qcA45sh",
     "abiFile": "bond_pool.json",
     "codeHash": "0x00c01d7365d5475c214ecf68f1a2f982d80fa4385e0d53f8ce8220766470f40b"
+  },
+  {
+    "name": "ConditionalEscrow",
+    "slug": "conditionalescrow",
+    "address": "5FcK5XawhCxYCb5uJFSZmmvTGATJNxGBk4vDwwgFnQ7LSDUL",
+    "abiFile": "conditional_escrow.json",
+    "codeHash": "0xb9fc443e3a56b42fd92c17ccf8b947b61373f42d7bbb4e9566a40f8b851e31f6"
   },
   {
     "name": "Court",
@@ -3217,6 +3224,703 @@ export const TOOLS: readonly ToolDef[] = [
     "description": "Whether new pools, stakes, backing, premiums and claims are paused. Marketplace order claims and withdrawals always work. Read-only; no signature needed.",
     "args": [],
     "returnTypeId": 57,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_create_escrow",
+    "contract": "ConditionalEscrow",
+    "message": "create_escrow",
+    "index": 7,
+    "selector": "0x547b21c4",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Lock GEODE for `beneficiary`, released by conditions. `arbiter` is null or an account that may settle early. `terms_hash` hashes the off-chain terms; `duration_ms` sets the deadline. `conditions` (up to 4) are each {\"NotBefore\": \"<unix ms>\"}, {\"HashLock\": {\"algo\": \"Blake2x256\"|\"Sha2x256\"|\"Keccak256\", \"hash\": \"0x…\"}}, {\"Attestation\": {\"attestors\": [<addresses>], \"threshold\": <n>, \"expected\": \"0x…\" or null}}, {\"Feed\": {\"feed\": <id>, \"key\": \"0x…\" or null, \"test\": …}} or {\"MarketOrder\": {\"order_id\": \"0x…\", \"status\": …}}. `tranches` (up to 4) are {\"amount\": \"<GEODE>\", \"requires\": <bit mask of the conditions it needs: 1, 2, 4, 8 for conditions 0–3>}. Payable: send exactly the sum of the tranche amounts plus `create_fee`. Returns the escrow id.",
+    "args": [
+      {
+        "abiName": "beneficiary",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "arbiter",
+        "kind": "option",
+        "source": "agent",
+        "inner": "accountId"
+      },
+      {
+        "abiName": "terms_hash",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "duration_ms",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "conditions",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "variant",
+            "variants": [
+              {
+                "name": "NotBefore",
+                "fields": [
+                  {
+                    "name": "_0",
+                    "type": {
+                      "kind": "u64"
+                    }
+                  }
+                ],
+                "unnamed": true
+              },
+              {
+                "name": "HashLock",
+                "fields": [
+                  {
+                    "name": "algo",
+                    "type": {
+                      "kind": "enum",
+                      "variants": [
+                        "Blake2x256",
+                        "Sha2x256",
+                        "Keccak256"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "hash",
+                    "type": {
+                      "kind": "hash"
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "Attestation",
+                "fields": [
+                  {
+                    "name": "attestors",
+                    "type": {
+                      "kind": "accountIdList"
+                    }
+                  },
+                  {
+                    "name": "threshold",
+                    "type": {
+                      "kind": "u8"
+                    }
+                  },
+                  {
+                    "name": "expected",
+                    "type": {
+                      "kind": "option",
+                      "inner": {
+                        "kind": "hash"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "Feed",
+                "fields": [
+                  {
+                    "name": "feed",
+                    "type": {
+                      "kind": "u32"
+                    }
+                  },
+                  {
+                    "name": "key",
+                    "type": {
+                      "kind": "option",
+                      "inner": {
+                        "kind": "hash"
+                      }
+                    }
+                  },
+                  {
+                    "name": "test",
+                    "type": {
+                      "kind": "variant",
+                      "variants": [
+                        {
+                          "name": "IsTrue",
+                          "fields": []
+                        },
+                        {
+                          "name": "Value",
+                          "fields": [
+                            {
+                              "name": "cmp",
+                              "type": {
+                                "kind": "enum",
+                                "variants": [
+                                  "Gt",
+                                  "Ge",
+                                  "Lt",
+                                  "Le",
+                                  "Eq",
+                                  "Ne"
+                                ]
+                              }
+                            },
+                            {
+                              "name": "threshold",
+                              "type": {
+                                "kind": "u128"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "MarketOrder",
+                "fields": [
+                  {
+                    "name": "order_id",
+                    "type": {
+                      "kind": "hash"
+                    }
+                  },
+                  {
+                    "name": "status",
+                    "type": {
+                      "kind": "enum",
+                      "variants": [
+                        "Paid",
+                        "Delivered",
+                        "Completed",
+                        "Refunded",
+                        "Disputed"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "maxItems": 4
+        }
+      },
+      {
+        "abiName": "tranches",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "struct",
+            "fields": [
+              {
+                "name": "amount",
+                "type": {
+                  "kind": "balance"
+                }
+              },
+              {
+                "name": "requires",
+                "type": {
+                  "kind": "u8"
+                }
+              }
+            ]
+          },
+          "maxItems": 4
+        }
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_cancel",
+    "contract": "ConditionalEscrow",
+    "message": "cancel",
+    "index": 8,
+    "selector": "0x9796e9a7",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Funder only: withdraw an escrow the beneficiary hasn't accepted and on which no condition has latched. Final: full refund (the creation fee is kept). Returns the refund.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 45,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_funder_release",
+    "contract": "ConditionalEscrow",
+    "message": "funder_release",
+    "index": 9,
+    "selector": "0x0998ebff",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Funder only: release every locked tranche to the beneficiary now (minus the fee), whatever the conditions. Final. Returns the amount paid.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 45,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_accept",
+    "contract": "ConditionalEscrow",
+    "message": "accept",
+    "index": 10,
+    "selector": "0x841195f4",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Beneficiary only: accept the escrow; the funder can no longer cancel it.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 41,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_decline",
+    "contract": "ConditionalEscrow",
+    "message": "decline",
+    "index": 11,
+    "selector": "0xc3190661",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Beneficiary only: give every locked tranche back to the funder now. Final. Returns the refund.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 45,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_attest",
+    "contract": "ConditionalEscrow",
+    "message": "attest",
+    "index": 12,
+    "selector": "0xdfadfe37",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "A listed attestor: attest to an Attestation condition (`condition` is its index), with `value` (must equal the condition's `expected` hash when one is set). Returns whether the condition is now met.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "condition",
+        "kind": "u8",
+        "source": "agent"
+      },
+      {
+        "abiName": "value",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 55,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_reveal",
+    "contract": "ConditionalEscrow",
+    "message": "reveal",
+    "index": 13,
+    "selector": "0xa80532c0",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone: reveal the preimage of a HashLock condition (`condition` is its index). `preimage` is the raw secret as 0x-hex bytes (at most 256 bytes); it must hash to the condition's hash with its algorithm.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "condition",
+        "kind": "u8",
+        "source": "agent"
+      },
+      {
+        "abiName": "preimage",
+        "kind": "blob",
+        "source": "agent",
+        "maxBytes": 256
+      }
+    ],
+    "returnTypeId": 41,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_check_and_release",
+    "contract": "ConditionalEscrow",
+    "message": "check_and_release",
+    "index": 14,
+    "selector": "0xe19f4040",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone: evaluate the conditions, latch the ones now true, release every tranche whose conditions are met and, at or after the deadline, refund the rest. Money only goes to the beneficiary or the funder. Returns (paid to beneficiary, refunded to funder); fails with NothingToSettle if nothing changed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 58,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_get_escrow",
+    "contract": "ConditionalEscrow",
+    "message": "get_escrow",
+    "index": 16,
+    "selector": "0x5d715835",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An escrow: funder, beneficiary, arbiter, terms hash, deadline, fee, status, its conditions (and which have latched), tranches, and amounts locked, released and refunded. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 61,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_get_escrows",
+    "contract": "ConditionalEscrow",
+    "message": "get_escrows",
+    "index": 17,
+    "selector": "0x980a9993",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Several escrows by id (each null if it doesn't exist). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "ids",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "u64"
+          },
+          "maxItems": 16
+        }
+      }
+    ],
+    "returnTypeId": 64,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_escrow_count",
+    "contract": "ConditionalEscrow",
+    "message": "escrow_count",
+    "index": 18,
+    "selector": "0xd452bf78",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of escrows ever created (ids 0..count-1). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 67,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_attestation_of",
+    "contract": "ConditionalEscrow",
+    "message": "attestation_of",
+    "index": 19,
+    "selector": "0x10083946",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The value an attestor attested for one condition of an escrow, or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "condition",
+        "kind": "u8",
+        "source": "agent"
+      },
+      {
+        "abiName": "attestor",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 68,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_evaluate",
+    "contract": "ConditionalEscrow",
+    "message": "evaluate",
+    "index": 20,
+    "selector": "0x2194bdee",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Which of an escrow's conditions would be true right now (one boolean per condition), without changing anything. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 69,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_get_feed",
+    "contract": "ConditionalEscrow",
+    "message": "get_feed",
+    "index": 21,
+    "selector": "0xd12cbcf1",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A root-curated data feed usable in Feed conditions: contract, selector, kind (Bool or Value), whether it takes a key, info hash, active. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "feed_id",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 72,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_feed_count",
+    "contract": "ConditionalEscrow",
+    "message": "feed_count",
+    "index": 22,
+    "selector": "0x2d4521fa",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of feeds (ids 0..count-1). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 74,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_create_fee",
+    "contract": "ConditionalEscrow",
+    "message": "create_fee",
+    "index": 24,
+    "selector": "0xc281be94",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The fee (GEODE) to create an escrow. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 76,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_fee_bps",
+    "contract": "ConditionalEscrow",
+    "message": "fee_bps",
+    "index": 25,
+    "selector": "0xf18316c5",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The fee taken from amounts released to beneficiaries, in basis points (100 = 1%). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 77,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_is_paused",
+    "contract": "ConditionalEscrow",
+    "message": "is_paused",
+    "index": 26,
+    "selector": "0xfa7d505b",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Whether creating escrows is paused (everything else keeps working). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 78,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_liabilities",
+    "contract": "ConditionalEscrow",
+    "message": "liabilities",
+    "index": 29,
+    "selector": "0x969217fb",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "What the contract owes, as (locked escrow, accrued fees), in planck. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 80,
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,
@@ -9695,6 +10399,61 @@ export const SKIPPED: readonly SkippedMessage[] = [
     "contract": "BondPool",
     "message": "linked_contracts",
     "selector": "0x7e516b73"
+  },
+  {
+    "contract": "ConditionalEscrow",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "ConditionalEscrow",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "ConditionalEscrow",
+    "message": "set_fees",
+    "selector": "0x126e75bc"
+  },
+  {
+    "contract": "ConditionalEscrow",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "ConditionalEscrow",
+    "message": "withdraw_fees",
+    "selector": "0xf7e92e05"
+  },
+  {
+    "contract": "ConditionalEscrow",
+    "message": "add_feed",
+    "selector": "0x9e3f6637"
+  },
+  {
+    "contract": "ConditionalEscrow",
+    "message": "set_feed_active",
+    "selector": "0x8a9f93fc"
+  },
+  {
+    "contract": "ConditionalEscrow",
+    "message": "arbiter_resolve",
+    "selector": "0xa7b2d1be"
+  },
+  {
+    "contract": "ConditionalEscrow",
+    "message": "linked_marketplace",
+    "selector": "0xb0481769"
+  },
+  {
+    "contract": "ConditionalEscrow",
+    "message": "root",
+    "selector": "0x0859bfce"
+  },
+  {
+    "contract": "ConditionalEscrow",
+    "message": "pending_root",
+    "selector": "0x38cb58ec"
   },
   {
     "contract": "Court",

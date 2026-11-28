@@ -463,3 +463,44 @@ describe("Agent Mailbox post and notify round-trip their payload and context", (
     expect(decodeContractArgs(t, encodeCall(t, args, FORMAT), FORMAT)).toEqual(args);
   });
 });
+
+describe("Conditional Escrow create_escrow and reveal round-trip", () => {
+  const H = "0x" + "34".repeat(32);
+
+  it("create_escrow with conditions of several kinds and two tranches", () => {
+    const t = tool("geode_conditionalescrow_create_escrow");
+    const conditions = [
+      { NotBefore: "1767225600000" },
+      { HashLock: { algo: "Sha2x256", hash: H } },
+      { Attestation: { attestors: [ALICE, BOB], threshold: 2, expected: null } },
+    ];
+    const tranches = [
+      { amount: "5", requires: 1 },
+      { amount: "7.5", requires: 6 },
+    ];
+    const d = decodeContractArgs(t, encodeCall(t, { beneficiary: BOB, arbiter: null, terms_hash: H, duration_ms: "86400000", conditions, tranches }, FORMAT), FORMAT) as {
+      conditions: unknown[];
+      tranches: { amount: { geode: string }; requires: number }[];
+    };
+    expect(d.conditions).toEqual(conditions);
+    expect(d.tranches.map((x) => [x.amount.geode, x.requires])).toEqual([["5", 1], ["7.5", 6]]);
+    expect(() => encodeCall(t, { beneficiary: BOB, arbiter: null, terms_hash: H, duration_ms: "1", conditions: Array(5).fill(conditions[0]), tranches }, FORMAT)).toThrow(/more than 4 items/);
+  });
+
+  it("reveal takes a binary preimage as hex, within 256 bytes", () => {
+    const t = tool("geode_conditionalescrow_reveal");
+    const preimage = "0x00ff10" + "e2".repeat(29); // not valid UTF-8 text
+    expect(decodeContractArgs(t, encodeCall(t, { id: "9", condition: 1, preimage }, FORMAT), FORMAT)).toEqual({ id: "9", condition: 1, preimage });
+    expect(() => encodeCall(t, { id: "9", condition: 1, preimage: "0x" + "00".repeat(257) }, FORMAT)).toThrow(/257 bytes; the maximum is 256/);
+    expect(() => encodeCall(t, { id: "9", condition: 1, preimage: "secret" }, FORMAT)).toThrow(/hex bytes/);
+    expect(() => encodeCall(t, { id: "9", condition: 1, preimage: "0xabc" }, FORMAT)).toThrow(/hex bytes/);
+  });
+
+  it("the decoder refuses a preimage over its bound", () => {
+    const t = tool("geode_conditionalescrow_reveal");
+    const sel = t.selector.slice(2);
+    // id u64 9, condition 1, then compact(257) + 257 bytes
+    const bad = Uint8Array.from(Buffer.from(sel + "0900000000000000" + "01" + "0504" + "00".repeat(257), "hex"));
+    expect(() => decodeContractArgs(t, bad, FORMAT)).toThrow(/257 bytes exceeds its 256-byte bound/);
+  });
+});
