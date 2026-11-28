@@ -536,3 +536,34 @@ describe("Swarm Treasury propose round-trips every proposal kind", () => {
     expect(() => encodeCall(t, { kind: { SetParams: { ...params, quorum_bps: undefined } }, ref_hash: ref }, FORMAT)).toThrow();
   });
 });
+
+describe("Agent Workflow create_workflow and submit_checkpoint round-trip", () => {
+  const H = "0x" + "78".repeat(32);
+  const step = (proof: "Receipt" | "Approval", amount: string) => ({ spec_hash: H, proof, amount, duration_ms: "3600000" });
+
+  it("create_workflow with Receipt and Approval steps, a reviewer and no intervener", () => {
+    const t = tool("geode_agentworkflow_create_workflow");
+    const args = { agent: BOB, plan_hash: H, steps: [step("Receipt", "5"), step("Approval", "2.5")], intervener: null, reviewer: ALICE, review_window_ms: "86400000", grace_ms: "0", bond: "1" };
+    const d = decodeContractArgs(t, encodeCall(t, args, FORMAT), FORMAT) as {
+      agent: string;
+      steps: { proof: string; amount: { geode: string }; duration_ms: string }[];
+      intervener: unknown;
+      reviewer: string;
+      bond: { geode: string };
+    };
+    expect(d.agent).toBe(BOB);
+    expect(d.steps.map((s) => [s.proof, s.amount.geode, s.duration_ms])).toEqual([["Receipt", "5", "3600000"], ["Approval", "2.5", "3600000"]]);
+    expect(d.intervener).toBeNull();
+    expect(d.reviewer).toBe(ALICE);
+    expect(d.bond.geode).toBe("1");
+    expect(() => encodeCall(t, { ...args, steps: Array(33).fill(step("Receipt", "1")) }, FORMAT)).toThrow(/more than 32 items/);
+    expect(() => encodeCall(t, { ...args, steps: [{ ...step("Receipt", "1"), proof: "Vote" }] }, FORMAT)).toThrow();
+  });
+
+  it("submit_checkpoint with and without a receipt", () => {
+    const t = tool("geode_agentworkflow_submit_checkpoint");
+    for (const receipt_id of [null, "42"]) {
+      expect(decodeContractArgs(t, encodeCall(t, { id: "3", step: 1, receipt_id, evidence: H }, FORMAT), FORMAT)).toEqual({ id: "3", step: 1, receipt_id, evidence: H });
+    }
+  });
+});

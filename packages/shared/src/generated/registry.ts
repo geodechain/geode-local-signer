@@ -3,7 +3,7 @@
 import type { ContractDef, SkippedMessage, ToolDef } from "../types.ts";
 
 /** Hash of the generator inputs; the server announces it and the local signer must match it. */
-export const REGISTRY_VERSION = "7a122d552e0271c8";
+export const REGISTRY_VERSION = "e469ba8d688b5574";
 
 export const CONTRACTS: readonly ContractDef[] = [
   {
@@ -33,6 +33,13 @@ export const CONTRACTS: readonly ContractDef[] = [
     "address": "5FuGQaLy9bJ1mEW9RmEHH5ZLgWg43MwAGATe9NxkFvcC1AHu",
     "abiFile": "ai_registry.json",
     "codeHash": "0x596d961d308b73ca0c8c8d76b687fff2266f3be293247164895c05a25d95017e"
+  },
+  {
+    "name": "AgentWorkflow",
+    "slug": "agentworkflow",
+    "address": "5FFuRY4CtUr4eDCMbr42UTyRAWEcrHJuHoTfrHsijSDRhaGk",
+    "abiFile": "agent_workflow.json",
+    "codeHash": "0xb3d2d6b14e91623c5fa20553792873eb9d950a0a8cb53375452201c1c9fe7240"
   },
   {
     "name": "BondPool",
@@ -2722,6 +2729,747 @@ export const TOOLS: readonly ToolDef[] = [
       }
     ],
     "returnTypeId": 75,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_create_workflow",
+    "contract": "AgentWorkflow",
+    "message": "create_workflow",
+    "index": 5,
+    "selector": "0x8b411168",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Create and fund a multi-step workflow for `agent` (who must then `accept`). `plan_hash` hashes the off-chain plan. `steps` (1–32) are each {\"spec_hash\": \"0x…\", \"proof\": \"Receipt\"|\"Approval\", \"amount\": \"<GEODE tranche>\", \"duration_ms\": \"<10 min–90 days>\"}; a Receipt step is proven by an External Call Registry receipt the agent posted, an Approval step by the reviewer (or its silence for the review window). `intervener` and `reviewer` are null or accounts (a reviewer is required if any step is Approval; neither may be the agent). `review_window_ms` (10 min–30 days) applies only with a reviewer; `grace_ms` (≤ 30 days) is the slack after a missed deadline before anyone can settle. `bond` is the performance bond the agent posts on accept (0 = none; also the per-receipt bond). Payable: send exactly the sum of the step amounts plus `create_fee`. Returns the workflow id.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "plan_hash",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "steps",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "struct",
+            "fields": [
+              {
+                "name": "spec_hash",
+                "type": {
+                  "kind": "hash"
+                }
+              },
+              {
+                "name": "proof",
+                "type": {
+                  "kind": "enum",
+                  "variants": [
+                    "Receipt",
+                    "Approval"
+                  ]
+                }
+              },
+              {
+                "name": "amount",
+                "type": {
+                  "kind": "balance"
+                }
+              },
+              {
+                "name": "duration_ms",
+                "type": {
+                  "kind": "u64"
+                }
+              }
+            ]
+          },
+          "maxItems": 32
+        }
+      },
+      {
+        "abiName": "intervener",
+        "kind": "option",
+        "source": "agent",
+        "inner": "accountId"
+      },
+      {
+        "abiName": "reviewer",
+        "kind": "option",
+        "source": "agent",
+        "inner": "accountId"
+      },
+      {
+        "abiName": "review_window_ms",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "grace_ms",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "bond",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 43,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_cancel",
+    "contract": "AgentWorkflow",
+    "message": "cancel",
+    "index": 6,
+    "selector": "0x9796e9a7",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Funder only, before the agent first accepts: close the workflow. Final: every tranche is refunded (the creation fee is kept).",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 35,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_accept",
+    "contract": "AgentWorkflow",
+    "message": "accept",
+    "index": 7,
+    "selector": "0x841195f4",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "The invited agent only: accept the workflow (first time, or after being swapped in). Payable: send exactly the workflow's `bond` (0 if none). Starts the current step's clock.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 35,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_submit_checkpoint",
+    "contract": "AgentWorkflow",
+    "message": "submit_checkpoint",
+    "index": 8,
+    "selector": "0xec3f0f96",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "The active agent only: submit the current `step` before its deadline. Approval step: `receipt_id` null, value 0; the review window starts. Receipt step: `receipt_id` is an External Call Registry receipt you posted with reference = `step_reference(id, step)`. A Valid receipt pays now (value 0); a Posted receipt on a bonded workflow pays now if you send exactly `bond` (held until the receipt is final); otherwise wait and call `finalize_step`. `evidence` hashes the off-chain result.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "step",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "receipt_id",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
+      },
+      {
+        "abiName": "evidence",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 35,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_resign",
+    "contract": "AgentWorkflow",
+    "message": "resign",
+    "index": 9,
+    "selector": "0xe5ef22d5",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "The active agent only: quit the workflow. Final. The performance bond comes back, unless the current step's deadline has passed (then it goes to the funder). Not while a checkpoint is under review.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 35,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_approve",
+    "contract": "AgentWorkflow",
+    "message": "approve",
+    "index": 10,
+    "selector": "0x681266a0",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "The reviewer only: accept the submitted Approval step and pay its tranche to the agent (minus the fee). Final.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 35,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_reject",
+    "contract": "AgentWorkflow",
+    "message": "reject",
+    "index": 11,
+    "selector": "0x3d67f481",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "The reviewer only, inside the review window: reject the submitted Approval step with a `reason` hash. The step reopens and its deadline moves by the time it was in review.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "reason",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 35,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_finalize_step",
+    "contract": "AgentWorkflow",
+    "message": "finalize_step",
+    "index": 12,
+    "selector": "0x47326f16",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone: settle the submitted current step once it can be settled: an Approval step after its review window, or a Receipt step once its receipt is final (Valid → paid; Invalid → the step reopens). Not while paused.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 35,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_settle_bond",
+    "contract": "AgentWorkflow",
+    "message": "settle_bond",
+    "index": 13,
+    "selector": "0x176b9276",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone: settle a held receipt bond for `step` once its receipt is final: Valid → back to the agent that posted it; Invalid → to the funder.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "step",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 35,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_settle_expired",
+    "contract": "AgentWorkflow",
+    "message": "settle_expired",
+    "index": 14,
+    "selector": "0x9a690f26",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone: close a stalled workflow (current deadline + grace passed with no checkpoint and not paused, or the hard stop passed). Unpaid tranches go back to the funder; the performance bond goes to the funder if the deadline was missed, else to the agent. Check `can_settle_expired` first.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 35,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_pause",
+    "contract": "AgentWorkflow",
+    "message": "pause",
+    "index": 15,
+    "selector": "0x81e0c604",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "The workflow's intervener only: freeze checkpoints, review timeouts and the deadline clock. Lapses after 30 days.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 35,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_unpause",
+    "contract": "AgentWorkflow",
+    "message": "unpause",
+    "index": 16,
+    "selector": "0x67616649",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Lift a pause: the intervener at any time, anyone once the pause has lapsed. The paused time is added to the deadline (and an open review window).",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 35,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_extend_deadline",
+    "contract": "AgentWorkflow",
+    "message": "extend_deadline",
+    "index": 17,
+    "selector": "0xe388800a",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "The workflow's intervener only: add `extra_ms` (≤ 90 days) to the current step's deadline. The hard stop never moves.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "extra_ms",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 35,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_get_workflow",
+    "contract": "AgentWorkflow",
+    "message": "get_workflow",
+    "index": 20,
+    "selector": "0xcf257c7e",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A workflow: funder, agent, pending agent, intervener, reviewer, status, current step, amounts (total, locked, released, refunded), bonds, deadlines and close reason. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 45,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_get_step",
+    "contract": "AgentWorkflow",
+    "message": "get_step",
+    "index": 21,
+    "selector": "0x315ff8dd",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "One step of a workflow: spec hash, proof kind, tranche, duration, status, evidence, receipt, timestamps, amount paid and any held receipt bond. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "step",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 47,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_get_steps",
+    "contract": "AgentWorkflow",
+    "message": "get_steps",
+    "index": 22,
+    "selector": "0xe50f77df",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Every step of a workflow (see get_step). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 49,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_workflow_count",
+    "contract": "AgentWorkflow",
+    "message": "workflow_count",
+    "index": 23,
+    "selector": "0x198e532a",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of workflows ever created (ids are 0 … count−1). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 51,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_step_reference",
+    "contract": "AgentWorkflow",
+    "message": "step_reference",
+    "index": 24,
+    "selector": "0x9fcc944b",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The reference hash a Receipt step's External Call Registry receipt must carry for (`id`, `step`). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "step",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 52,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_receipt_used",
+    "contract": "AgentWorkflow",
+    "message": "receipt_used",
+    "index": 25,
+    "selector": "0x595b4a2c",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The (workflow id, step) an External Call Registry receipt was already used for, or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "receipt_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_is_overdue",
+    "contract": "AgentWorkflow",
+    "message": "is_overdue",
+    "index": 26,
+    "selector": "0x267ae3ae",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if the workflow's current step has missed its deadline. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 55,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_can_settle_expired",
+    "contract": "AgentWorkflow",
+    "message": "can_settle_expired",
+    "index": 27,
+    "selector": "0x8676a5d4",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if anyone may call settle_expired on the workflow now. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 55,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_create_fee",
+    "contract": "AgentWorkflow",
+    "message": "create_fee",
+    "index": 29,
+    "selector": "0xc281be94",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The flat fee (in planck) added to a workflow's funding at creation. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 57,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_fee_bps",
+    "contract": "AgentWorkflow",
+    "message": "fee_bps",
+    "index": 30,
+    "selector": "0xf18316c5",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The protocol fee in basis points taken from each tranche paid to an agent. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 58,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_is_paused",
+    "contract": "AgentWorkflow",
+    "message": "is_paused",
+    "index": 31,
+    "selector": "0xfa7d505b",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if creating new workflows is paused (existing workflows keep working). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 55,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_liabilities",
+    "contract": "AgentWorkflow",
+    "message": "liabilities",
+    "index": 34,
+    "selector": "0x969217fb",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "What the contract owes: (locked tranches, held bonds, accrued fees), in planck. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 60,
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,
@@ -11768,6 +12516,56 @@ export const SKIPPED: readonly SkippedMessage[] = [
     "contract": "AgentRegistry",
     "message": "endorsed_at",
     "selector": "0x1ed919bc"
+  },
+  {
+    "contract": "AgentWorkflow",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "AgentWorkflow",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "AgentWorkflow",
+    "message": "set_fees",
+    "selector": "0x126e75bc"
+  },
+  {
+    "contract": "AgentWorkflow",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "AgentWorkflow",
+    "message": "withdraw_fees",
+    "selector": "0xf7e92e05"
+  },
+  {
+    "contract": "AgentWorkflow",
+    "message": "swap_agent",
+    "selector": "0x891dee99"
+  },
+  {
+    "contract": "AgentWorkflow",
+    "message": "force_settle",
+    "selector": "0xacfa49a5"
+  },
+  {
+    "contract": "AgentWorkflow",
+    "message": "linked_receipt_registry",
+    "selector": "0x83e8f659"
+  },
+  {
+    "contract": "AgentWorkflow",
+    "message": "root",
+    "selector": "0x0859bfce"
+  },
+  {
+    "contract": "AgentWorkflow",
+    "message": "pending_root",
+    "selector": "0x38cb58ec"
   },
   {
     "contract": "BondPool",
