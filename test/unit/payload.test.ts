@@ -377,3 +377,42 @@ describe("decodeContractArgs is strict for composite arguments", () => {
     expect(() => decodeContractArgs(t, new Uint8Array(32 * 1024 + 1).fill(0x12), FORMAT)).toThrow(/exceeds the 32768-byte limit|selector/);
   });
 });
+
+describe("the unlocked Tool Registry calls round-trip through the signer's decoder", () => {
+  const H = "0x" + "ef".repeat(32);
+
+  it("register_service with every endpoint and pricing form", () => {
+    const t = tool("geode_toolregistry_register_service");
+    const cases = [
+      { endpoint: { OnChain: { contract: ALICE, selector: "0xdeadbeef" } }, pricing: "Free" },
+      { endpoint: { OffChain: { url_hash: H } }, pricing: { Paid: { per_call: "0.5", subscription: null } } },
+      { endpoint: { OffChain: { url_hash: H } }, pricing: { Paid: { per_call: null, subscription: { price: "10", period_ms: "2592000000" } } } },
+    ];
+    for (const c of cases) {
+      const decoded = decodeContractArgs(t, encodeCall(t, { metadata_hash: H, ...c }, FORMAT), FORMAT) as Record<string, unknown>;
+      expect(decoded.endpoint).toEqual(c.endpoint);
+      expect(decoded.metadata_hash).toBe(H);
+    }
+    // per_call and subscription.price are both GEODE balances (never planck), decoded as {raw, geode}
+    const paid = decodeContractArgs(t, encodeCall(t, { metadata_hash: H, endpoint: cases[2]!.endpoint, pricing: { Paid: { per_call: "0.5", subscription: { price: "10", period_ms: "1" } } } }, FORMAT), FORMAT) as {
+      pricing: { Paid: { per_call: { raw: string }; subscription: { price: { raw: string } } } };
+    };
+    expect(paid.pricing.Paid.per_call.raw).toBe("500000000000");
+    expect(paid.pricing.Paid.subscription.price.raw).toBe("10000000000000");
+  });
+
+  it("register_service refuses a wrong-length selector and an unknown endpoint", () => {
+    const t = tool("geode_toolregistry_register_service");
+    expect(() => encodeCall(t, { metadata_hash: H, endpoint: { OnChain: { contract: ALICE, selector: "0xdead" } }, pricing: "Free" }, FORMAT)).toThrow(/exactly 4 bytes/);
+    expect(() => encodeCall(t, { metadata_hash: H, endpoint: { Web: { url: "x" } }, pricing: "Free" }, FORMAT)).toThrow(/one of the variants/);
+  });
+
+  it("subscribe with the expected plan", () => {
+    const t = tool("geode_toolregistry_subscribe");
+    const d = decodeContractArgs(t, encodeCall(t, { service_id: "3", expected: { price: "2.5", period_ms: "86400000" }, use_credit: false }, FORMAT), FORMAT) as {
+      expected: { price: { geode: string }; period_ms: string };
+    };
+    expect(d.expected.price.geode).toBe("2.5");
+    expect(d.expected.period_ms).toBe("86400000");
+  });
+});

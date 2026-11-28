@@ -3,7 +3,7 @@
 import type { ContractDef, SkippedMessage, ToolDef } from "../types.ts";
 
 /** Hash of the generator inputs; the server announces it and the local signer must match it. */
-export const REGISTRY_VERSION = "3e1d964b03f0ff91";
+export const REGISTRY_VERSION = "08440a5a654e53e1";
 
 export const CONTRACTS: readonly ContractDef[] = [
   {
@@ -6803,6 +6803,269 @@ export const TOOLS: readonly ToolDef[] = [
     }
   },
   {
+    "name": "geode_toolregistry_register_service",
+    "contract": "ToolRegistry",
+    "message": "register_service",
+    "index": 5,
+    "selector": "0xfbf74525",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Register a tool or service that you provide. `endpoint` is {\"OnChain\": {\"contract\": <address>, \"selector\": \"0x<4 bytes>\"}} for a contract message, or {\"OffChain\": {\"url_hash\": \"0x<32 bytes>\"}} for an off-chain/MCP endpoint (hash of its URL). `pricing` is \"Free\", or {\"Paid\": {\"per_call\": \"<GEODE>\" or null, \"subscription\": {\"price\": \"<GEODE>\", \"period_ms\": \"<ms>\"} or null}}. Returns the service id. Fails while paused.",
+    "args": [
+      {
+        "abiName": "metadata_hash",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "endpoint",
+        "kind": "variant",
+        "source": "agent",
+        "type": {
+          "kind": "variant",
+          "variants": [
+            {
+              "name": "OnChain",
+              "fields": [
+                {
+                  "name": "contract",
+                  "type": {
+                    "kind": "accountId"
+                  }
+                },
+                {
+                  "name": "selector",
+                  "type": {
+                    "kind": "bytes",
+                    "len": 4
+                  }
+                }
+              ]
+            },
+            {
+              "name": "OffChain",
+              "fields": [
+                {
+                  "name": "url_hash",
+                  "type": {
+                    "kind": "hash"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "abiName": "pricing",
+        "kind": "variant",
+        "source": "agent",
+        "type": {
+          "kind": "variant",
+          "variants": [
+            {
+              "name": "Free",
+              "fields": []
+            },
+            {
+              "name": "Paid",
+              "fields": [
+                {
+                  "name": "per_call",
+                  "type": {
+                    "kind": "option",
+                    "inner": {
+                      "kind": "balance"
+                    }
+                  }
+                },
+                {
+                  "name": "subscription",
+                  "type": {
+                    "kind": "option",
+                    "inner": {
+                      "kind": "struct",
+                      "fields": [
+                        {
+                          "name": "price",
+                          "type": {
+                            "kind": "balance"
+                          }
+                        },
+                        {
+                          "name": "period_ms",
+                          "type": {
+                            "kind": "u64"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "returnTypeId": 46,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_update_service",
+    "contract": "ToolRegistry",
+    "message": "update_service",
+    "index": 6,
+    "selector": "0x30453c38",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Provider only: replace a service's metadata hash and endpoint ({\"OnChain\": {...}} or {\"OffChain\": {...}}, as for `geode_toolregistry_register_service`).",
+    "args": [
+      {
+        "abiName": "service_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "metadata_hash",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "endpoint",
+        "kind": "variant",
+        "source": "agent",
+        "type": {
+          "kind": "variant",
+          "variants": [
+            {
+              "name": "OnChain",
+              "fields": [
+                {
+                  "name": "contract",
+                  "type": {
+                    "kind": "accountId"
+                  }
+                },
+                {
+                  "name": "selector",
+                  "type": {
+                    "kind": "bytes",
+                    "len": 4
+                  }
+                }
+              ]
+            },
+            {
+              "name": "OffChain",
+              "fields": [
+                {
+                  "name": "url_hash",
+                  "type": {
+                    "kind": "hash"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "returnTypeId": 40,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_update_pricing",
+    "contract": "ToolRegistry",
+    "message": "update_pricing",
+    "index": 7,
+    "selector": "0x49ece640",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Provider only: replace a service's pricing (\"Free\" or {\"Paid\": {\"per_call\": ..., \"subscription\": ...}}). New prices apply to new purchases only; existing receipts and subscriptions keep their terms.",
+    "args": [
+      {
+        "abiName": "service_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "pricing",
+        "kind": "variant",
+        "source": "agent",
+        "type": {
+          "kind": "variant",
+          "variants": [
+            {
+              "name": "Free",
+              "fields": []
+            },
+            {
+              "name": "Paid",
+              "fields": [
+                {
+                  "name": "per_call",
+                  "type": {
+                    "kind": "option",
+                    "inner": {
+                      "kind": "balance"
+                    }
+                  }
+                },
+                {
+                  "name": "subscription",
+                  "type": {
+                    "kind": "option",
+                    "inner": {
+                      "kind": "struct",
+                      "fields": [
+                        {
+                          "name": "price",
+                          "type": {
+                            "kind": "balance"
+                          }
+                        },
+                        {
+                          "name": "period_ms",
+                          "type": {
+                            "kind": "u64"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "returnTypeId": 40,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
     "name": "geode_toolregistry_set_service_active",
     "contract": "ToolRegistry",
     "message": "set_service_active",
@@ -7035,6 +7298,60 @@ export const TOOLS: readonly ToolDef[] = [
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_subscribe",
+    "contract": "ToolRegistry",
+    "message": "subscribe",
+    "index": 16,
+    "selector": "0xfb968a8f",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Buy one subscription period of a service. `expected` must equal the service's current plan, {\"price\": \"<GEODE>\", \"period_ms\": \"<ms>\"} (see `geode_toolregistry_get_service`), which guards against a price change. Payable: with `use_credit: false` send exactly the plan price; with `use_credit: true` send 0 and it comes from your credit. Extends from the current expiry if still active. Returns the new expiry (Unix ms).",
+    "args": [
+      {
+        "abiName": "service_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "expected",
+        "kind": "struct",
+        "source": "agent",
+        "type": {
+          "kind": "struct",
+          "fields": [
+            {
+              "name": "price",
+              "type": {
+                "kind": "balance"
+              }
+            },
+            {
+              "name": "period_ms",
+              "type": {
+                "kind": "u64"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "abiName": "use_credit",
+        "kind": "bool",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 46,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
       "openWorldHint": true
     }
   },
@@ -7698,26 +8015,6 @@ export const SKIPPED: readonly SkippedMessage[] = [
     "contract": "ToolRegistry",
     "message": "withdraw_fees",
     "selector": "0xf7e92e05"
-  },
-  {
-    "contract": "ToolRegistry",
-    "message": "register_service",
-    "selector": "0xfbf74525"
-  },
-  {
-    "contract": "ToolRegistry",
-    "message": "update_service",
-    "selector": "0x30453c38"
-  },
-  {
-    "contract": "ToolRegistry",
-    "message": "update_pricing",
-    "selector": "0x49ece640"
-  },
-  {
-    "contract": "ToolRegistry",
-    "message": "subscribe",
-    "selector": "0xfb968a8f"
   },
   {
     "contract": "ToolRegistry",
