@@ -802,3 +802,29 @@ describe("Surveys v2.1 round-trips", () => {
     expect(TOOLS.find((x) => x.name === "geode_surveysv2_respond")).toBeUndefined();
   });
 });
+
+describe("DNS v2 round-trips", () => {
+  it("register takes a 63-byte name and a 32-byte secret", () => {
+    const t = tool("geode_dnsv2_register");
+    const args = { name: "mcp-test", owner: ALICE, secret: "0x" + "11".repeat(32), years: 1 };
+    expect(decodeContractArgs(t, encodeCall(t, args, FORMAT), FORMAT)).toEqual(args);
+    expect(() => encodeCall(t, { ...args, name: "x".repeat(64) }, FORMAT)).toThrow(/63/);
+    expect(() => encodeCall(t, { ...args, secret: "0x11" }, FORMAT)).toThrow();
+  });
+
+  it("set_record bounds the value inside its Option, and list takes an English, Dutch or BuyNow kind", () => {
+    const rec = tool("geode_dnsv2_set_record");
+    expect(decodeContractArgs(rec, encodeCall(rec, { name: "mcp-test", key: "url", value: null }, FORMAT), FORMAT)).toEqual({ name: "mcp-test", key: "url", value: null });
+    expect(() => encodeCall(rec, { name: "mcp-test", key: "url", value: "x".repeat(257) }, FORMAT)).toThrow(/256/);
+    const list = tool("geode_dnsv2_list");
+    for (const kind of [{ English: { min_step: "1", extension_ms: "600000" } }, { Dutch: { start_price: "50" } }, "BuyNow"]) {
+      const d = decodeContractArgs(list, encodeCall(list, { name: "mcp-test", kind, reserve: "5", duration_ms: "3600000" }, FORMAT), FORMAT) as { kind: unknown; reserve: { geode: string } };
+      expect(d.reserve.geode).toBe("5");
+      expect(typeof kind === "string" ? d.kind : Object.keys(d.kind as object)).toEqual(typeof kind === "string" ? kind : Object.keys(kind));
+    }
+  });
+
+  it("make_commitment is not a tool", () => {
+    expect(TOOLS.find((x) => x.name === "geode_dnsv2_make_commitment")).toBeUndefined();
+  });
+});

@@ -3,7 +3,7 @@
 import type { ContractDef, SkippedMessage, ToolDef } from "../types.ts";
 
 /** Hash of the generator inputs; the server announces it and the local signer must match it. */
-export const REGISTRY_VERSION = "94ca0a18753e5dfd";
+export const REGISTRY_VERSION = "e0dd00f4795b3e1f";
 
 export const CONTRACTS: readonly ContractDef[] = [
   {
@@ -89,6 +89,13 @@ export const CONTRACTS: readonly ContractDef[] = [
     "address": "5CQax2tWAwS78Rzua3dr2njrHDs3gSN6Xf4AS2rYidtrNWoH",
     "abiFile": "dns.json",
     "codeHash": "0x76a65679c4016487b8df100b5a21e92b2ce13328ed9f57105f886d5600f23a47"
+  },
+  {
+    "name": "DNSV2",
+    "slug": "dnsv2",
+    "address": "5GJHzhbMcEdFoeUhuKj5Urh8J7hE2UDwfgMU2awDuFNYpHKd",
+    "abiFile": "geode_dns_v2.json",
+    "codeHash": "0x07363f3363d2e7e84f4326236f3f3c10dc0295034574a8c415656875ad04c9c4"
   },
   {
     "name": "Exchange",
@@ -7139,6 +7146,986 @@ export const TOOLS: readonly ToolDef[] = [
       }
     ],
     "returnTypeId": 19,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_commit",
+    "contract": "DNSV2",
+    "message": "commit",
+    "index": 7,
+    "selector": "0xdd5be338",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Step 1 of registering a name: publish only `commitment`, which hides the name. Compute it locally (never send the name and secret anywhere before register, or someone could register the name first): blake2-256 of the SCALE encoding of (\"geode-dns-v2:commit\" as bytes, this contract's 32-byte account id, the normalized name as bytes, the owner's 32-byte account id, a random 32-byte secret) — i.e. compact(19) ‖ the 19 domain bytes ‖ contract id ‖ compact(name length) ‖ name ‖ owner ‖ secret. Then wait at least one block.",
+    "args": [
+      {
+        "abiName": "commitment",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 48,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_register",
+    "contract": "DNSV2",
+    "message": "register",
+    "index": 8,
+    "selector": "0x229b553f",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Step 2, by the same caller, at least one block after commit and within 7 days: register `name` for `owner` for `years` (1–10), revealing the `secret` used in the commitment: the random 32 bytes (0x + 64 hex) you generated for commit, not a key or password. `name` is 1–63 bytes of a-z, 0-9 and '-' (not at either end; upper case is lowered). Payable: send exactly registration_cost(years). Returns the expiry time.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 63
+      },
+      {
+        "abiName": "owner",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "secret",
+        "kind": "bytes",
+        "source": "agent",
+        "type": {
+          "kind": "bytes",
+          "len": 32
+        }
+      },
+      {
+        "abiName": "years",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 54,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_renew",
+    "contract": "DNSV2",
+    "message": "renew",
+    "index": 9,
+    "selector": "0xb5604092",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Anyone: extend a registered name (also in its 30-day grace period) by `years`; the total can't reach past 10 years from now. Payable: send exactly registration_cost(years). Returns the new expiry.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 63
+      },
+      {
+        "abiName": "years",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 54,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_set_address",
+    "contract": "DNSV2",
+    "message": "set_address",
+    "index": 10,
+    "selector": "0xb8a4d3d9",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Name owner: set the account the name resolves to, or null for nowhere.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 63
+      },
+      {
+        "abiName": "address",
+        "kind": "option",
+        "source": "agent",
+        "inner": "accountId"
+      }
+    ],
+    "returnTypeId": 48,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_set_record",
+    "contract": "DNSV2",
+    "message": "set_record",
+    "index": 11,
+    "selector": "0xb078450c",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Name owner: set a text record (`key` 1–32 bytes of a-z 0-9 . _ -; `value` 1–256 bytes) or remove it with null. At most 8 records per name.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 63
+      },
+      {
+        "abiName": "key",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 32
+      },
+      {
+        "abiName": "value",
+        "kind": "option",
+        "source": "agent",
+        "type": {
+          "kind": "option",
+          "inner": {
+            "kind": "text",
+            "maxBytes": 256
+          }
+        }
+      }
+    ],
+    "returnTypeId": 48,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_offer_transfer",
+    "contract": "DNSV2",
+    "message": "offer_transfer",
+    "index": 12,
+    "selector": "0xe914fdfc",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Name owner: offer the name to `to` (or withdraw the offer with null). Nothing moves until `to` calls accept_transfer; once it does, the name is theirs.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 63
+      },
+      {
+        "abiName": "to",
+        "kind": "option",
+        "source": "agent",
+        "inner": "accountId"
+      }
+    ],
+    "returnTypeId": 48,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_accept_transfer",
+    "contract": "DNSV2",
+    "message": "accept_transfer",
+    "index": 13,
+    "selector": "0x625c4df5",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Take a name offered to you. Its address is set to you and its records are cleared.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 63
+      }
+    ],
+    "returnTypeId": 48,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_set_primary_name",
+    "contract": "DNSV2",
+    "message": "set_primary_name",
+    "index": 14,
+    "selector": "0xad11843c",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Set (or clear with null) your primary name: the name must currently resolve to you.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "option",
+        "source": "agent",
+        "type": {
+          "kind": "option",
+          "inner": {
+            "kind": "text",
+            "maxBytes": 63
+          }
+        }
+      }
+    ],
+    "returnTypeId": 48,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_list",
+    "contract": "DNSV2",
+    "message": "list",
+    "index": 15,
+    "selector": "0x832a283f",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Name owner: list an active name for sale and lock it. `kind` is {\"English\": {\"min_step\": \"<GEODE>\", \"extension_ms\": \"<≤ 1 h>\"}}, {\"Dutch\": {\"start_price\": \"<GEODE>\"}} or \"BuyNow\"; `reserve` is the English minimum first bid, the Dutch floor or the buy-now price (GEODE); `duration_ms` 1 hour–30 days. The name must stay registered 30 days past the latest end. Returns the listing id.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 63
+      },
+      {
+        "abiName": "kind",
+        "kind": "variant",
+        "source": "agent",
+        "type": {
+          "kind": "variant",
+          "variants": [
+            {
+              "name": "English",
+              "fields": [
+                {
+                  "name": "min_step",
+                  "type": {
+                    "kind": "balance"
+                  }
+                },
+                {
+                  "name": "extension_ms",
+                  "type": {
+                    "kind": "u64"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Dutch",
+              "fields": [
+                {
+                  "name": "start_price",
+                  "type": {
+                    "kind": "balance"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "BuyNow",
+              "fields": []
+            }
+          ]
+        }
+      },
+      {
+        "abiName": "reserve",
+        "kind": "balance",
+        "source": "agent"
+      },
+      {
+        "abiName": "duration_ms",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 54,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_bid",
+    "contract": "DNSV2",
+    "message": "bid",
+    "index": 16,
+    "selector": "0x668d28a7",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "English listing: bid the GEODE you send (≥ reserve, and ≥ best + min_step). The previous best bid is refunded at once; a late bid extends the end. Payable.",
+    "args": [
+      {
+        "abiName": "listing",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 48,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_take",
+    "contract": "DNSV2",
+    "message": "take",
+    "index": 17,
+    "selector": "0xebfed036",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Dutch listing: buy at the current clock price (see current_price). Payable: send at least that; the excess is refunded. Returns the price paid.",
+    "args": [
+      {
+        "abiName": "listing",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 52,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_buy",
+    "contract": "DNSV2",
+    "message": "buy",
+    "index": 18,
+    "selector": "0x15d62801",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Buy-now listing: buy at the listed price. Payable: send at least that; the excess is refunded. Returns the price paid.",
+    "args": [
+      {
+        "abiName": "listing",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 52,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_finalize",
+    "contract": "DNSV2",
+    "message": "finalize",
+    "index": 19,
+    "selector": "0x40656e2b",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone, at or after a listing's end: sell an English auction with bids to the best bidder; otherwise close it with no sale and unlock the name.",
+    "args": [
+      {
+        "abiName": "listing",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 48,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_cancel",
+    "contract": "DNSV2",
+    "message": "cancel",
+    "index": 20,
+    "selector": "0x9796e9a7",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Seller: cancel a listing (an English auction only while it has no bids).",
+    "args": [
+      {
+        "abiName": "listing",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 48,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_withdraw",
+    "contract": "DNSV2",
+    "message": "withdraw",
+    "index": 21,
+    "selector": "0x410fcc9d",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Withdraw your credits (refunds or sale proceeds whose direct transfer failed). Returns the amount.",
+    "args": [],
+    "returnTypeId": 52,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_get_config",
+    "contract": "DNSV2",
+    "message": "get_config",
+    "index": 22,
+    "selector": "0xd0707806",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "DNS v2 settings and totals: root, pending root, paused, registration price per year, fee (bps), counts and held funds. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 57,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_resolve",
+    "contract": "DNSV2",
+    "message": "resolve",
+    "index": 24,
+    "selector": "0x9e30d65d",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The account a name resolves to, or null (unregistered, expired or no address). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 63
+      }
+    ],
+    "returnTypeId": 60,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_owner_of",
+    "contract": "DNSV2",
+    "message": "owner_of",
+    "index": 25,
+    "selector": "0x99720c1e",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A name's owner, or null if unregistered or expired. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 63
+      }
+    ],
+    "returnTypeId": 60,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_name_state",
+    "contract": "DNSV2",
+    "message": "name_state",
+    "index": 26,
+    "selector": "0x5761389a",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A name's state: Invalid (not a valid name), Available, Active (registered) or Grace (expired, renewable by anyone for 30 days). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 63
+      }
+    ],
+    "returnTypeId": 61,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_get_name",
+    "contract": "DNSV2",
+    "message": "get_name",
+    "index": 27,
+    "selector": "0xa148a32a",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A name's record: owner, address, expiry, pending transfer, listing, records count. Null if never registered. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 63
+      }
+    ],
+    "returnTypeId": 63,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_normalize_name",
+    "contract": "DNSV2",
+    "message": "normalize_name",
+    "index": 28,
+    "selector": "0x2ce65050",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The normalized form of a name (lower case), or an error if it isn't valid. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 63
+      }
+    ],
+    "returnTypeId": 65,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_registration_cost",
+    "contract": "DNSV2",
+    "message": "registration_cost",
+    "index": 29,
+    "selector": "0xddfd030b",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The cost in planck to register or renew for `years`. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "years",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 52,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_get_commitment",
+    "contract": "DNSV2",
+    "message": "get_commitment",
+    "index": 31,
+    "selector": "0x732b7519",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "When an account's commitment was made (block and time), or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "commitment",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 69,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_get_record",
+    "contract": "DNSV2",
+    "message": "get_record",
+    "index": 32,
+    "selector": "0x7e6cb4ce",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "One text record of a name, or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 63
+      },
+      {
+        "abiName": "key",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 32
+      }
+    ],
+    "returnTypeId": 71,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_get_records",
+    "contract": "DNSV2",
+    "message": "get_records",
+    "index": 33,
+    "selector": "0xd97c3ecd",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "All text records of a name (at most 8). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 63
+      }
+    ],
+    "returnTypeId": 72,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_primary_name",
+    "contract": "DNSV2",
+    "message": "primary_name",
+    "index": 34,
+    "selector": "0x63b93c71",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's primary name, if it still resolves to that account; else null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 71,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_names_of",
+    "contract": "DNSV2",
+    "message": "names_of",
+    "index": 35,
+    "selector": "0x310d3b81",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Names owned by an account, from index `start`, at most `limit` (≤ 20). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "owner",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "start",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 74,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_name_slot_count",
+    "contract": "DNSV2",
+    "message": "name_slot_count",
+    "index": 36,
+    "selector": "0x80eeb136",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "How many name slots an account has (including expired names not yet cleaned up). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "owner",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 77,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_get_listing",
+    "contract": "DNSV2",
+    "message": "get_listing",
+    "index": 37,
+    "selector": "0xfd34226e",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A sale listing: name, seller, kind, reserve, times, best bid and bidder, status. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "listing",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 78,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_current_price",
+    "contract": "DNSV2",
+    "message": "current_price",
+    "index": 38,
+    "selector": "0xda0fd4fe",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A listing's current price in planck: the Dutch clock price, the English best bid (or reserve) or the buy-now price. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "listing",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 80,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_list_open",
+    "contract": "DNSV2",
+    "message": "list_open",
+    "index": 39,
+    "selector": "0xdec1b7c4",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Open listings, newest first: before id `before` (null = latest), at most `limit` (≤ 20), with the next cursor. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "before",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 82,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_credit_of",
+    "contract": "DNSV2",
+    "message": "credit_of",
+    "index": 40,
+    "selector": "0xbc0673e8",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's credits waiting for withdraw, in planck. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 59,
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,
@@ -19254,6 +20241,51 @@ export const SKIPPED: readonly SkippedMessage[] = [
     "contract": "DNS",
     "message": "transfer",
     "selector": "0x84a15da1"
+  },
+  {
+    "contract": "DNSV2",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "DNSV2",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "DNSV2",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "DNSV2",
+    "message": "set_registration_price",
+    "selector": "0x1910217f"
+  },
+  {
+    "contract": "DNSV2",
+    "message": "set_fee_bps",
+    "selector": "0xd3f73e00"
+  },
+  {
+    "contract": "DNSV2",
+    "message": "withdraw_fees",
+    "selector": "0xf7e92e05"
+  },
+  {
+    "contract": "DNSV2",
+    "message": "sweep_surplus",
+    "selector": "0x2734b0c3"
+  },
+  {
+    "contract": "DNSV2",
+    "message": "get_surplus",
+    "selector": "0xbacb9ea8"
+  },
+  {
+    "contract": "DNSV2",
+    "message": "make_commitment",
+    "selector": "0xfa3032e6"
   },
   {
     "contract": "Exchange",
