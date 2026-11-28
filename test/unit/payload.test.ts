@@ -567,3 +567,19 @@ describe("Agent Workflow create_workflow and submit_checkpoint round-trip", () =
     }
   });
 });
+
+describe("Agent Sessions check_call and execute_transfer round-trip", () => {
+  it("check_call takes a 4-byte selector as hex", () => {
+    const t = tool("geode_agentsessions_check_call");
+    const args = { id: "7", caller: ALICE, dest: BOB, selector: "0x5a3ed088", value: "0" };
+    const d = decodeContractArgs(t, encodeCall(t, args, FORMAT), FORMAT) as { selector: string; value: { geode: string } };
+    expect(d.selector).toBe("0x5a3ed088");
+    expect(() => encodeCall(t, { ...args, selector: "0x5a3ed0" }, FORMAT)).toThrow();
+  });
+
+  it("execute_transfer", () => {
+    const t = tool("geode_agentsessions_execute_transfer");
+    const d = decodeContractArgs(t, encodeCall(t, { id: "7", to: BOB, value: "1.5" }, FORMAT), FORMAT) as { id: string; to: string; value: { geode: string } };
+    expect([d.id, d.to, d.value.geode]).toEqual(["7", BOB, "1.5"]);
+  });
+});

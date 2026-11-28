@@ -3,7 +3,7 @@
 import type { ContractDef, SkippedMessage, ToolDef } from "../types.ts";
 
 /** Hash of the generator inputs; the server announces it and the local signer must match it. */
-export const REGISTRY_VERSION = "e469ba8d688b5574";
+export const REGISTRY_VERSION = "df13dd503b6c078c";
 
 export const CONTRACTS: readonly ContractDef[] = [
   {
@@ -33,6 +33,13 @@ export const CONTRACTS: readonly ContractDef[] = [
     "address": "5FuGQaLy9bJ1mEW9RmEHH5ZLgWg43MwAGATe9NxkFvcC1AHu",
     "abiFile": "ai_registry.json",
     "codeHash": "0x596d961d308b73ca0c8c8d76b687fff2266f3be293247164895c05a25d95017e"
+  },
+  {
+    "name": "AgentSessions",
+    "slug": "agentsessions",
+    "address": "5HZ9a3qaiwkQSjPLYW7AadYazdVP4kvbnxLyabBH73Cit1Fp",
+    "abiFile": "agent_sessions.json",
+    "codeHash": "0xd823e6ab6ab3e6afd38a5b38c8ba34d5cf5685ed5a031231520b27bee1f67611"
   },
   {
     "name": "AgentWorkflow",
@@ -2729,6 +2736,284 @@ export const TOOLS: readonly ToolDef[] = [
       }
     ],
     "returnTypeId": 75,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentsessions_execute_transfer",
+    "contract": "AgentSessions",
+    "message": "execute_transfer",
+    "index": 5,
+    "selector": "0xf684d4d2",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "The session's grantee only: send `value` GEODE from the session's Agent Proxy to `to`, which must be a Transfer target of session `id`. Uses up one use and `value` of the session's spend cap; the proxy's own allow-list and caps also apply, and this Sessions contract must be the proxy's agent. Run check_transfer first.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "to",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "value",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 29,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentsessions_purge",
+    "contract": "AgentSessions",
+    "message": "purge",
+    "index": 6,
+    "selector": "0x14d38516",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Anyone: delete a session that can no longer be used (revoked, stale after revoke_all, expired, use cap reached, or its proxy changed owner). Final: its record is gone. Fails on a live session.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 29,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentsessions_info",
+    "contract": "AgentSessions",
+    "message": "info",
+    "index": 10,
+    "selector": "0x0190e5ac",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The Sessions contract's settings: root, pending root, whether new mints are paused, sessions minted so far (ids 1…minted), and the target and duration limits. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 35,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentsessions_session",
+    "contract": "AgentSessions",
+    "message": "session",
+    "index": 11,
+    "selector": "0xf88ef8c4",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Session `id`: proxy, grantee, minter, targets (contract calls with a per-call value cap, or transfer recipients), spend cap and spent, use cap and uses, expiry, epoch, revoked and reference. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 37,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentsessions_status",
+    "contract": "AgentSessions",
+    "message": "status",
+    "index": 12,
+    "selector": "0xdba3ea4d",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A session's status: NotFound, Active, Revoked, Stale (killed by revoke_all), Expired or Exhausted. Doesn't see a proxy ownership change; check_call / check_transfer do. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 39,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentsessions_epoch",
+    "contract": "AgentSessions",
+    "message": "epoch",
+    "index": 13,
+    "selector": "0xb35ad512",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A proxy's current session epoch; sessions minted at an older epoch are dead. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "proxy",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 41,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentsessions_remaining",
+    "contract": "AgentSessions",
+    "message": "remaining",
+    "index": 14,
+    "selector": "0xd916a503",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "What's left on session `id`: (spend in planck, uses or null when unlimited). Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 42,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentsessions_check_call",
+    "contract": "AgentSessions",
+    "message": "check_call",
+    "index": 15,
+    "selector": "0x5a3ed088",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Dry run: would `caller` be allowed to call `selector` (4 bytes, 0x…) on `dest` with `value` through session `id`? Checks the session, the proxy's owner, that this contract is the proxy's agent, and the proxy's own policy. Returns Ok or the reason. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "caller",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "dest",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "selector",
+        "kind": "bytes",
+        "source": "agent",
+        "type": {
+          "kind": "bytes",
+          "len": 4
+        }
+      },
+      {
+        "abiName": "value",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 29,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentsessions_check_transfer",
+    "contract": "AgentSessions",
+    "message": "check_transfer",
+    "index": 16,
+    "selector": "0xd6b53e5e",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Dry run: would `caller` be allowed to send `value` GEODE to `to` through session `id`? Checks the session, the proxy's owner and agent, and the proxy's own policy. Returns Ok or the reason. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "caller",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "to",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "value",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 29,
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,
@@ -12516,6 +12801,46 @@ export const SKIPPED: readonly SkippedMessage[] = [
     "contract": "AgentRegistry",
     "message": "endorsed_at",
     "selector": "0x1ed919bc"
+  },
+  {
+    "contract": "AgentSessions",
+    "message": "mint",
+    "selector": "0xcfdd9aa2"
+  },
+  {
+    "contract": "AgentSessions",
+    "message": "revoke",
+    "selector": "0x0a538d12"
+  },
+  {
+    "contract": "AgentSessions",
+    "message": "revoke_all",
+    "selector": "0x5e4768c9"
+  },
+  {
+    "contract": "AgentSessions",
+    "message": "set_grantee",
+    "selector": "0xf15e86f1"
+  },
+  {
+    "contract": "AgentSessions",
+    "message": "execute_call",
+    "selector": "0x4a6fd4e2"
+  },
+  {
+    "contract": "AgentSessions",
+    "message": "set_minting_paused",
+    "selector": "0x7e365994"
+  },
+  {
+    "contract": "AgentSessions",
+    "message": "transfer_root",
+    "selector": "0x2dae5d0c"
+  },
+  {
+    "contract": "AgentSessions",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
   },
   {
     "contract": "AgentWorkflow",
