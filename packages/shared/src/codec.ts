@@ -9,7 +9,7 @@ import { checkAddress, decodeAddress, encodeAddress } from "@polkadot/util-crypt
 import { LIMITS, ScaleReader, ScaleWriter } from "./scale.ts";
 import { findForbiddenChar, stripHidden, toHex, tryUtf8, utf8Bytes } from "./text.ts";
 import type { AbiTypes, TypeDef } from "./abiTypes.ts";
-import type { ArgDef, ArgKind, ToolDef } from "./types.ts";
+import { OPTION_INNER_KINDS, type ArgDef, type ArgKind, type ToolDef } from "./types.ts";
 
 export class CodecError extends Error {
   readonly field: string;
@@ -106,7 +106,14 @@ function parseHash(field: string, v: unknown): Uint8Array {
 }
 
 /** Validate one agent-supplied value and append its SCALE encoding. */
-export function encodeArg(w: ScaleWriter, field: string, kind: ArgKind, v: unknown, arg: Pick<ArgDef, "maxBytes">, fmt: ChainFormat): void {
+export function encodeArg(
+  w: ScaleWriter,
+  field: string,
+  kind: ArgKind,
+  v: unknown,
+  arg: Pick<ArgDef, "maxBytes" | "inner" | "variants">,
+  fmt: ChainFormat,
+): void {
   switch (kind) {
     case "text":
       w.vecU8(parseText(field, v, arg.maxBytes ?? 512));
@@ -138,12 +145,39 @@ export function encodeArg(w: ScaleWriter, field: string, kind: ArgKind, v: unkno
       if (typeof v !== "number" || !Number.isInteger(v) || v < 0 || v > 255) throw new CodecError(field, "must be an integer 0–255");
       w.u8(v);
       return;
+    case "u16":
+      if (typeof v !== "number" || !Number.isInteger(v) || v < 0 || v > 0xffff) throw new CodecError(field, "must be an integer 0–65535");
+      w.u16(v);
+      return;
+    case "u32":
+      if (typeof v !== "number" || !Number.isInteger(v) || v < 0 || v > 0xffffffff) throw new CodecError(field, "must be an integer 0–4294967295");
+      w.u32(v);
+      return;
     case "u64":
       w.u64(parseUintString(field, v, LIMITS.U64_MAX));
       return;
     case "u128":
       w.u128(parseUintString(field, v, LIMITS.U128_MAX));
       return;
+    case "option": {
+      const inner = arg.inner;
+      if (inner === undefined || !OPTION_INNER_KINDS.has(inner)) throw new CodecError(field, "has no supported Option inner kind (registry error)");
+      if (v === null) {
+        w.u8(0);
+        return;
+      }
+      w.u8(1);
+      encodeArg(w, field, inner, v, { maxBytes: arg.maxBytes }, fmt);
+      return;
+    }
+    case "enum": {
+      const variants = arg.variants;
+      if (variants === undefined || variants.length === 0 || variants.length > 256) throw new CodecError(field, "has no variant list (registry error)");
+      const i = typeof v === "string" ? variants.indexOf(v) : -1;
+      if (i < 0) throw new CodecError(field, `must be one of: ${variants.join(", ")}`);
+      w.u8(i);
+      return;
+    }
   }
 }
 

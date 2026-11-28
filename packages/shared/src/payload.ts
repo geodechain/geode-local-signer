@@ -12,7 +12,7 @@ import { GEODE_MAINNET, MAX_ERA_PERIOD } from "./chainSpec.ts";
 import { formatBalance, type ChainFormat } from "./codec.ts";
 import { ScaleError, ScaleReader } from "./scale.ts";
 import { toHex, tryUtf8 } from "./text.ts";
-import type { ArgKind, ToolDef } from "./types.ts";
+import { OPTION_INNER_KINDS, type ArgDef, type ToolDef } from "./types.ts";
 
 export class PayloadError extends Error {}
 
@@ -129,8 +129,8 @@ export function signingMessage(payload: Uint8Array): Uint8Array {
 // Decoding contract call arguments for human/agent review
 // ---------------------------------------------------------------------------------------------
 
-function readArg(r: ScaleReader, kind: ArgKind, fmt: ChainFormat): unknown {
-  switch (kind) {
+function readArg(r: ScaleReader, arg: Pick<ArgDef, "kind" | "inner" | "variants">, fmt: ChainFormat): unknown {
+  switch (arg.kind) {
     case "text":
     case "url": {
       const b = r.bytesFixed(r.compactLength(1));
@@ -152,10 +152,30 @@ function readArg(r: ScaleReader, kind: ArgKind, fmt: ChainFormat): unknown {
       return r.bool();
     case "u8":
       return r.u8();
+    case "u16":
+      return r.u16();
+    case "u32":
+      return r.u32();
     case "u64":
       return r.u64().toString();
     case "u128":
       return r.u128().toString();
+    case "option": {
+      // Strict: the tag must be exactly 0 (None) or 1 (Some), and the inner kind a fixed-size scalar.
+      if (arg.inner === undefined || !OPTION_INNER_KINDS.has(arg.inner)) throw new ScaleError("Option argument without a supported inner kind");
+      const tag = r.u8();
+      if (tag === 0) return null;
+      if (tag !== 1) throw new ScaleError(`invalid Option tag ${tag}`);
+      return readArg(r, { kind: arg.inner }, fmt);
+    }
+    case "enum": {
+      // Strict: the index must name one of the registry's variants.
+      const variants = arg.variants ?? [];
+      const i = r.u8();
+      const name = variants.at(i);
+      if (name === undefined) throw new ScaleError(`enum index ${i} is not one of ${variants.length} variants`);
+      return name;
+    }
   }
 }
 
@@ -165,7 +185,7 @@ export function decodeContractArgs(tool: ToolDef, data: Uint8Array, fmt: ChainFo
   try {
     const r = new ScaleReader(data.subarray(4));
     const out: Record<string, unknown> = {};
-    for (const a of tool.args) out[a.abiName] = readArg(r, a.kind, fmt);
+    for (const a of tool.args) out[a.abiName] = readArg(r, a, fmt);
     r.assertDone();
     return out;
   } catch (e) {

@@ -152,6 +152,10 @@ export class ScaleWriter {
     return this.bytes(out);
   }
 
+  u16(v: number): this {
+    return this.uintLE(BigInt(v), 2, 0xffffn, "u16");
+  }
+
   u32(v: number): this {
     return this.uintLE(BigInt(v), 4, 0xffffffffn, "u32");
   }

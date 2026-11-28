@@ -12,6 +12,7 @@ import {
   ScaleWriter,
   SKIPPED,
   TOOLS,
+  decodeContractArgs,
   decodeSigningPayload,
   encodeCall,
   signingMessage,
@@ -245,3 +246,43 @@ describe("verifyPayload accepts only allowed, matching calls", () => {
     expect(() => verifyPayload(Uint8Array.of(0x13, 0x06, 0x05), OPTS(send.name))).toThrow(PayloadError);
   });
 });
+
+describe("decodeContractArgs is strict for Option, enum, u16 and u32 arguments", () => {
+  const tool = {
+    name: "geode_test_mixed",
+    selector: "0x12345678",
+    args: [
+      { abiName: "kind", kind: "enum", variants: ["A", "B"], source: "agent" },
+      { abiName: "maybe", kind: "option", inner: "hash", source: "agent" },
+      { abiName: "start", kind: "u32", source: "agent" },
+      { abiName: "small", kind: "u16", source: "agent" },
+    ],
+  } as unknown as ToolDef;
+  const H = "ab".repeat(32);
+  const data = (h: string): Uint8Array => Uint8Array.from(Buffer.from("12345678" + h, "hex"));
+
+  it("decodes the server's encoding back to the same values", () => {
+    const args = { kind: "B", maybe: "0x" + H, start: 7, small: 513 };
+    expect(decodeContractArgs(tool, encodeCall(tool, args, FORMAT), FORMAT)).toEqual(args);
+    expect(decodeContractArgs(tool, data("00" + "00" + "00000000" + "0000"), FORMAT)).toEqual({ kind: "A", maybe: null, start: 0, small: 0 });
+  });
+
+  it("refuses an Option tag other than 0 or 1", () => {
+    expect(() => decodeContractArgs(tool, data("00" + "02" + H + "00000000" + "0000"), FORMAT)).toThrow(/invalid Option tag 2/);
+  });
+
+  it("refuses an enum index outside the registry's variants", () => {
+    expect(() => decodeContractArgs(tool, data("02" + "00" + "00000000" + "0000"), FORMAT)).toThrow(/enum index 2/);
+  });
+
+  it("refuses truncated and trailing bytes", () => {
+    expect(() => decodeContractArgs(tool, data("00" + "01" + H.slice(0, 60)), FORMAT)).toThrow(PayloadError);
+    expect(() => decodeContractArgs(tool, data("00" + "00" + "00000000" + "0000" + "ff"), FORMAT)).toThrow(PayloadError);
+  });
+
+  it("refuses an Option whose inner kind is not a fixed-size scalar", () => {
+    const bad = { ...tool, args: [{ abiName: "x", kind: "option", inner: "text", source: "agent" }] } as unknown as ToolDef;
+    expect(() => decodeContractArgs(bad, data("00"), FORMAT)).toThrow(PayloadError);
+  });
+});
+

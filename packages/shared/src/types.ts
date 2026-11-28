@@ -8,8 +8,15 @@ export type ArgKind =
   | "hash" // Hash ([u8; 32], 0x-hex on the wire)
   | "bool"
   | "u8"
+  | "u16"
+  | "u32"
   | "u64"
-  | "u128";
+  | "u128"
+  | "option" // Option<inner>: null on the wire = None; `inner` is a scalar kind (never text, list, option or enum)
+  | "enum"; // fieldless enum: one of `variants` on the wire, encoded as its u8 index
+
+/** Kinds allowed inside an Option: fixed-size scalars only. */
+export const OPTION_INNER_KINDS: ReadonlySet<ArgKind> = new Set<ArgKind>(["accountId", "hash", "balance", "bool", "u8", "u16", "u32", "u64", "u128"]);
 
 /**
  * Where an argument's value comes from.
@@ -25,6 +32,10 @@ export interface ArgDef {
   kind: ArgKind;
   /** Max UTF-8 byte length for text/url kinds. */
   maxBytes?: number;
+  /** For kind "option": the kind of the Some value (one of OPTION_INNER_KINDS). */
+  inner?: ArgKind;
+  /** For kind "enum": variant names in index order (variant i is encoded as the byte i). */
+  variants?: string[];
   source: ArgSource;
   /** For server_ip_hash_of_input: the agent-facing input that replaces this arg. */
   input?: { name: string; kind: ArgKind };
