@@ -3,7 +3,7 @@
 import type { ContractDef, SkippedMessage, ToolDef } from "../types.ts";
 
 /** Hash of the generator inputs; the server announces it and the local signer must match it. */
-export const REGISTRY_VERSION = "37e020061e0b9d44";
+export const REGISTRY_VERSION = "30c9879cabffda3d";
 
 export const CONTRACTS: readonly ContractDef[] = [
   {
@@ -19,6 +19,13 @@ export const CONTRACTS: readonly ContractDef[] = [
     "address": "5FuGQaLy9bJ1mEW9RmEHH5ZLgWg43MwAGATe9NxkFvcC1AHu",
     "abiFile": "ai_registry.json",
     "codeHash": "0x596d961d308b73ca0c8c8d76b687fff2266f3be293247164895c05a25d95017e"
+  },
+  {
+    "name": "Court",
+    "slug": "court",
+    "address": "5GBjSELX15eonGyqZoZm2LX813LRpvEVzMChsMrDxjSEmKAK",
+    "abiFile": "court_of_appeals.json",
+    "codeHash": "0x39e4dddfb4549f6f776151483b45ea4b4f6299510b30065a9cc3ea6f66230961"
   },
   {
     "name": "DNS",
@@ -1356,6 +1363,129 @@ export const TOOLS: readonly ToolDef[] = [
       }
     ],
     "returnTypeId": 75,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_court_is_judge",
+    "contract": "Court",
+    "message": "is_judge",
+    "index": 4,
+    "selector": "0xa922fd9a",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Whether an account is currently a judge of the Geode Court of Appeals (the judges who rule Swarm Board appeals; they mirror the Technical Committee). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 31,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_court_judge_count",
+    "contract": "Court",
+    "message": "judge_count",
+    "index": 5,
+    "selector": "0x037c2dd6",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of judges on the Court of Appeals. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 32,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_court_get_motion",
+    "contract": "Court",
+    "message": "get_motion",
+    "index": 6,
+    "selector": "0xadc8dc57",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A Court governance motion: AddJudge or RemoveJudge, the account concerned, proposer, aye and nay counts, creation time and status (Open, Executed, Rejected, Expired). Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "motion_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 33,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_court_motion_count",
+    "contract": "Court",
+    "message": "motion_count",
+    "index": 7,
+    "selector": "0xb6b4a376",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of Court motions ever proposed (motion ids are 0..count-1). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 35,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_court_vote_of",
+    "contract": "Court",
+    "message": "vote_of",
+    "index": 8,
+    "selector": "0xa992d8c2",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "How a judge voted on a motion: true (aye), false (nay) or null (not voted). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "motion_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "judge",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 36,
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,
@@ -5860,6 +5990,26 @@ export const SKIPPED: readonly SkippedMessage[] = [
     "contract": "AgentRegistry",
     "message": "endorsed_at",
     "selector": "0x1ed919bc"
+  },
+  {
+    "contract": "Court",
+    "message": "propose",
+    "selector": "0xcb14b5b5"
+  },
+  {
+    "contract": "Court",
+    "message": "vote",
+    "selector": "0x083be260"
+  },
+  {
+    "contract": "Court",
+    "message": "close_motion",
+    "selector": "0xe99bce43"
+  },
+  {
+    "contract": "Court",
+    "message": "resign",
+    "selector": "0xe5ef22d5"
   },
   {
     "contract": "Exchange",
