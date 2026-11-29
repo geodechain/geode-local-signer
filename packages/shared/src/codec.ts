@@ -9,7 +9,8 @@ import { checkAddress, decodeAddress, encodeAddress } from "@polkadot/util-crypt
 import { LIMITS, ScaleReader, ScaleWriter } from "./scale.ts";
 import { findForbiddenChar, stripHidden, toHex, tryUtf8, utf8Bytes } from "./text.ts";
 import type { AbiTypes, TypeDef } from "./abiTypes.ts";
-import type { ArgDef, ArgKind, ToolDef } from "./types.ts";
+import { ArgTypeError, argTypeOf, checkArgType, isPlainObject } from "./argtype.ts";
+import { ARG_LIMITS, type ArgDef, type ArgKind, type ArgType, type FieldType, type ToolDef } from "./types.ts";
 
 export class CodecError extends Error {
   readonly field: string;
@@ -105,15 +106,29 @@ function parseHash(field: string, v: unknown): Uint8Array {
   return Uint8Array.from(Buffer.from(v.slice(2), "hex"));
 }
 
-/** Validate one agent-supplied value and append its SCALE encoding. */
-export function encodeArg(w: ScaleWriter, field: string, kind: ArgKind, v: unknown, arg: Pick<ArgDef, "maxBytes">, fmt: ChainFormat): void {
-  switch (kind) {
+function parseFixedBytes(field: string, v: unknown, len: number): Uint8Array {
+  if (typeof v !== "string" || !/^0x[0-9a-fA-F]*$/.test(v) || v.length !== 2 + 2 * len) {
+    throw new CodecError(field, `must be 0x-prefixed hex of exactly ${len} bytes`);
+  }
+  return Uint8Array.from(Buffer.from(v.slice(2), "hex"));
+}
+
+/** Validate one value against its shape tree and append its SCALE encoding. */
+function encodeType(w: ScaleWriter, field: string, t: ArgType, v: unknown, fmt: ChainFormat): void {
+  switch (t.kind) {
     case "text":
-      w.vecU8(parseText(field, v, arg.maxBytes ?? 512));
+      w.vecU8(parseText(field, v, t.maxBytes ?? 512));
       return;
     case "url":
-      w.vecU8(parseUrl(field, v, arg.maxBytes ?? 512));
+      w.vecU8(parseUrl(field, v, t.maxBytes ?? 512));
       return;
+    case "blob": {
+      const max = t.maxBytes ?? 0;
+      if (typeof v !== "string" || !/^0x[0-9a-fA-F]*$/.test(v) || v.length % 2 !== 0) throw new CodecError(field, "must be 0x-prefixed hex bytes");
+      if ((v.length - 2) / 2 > max) throw new CodecError(field, `is ${(v.length - 2) / 2} bytes; the maximum is ${max}`);
+      w.vecU8(Uint8Array.from(Buffer.from(v.slice(2), "hex")));
+      return;
+    }
     case "accountId":
       w.bytes(parseAccountId(field, v, fmt));
       return;
@@ -138,13 +153,140 @@ export function encodeArg(w: ScaleWriter, field: string, kind: ArgKind, v: unkno
       if (typeof v !== "number" || !Number.isInteger(v) || v < 0 || v > 255) throw new CodecError(field, "must be an integer 0–255");
       w.u8(v);
       return;
+    case "u16":
+      if (typeof v !== "number" || !Number.isInteger(v) || v < 0 || v > 0xffff) throw new CodecError(field, "must be an integer 0–65535");
+      w.u16(v);
+      return;
+    case "u32":
+      if (typeof v !== "number" || !Number.isInteger(v) || v < 0 || v > 0xffffffff) throw new CodecError(field, "must be an integer 0–4294967295");
+      w.u32(v);
+      return;
     case "u64":
       w.u64(parseUintString(field, v, LIMITS.U64_MAX));
       return;
     case "u128":
       w.u128(parseUintString(field, v, LIMITS.U128_MAX));
       return;
+    case "i8":
+    case "i16":
+    case "i32": {
+      const n = t.kind === "i8" ? 1 : t.kind === "i16" ? 2 : 4;
+      const lim = 2 ** (n * 8 - 1);
+      if (typeof v !== "number" || !Number.isInteger(v) || v < -lim || v > lim - 1) throw new CodecError(field, `must be an integer ${-lim}–${lim - 1}`);
+      w.int(BigInt(v), n);
+      return;
+    }
+    case "i64":
+    case "i128": {
+      const n = t.kind === "i64" ? 8 : 16;
+      if (typeof v !== "string" || !/^-?\d{1,39}$/.test(v)) throw new CodecError(field, 'must be a string of digits with an optional leading "-"');
+      const big = BigInt(v);
+      const lim = 1n << BigInt(n * 8 - 1);
+      if (big < -lim || big > lim - 1n) throw new CodecError(field, `is out of range for ${t.kind}`);
+      w.int(big, n);
+      return;
+    }
+    case "tuple": {
+      if (!Array.isArray(v) || v.length !== t.items.length) throw new CodecError(field, `must be an array of exactly ${t.items.length} values`);
+      t.items.forEach((item, i) => encodeType(w, `${field}[${i}]`, item, v.at(i), fmt));
+      return;
+    }
+    case "option":
+      if (v === null) {
+        w.u8(0);
+        return;
+      }
+      w.u8(1);
+      encodeType(w, field, t.inner, v, fmt);
+      return;
+    case "enum": {
+      const i = typeof v === "string" ? t.variants.indexOf(v) : -1;
+      if (i < 0) throw new CodecError(field, `must be one of: ${t.variants.join(", ")}`);
+      w.u8(i);
+      return;
+    }
+    case "bytes":
+      w.bytes(parseFixedBytes(field, v, t.len));
+      return;
+    case "list": {
+      if (!Array.isArray(v)) throw new CodecError(field, "must be an array");
+      if (v.length > t.maxItems) throw new CodecError(field, `has more than ${t.maxItems} items`);
+      w.compactLength(v.length);
+      v.forEach((item, i) => encodeType(w, `${field}[${i}]`, t.item, item, fmt));
+      return;
+    }
+    case "struct":
+      encodeFields(w, field, t.fields, v, fmt);
+      return;
+    case "variant": {
+      let name: string;
+      let body: unknown;
+      if (typeof v === "string") {
+        name = v;
+        body = {};
+      } else if (isPlainObject(v) && Object.keys(v).length === 1) {
+        name = Object.keys(v)[0]!;
+        body = ownValue(v, name);
+      } else {
+        throw new CodecError(field, `must be one of: ${t.variants.map((x) => (x.fields.length === 0 ? `"${x.name}"` : `{"${x.name}": {…}}`)).join(", ")}`);
+      }
+      const i = t.variants.findIndex((x) => x.name === name);
+      const variant = t.variants.at(i);
+      if (i < 0 || variant === undefined) throw new CodecError(field, `must be one of the variants: ${t.variants.map((x) => x.name).join(", ")}`);
+      if (typeof v === "string" && variant.fields.length > 0) throw new CodecError(field, `${name} needs its fields: {"${name}": …}`);
+      w.u8(i);
+      if (variant.unnamed === true) {
+        // V(a) takes the bare value; V(a, b, …) takes an array of exactly that many values.
+        if (variant.fields.length === 1) {
+          encodeType(w, `${field}.${name}`, variant.fields[0]!.type, body, fmt);
+        } else {
+          if (!Array.isArray(body) || body.length !== variant.fields.length) throw new CodecError(`${field}.${name}`, `must be an array of exactly ${variant.fields.length} values`);
+          variant.fields.forEach((f, j) => encodeType(w, `${field}.${name}[${j}]`, f.type, body.at(j), fmt));
+        }
+        return;
+      }
+      encodeFields(w, `${field}.${name}`, variant.fields, body, fmt);
+      return;
+    }
   }
+}
+
+/** An object's own property value (never one inherited from its prototype). */
+function ownValue(obj: Record<string, unknown>, key: string): unknown {
+  return Object.getOwnPropertyDescriptor(obj, key)?.value;
+}
+
+/** A struct (or a variant's fields): exactly these keys, each present, encoded in declaration order. */
+function encodeFields(w: ScaleWriter, field: string, fields: readonly FieldType[], v: unknown, fmt: ChainFormat): void {
+  if (!isPlainObject(v)) throw new CodecError(field, `must be an object with the fields ${fields.map((f) => f.name).join(", ") || "(none)"}`);
+  const known = new Set(fields.map((f) => f.name));
+  for (const k of Object.keys(v)) {
+    if (!known.has(k)) throw new CodecError(`${field}.${k}`, "is not a field of this argument");
+  }
+  for (const f of fields) {
+    if (!Object.hasOwn(v, f.name)) throw new CodecError(`${field}.${f.name}`, "is required");
+    encodeType(w, `${field}.${f.name}`, f.type, ownValue(v, f.name), fmt);
+  }
+}
+
+/** Validate one agent-supplied value and append its SCALE encoding. */
+export function encodeArg(
+  w: ScaleWriter,
+  field: string,
+  kind: ArgKind,
+  v: unknown,
+  arg: Pick<ArgDef, "maxBytes" | "inner" | "variants" | "type">,
+  fmt: ChainFormat,
+): void {
+  let t: ArgType;
+  try {
+    t = argTypeOf({ kind, ...arg });
+    checkArgType(t);
+  } catch (e) {
+    if (e instanceof ArgTypeError) throw new CodecError(field, `${e.message} (registry error)`);
+    throw e;
+  }
+  encodeType(w, field, t, v, fmt);
 }
 
 /**
@@ -173,7 +315,11 @@ export function encodeCall(
       w.vecU8(serverArg(arg, input));
     }
   }
-  return w.toU8a();
+  const data = w.toU8a();
+  if (data.length > ARG_LIMITS.MAX_CALL_DATA_BYTES) {
+    throw new CodecError("arguments", `encode to ${data.length} bytes; the maximum is ${ARG_LIMITS.MAX_CALL_DATA_BYTES}`);
+  }
+  return data;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -182,6 +328,12 @@ export function encodeCall(
 
 const TIMESTAMP_FIELDS = new Set(["timestamp", "member_since", "last_update", "order_timestamp", "time_delivered"]);
 const ACCOUNT_ID_PATH = "ink_primitives::types::AccountId";
+/** Smallest encoding of each primitive (a str is at least its 1-byte length prefix). */
+const PRIMITIVE_MIN_SIZE: ReadonlyMap<string, number> = new Map([
+  ["bool", 1], ["u8", 1], ["u16", 2], ["u32", 4], ["u64", 8], ["u128", 16],
+  ["i8", 1], ["i16", 2], ["i32", 4], ["i64", 8], ["i128", 16], ["str", 1],
+]);
+const SIGNED_WIDTH: ReadonlyMap<string, 1 | 2 | 4 | 8 | 16> = new Map([["i8", 1], ["i16", 2], ["i32", 4], ["i64", 8], ["i128", 16]]);
 const HASH_PATH = "ink_primitives::types::Hash";
 
 export function formatBalance(raw: bigint, decimals: number): string {
@@ -223,7 +375,7 @@ class Decoder {
     if (depth > 64) return 0;
     const d = this.type(id).def;
     let size = 0;
-    if (d.primitive !== undefined) size = { bool: 1, u8: 1, u16: 2, u32: 4, u64: 8, u128: 16 }[d.primitive] ?? 0;
+    if (d.primitive !== undefined) size = PRIMITIVE_MIN_SIZE.get(d.primitive) ?? 0;
     else if (d.sequence !== undefined) size = 1;
     else if (d.array !== undefined) size = d.array.len * this.minSize(d.array.type, depth + 1);
     else if (d.tuple !== undefined) size = d.tuple.reduce((n, t) => n + this.minSize(t, depth + 1), 0);
@@ -264,6 +416,19 @@ class Decoder {
           const v = r.u128();
           if (hint.typeName === "Balance") return { raw: v.toString(), geode: formatBalance(v, this.fmt.decimals) };
           return v.toString();
+        }
+        case "i8":
+        case "i16":
+        case "i32":
+          return Number(r.int(SIGNED_WIDTH.get(d.primitive)!));
+        case "i64":
+        case "i128":
+          return r.int(SIGNED_WIDTH.get(d.primitive)!).toString();
+        case "str": {
+          // A Rust String: SCALE-encoded exactly like Vec<u8> of UTF-8.
+          const bytes = r.bytesFixed(r.compactLength(1));
+          const text = tryUtf8(bytes);
+          return text === undefined ? { hex: toHex(bytes) } : stripHidden(text);
         }
         default:
           throw new Error(`ABI: unsupported primitive ${d.primitive}`);

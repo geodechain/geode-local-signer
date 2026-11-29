@@ -6,6 +6,7 @@ export type { AbiTypes, TypeDef } from "./abiTypes.ts";
 export { CodecError, MAX_ACCOUNT_LIST, decodeValue, encodeArg, encodeCall, formatBalance, parseAccountId, parseBalance } from "./codec.ts";
 export type { ChainFormat } from "./codec.ts";
 export { ScaleError, ScaleReader, ScaleWriter } from "./scale.ts";
+export { ArgTypeError, argTypeOf, checkArgType } from "./argtype.ts";
 export { findForbiddenChar, stripHidden, toHex } from "./text.ts";
 export { GEODE_MAINNET, MAX_ERA_PERIOD } from "./chainSpec.ts";
 export { PayloadError, RuntimeVersionError, checkRuntimeVersion, decodeCall, decodeContractArgs, decodeSigningPayload, signingMessage, verifyPayload } from "./payload.ts";

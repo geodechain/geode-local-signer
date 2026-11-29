@@ -23,7 +23,11 @@ import {
   parseAccountId,
   parseBalance,
   stripHidden,
+  decodeContractArgs,
+  encodeCall,
+  type ArgType,
   type ChainFormat,
+  type ToolDef,
 } from "../../packages/shared/src/index.ts";
 
 const runs = Number(process.env.FUZZ_RUNS ?? 500);
@@ -207,6 +211,82 @@ describe("signing payload decoder", () => {
           decodeSigningPayload(bytes);
         } catch (e) {
           expect(e instanceof PayloadError || e instanceof ScaleError || e instanceof CodecError).toBe(true);
+        }
+      }),
+      opts,
+    );
+  });
+});
+
+// ---------------------------------------------------------------------------------------------
+// Composite arguments: random shapes with random matching values must round-trip exactly, and
+// random bytes must never decode against a shape except by a clean refusal.
+// ---------------------------------------------------------------------------------------------
+
+const HEX = (n: number): fc.Arbitrary<string> => fc.uint8Array({ minLength: n, maxLength: n }).map((b) => "0x" + Buffer.from(b).toString("hex"));
+const NAME = fc.stringMatching(/^[a-z][a-z0-9_]{0,6}$/);
+
+type Gen = { type: ArgType; value: fc.Arbitrary<unknown> };
+
+const scalarGen: fc.Arbitrary<Gen> = fc.constantFrom<Gen>(
+  { type: { kind: "hash" }, value: HEX(32) },
+  { type: { kind: "bool" }, value: fc.boolean() },
+  { type: { kind: "u8" }, value: fc.nat(255) },
+  { type: { kind: "u32" }, value: fc.nat(0xffffffff) },
+  { type: { kind: "u64" }, value: fc.bigInt({ min: 0n, max: (1n << 64n) - 1n }).map(String) },
+  { type: { kind: "i32" }, value: fc.integer({ min: -(2 ** 31), max: 2 ** 31 - 1 }) },
+  { type: { kind: "i64" }, value: fc.bigInt({ min: -(1n << 63n), max: (1n << 63n) - 1n }).map(String) },
+  { type: { kind: "text", maxBytes: 16 }, value: fc.stringMatching(/^[a-zA-Z0-9 ]{0,16}$/) },
+  { type: { kind: "bytes", len: 4 }, value: HEX(4) },
+  { type: { kind: "enum", variants: ["A", "B", "C"] }, value: fc.constantFrom("A", "B", "C") },
+);
+
+const genOf = (depth: number): fc.Arbitrary<Gen> =>
+  depth <= 0
+    ? scalarGen
+    : fc.oneof(
+        scalarGen,
+        // Option<Option<T>> is refused by the shape limits, so the generator never builds one.
+        genOf(depth - 1)
+          .filter((g) => g.type.kind !== "option")
+          .map((g) => ({ type: { kind: "option", inner: g.type } as ArgType, value: fc.option(g.value, { nil: null }) })),
+        genOf(depth - 1).map((g) => ({ type: { kind: "list", item: g.type, maxItems: 3 } as ArgType, value: fc.array(g.value, { maxLength: 3 }) })),
+        fc.uniqueArray(fc.tuple(NAME, genOf(depth - 1)), { minLength: 1, maxLength: 3, selector: (x) => x[0] }).map((fs) => ({
+          type: { kind: "struct", fields: fs.map(([name, g]) => ({ name, type: g.type })) } as ArgType,
+          value: fc.record(Object.fromEntries(fs.map(([name, g]) => [name, g.value]))),
+        })),
+        fc.tuple(genOf(depth - 1), genOf(depth - 1)).map(([a, b]) => ({ type: { kind: "tuple", items: [a.type, b.type] } as ArgType, value: fc.tuple(a.value, b.value) })),
+        genOf(depth - 1).map((g) => ({
+          type: { kind: "variant", variants: [{ name: "None", fields: [] }, { name: "One", fields: [{ name: "_0", type: g.type }], unnamed: true }] } as ArgType,
+          value: fc.oneof(fc.constant("None"), g.value.map((v) => ({ One: v }))),
+        })),
+      );
+
+describe("composite argument round trips", () => {
+  const toolFor = (type: ArgType): ToolDef =>
+    ({ name: "geode_fuzz", selector: "0x01020304", args: [{ abiName: "x", kind: type.kind, type, source: "agent" }] }) as unknown as ToolDef;
+
+  it("decode(encode(value)) === value for random shapes", () => {
+    fc.assert(
+      fc.property(
+        genOf(3).chain((g) => g.value.map((v) => [g.type, v] as const)),
+        ([type, value]) => {
+          const t = toolFor(type);
+          expect(decodeContractArgs(t, encodeCall(t, { x: value }, FMT), FMT)).toEqual({ x: value });
+        },
+      ),
+      opts,
+    );
+  });
+
+  it("random bytes either decode or are refused cleanly, never anything else", () => {
+    fc.assert(
+      fc.property(genOf(3), fc.uint8Array({ maxLength: 96 }), (g, bytes) => {
+        const t = toolFor(g.type);
+        try {
+          decodeContractArgs(t, Uint8Array.from([1, 2, 3, 4, ...bytes]), FMT);
+        } catch (e) {
+          expect(e).toBeInstanceOf(PayloadError);
         }
       }),
       opts,

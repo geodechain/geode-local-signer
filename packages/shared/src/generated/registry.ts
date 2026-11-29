@@ -3,15 +3,99 @@
 import type { ContractDef, SkippedMessage, ToolDef } from "../types.ts";
 
 /** Hash of the generator inputs; the server announces it and the local signer must match it. */
-export const REGISTRY_VERSION = "ba92e2bbcdbb1c58";
+export const REGISTRY_VERSION = "f52537274dca4d90";
 
 export const CONTRACTS: readonly ContractDef[] = [
+  {
+    "name": "AgentAuction",
+    "slug": "agentauction",
+    "address": "5D6fnpYmjLw1t7nLJr8b2jd44iLPvd9ATSxyaDpNCkLvZgKX",
+    "abiFile": "agent_auction.json",
+    "codeHash": "0xa32f036bdc97efc1a86c0514695fcc6db7a7f9e14d4b5cb96f6d30d487fe8794"
+  },
+  {
+    "name": "AgentMailbox",
+    "slug": "agentmailbox",
+    "address": "5FGrFcDEW9uF87BpzVLkrvC6mFUFpPMZpRstu2SkDdNDbvk6",
+    "abiFile": "agent_mailbox.json",
+    "codeHash": "0xf0f1ea1c8a5d0a297d29ffc477719598444c51b21566974b051be6d87f8d91be"
+  },
+  {
+    "name": "AgentMarketplace",
+    "slug": "agentmarketplace",
+    "address": "5DWHGNmyVmZEFb8B3JoGPpM7ReWLWJxjHqkkW9mE9NX3PXmf",
+    "abiFile": "ai_marketplace.json",
+    "codeHash": "0x1cf5c35f3f1fabb78115309d8bc7147e26f3375fdd177525a8701b8d27f787dc"
+  },
+  {
+    "name": "AgentProxy",
+    "slug": "agentproxy",
+    "address": "5DwkLbBCnQaDif5AGNiWYKfGSL6NDXQoKMD5b65TUyEzbBSt",
+    "abiFile": "agent_proxy.json",
+    "codeHash": "0x9158b6c6c9a13e81c09473d5790d7c9fb950e9c3a0d095137e6359e0f90ab3c7"
+  },
+  {
+    "name": "AgentRegistry",
+    "slug": "agentregistry",
+    "address": "5FuGQaLy9bJ1mEW9RmEHH5ZLgWg43MwAGATe9NxkFvcC1AHu",
+    "abiFile": "ai_registry.json",
+    "codeHash": "0x596d961d308b73ca0c8c8d76b687fff2266f3be293247164895c05a25d95017e"
+  },
+  {
+    "name": "AgentRing",
+    "slug": "agentring",
+    "address": "5HVRSDNmPPM2hZDee5najvcprWi24QXsc2nRtSeNkQynKYPV",
+    "abiFile": "agent_ring.json",
+    "codeHash": "0x4c338b5f45a331f71386c66c15e997bd068a093fd6e6b0be30a1ff688cbe07c0"
+  },
+  {
+    "name": "AgentSessions",
+    "slug": "agentsessions",
+    "address": "5HZ9a3qaiwkQSjPLYW7AadYazdVP4kvbnxLyabBH73Cit1Fp",
+    "abiFile": "agent_sessions.json",
+    "codeHash": "0xd823e6ab6ab3e6afd38a5b38c8ba34d5cf5685ed5a031231520b27bee1f67611"
+  },
+  {
+    "name": "AgentWorkflow",
+    "slug": "agentworkflow",
+    "address": "5FFuRY4CtUr4eDCMbr42UTyRAWEcrHJuHoTfrHsijSDRhaGk",
+    "abiFile": "agent_workflow.json",
+    "codeHash": "0xb3d2d6b14e91623c5fa20553792873eb9d950a0a8cb53375452201c1c9fe7240"
+  },
+  {
+    "name": "BondPool",
+    "slug": "bondpool",
+    "address": "5H5eiNHa1Gj4uKr9HcuF8iSdQigYAZvm93Zh5BRU4qcA45sh",
+    "abiFile": "bond_pool.json",
+    "codeHash": "0x00c01d7365d5475c214ecf68f1a2f982d80fa4385e0d53f8ce8220766470f40b"
+  },
+  {
+    "name": "ConditionalEscrow",
+    "slug": "conditionalescrow",
+    "address": "5FcK5XawhCxYCb5uJFSZmmvTGATJNxGBk4vDwwgFnQ7LSDUL",
+    "abiFile": "conditional_escrow.json",
+    "codeHash": "0xb9fc443e3a56b42fd92c17ccf8b947b61373f42d7bbb4e9566a40f8b851e31f6"
+  },
+  {
+    "name": "Court",
+    "slug": "court",
+    "address": "5GBjSELX15eonGyqZoZm2LX813LRpvEVzMChsMrDxjSEmKAK",
+    "abiFile": "court_of_appeals.json",
+    "codeHash": "0x39e4dddfb4549f6f776151483b45ea4b4f6299510b30065a9cc3ea6f66230961"
+  },
   {
     "name": "DNS",
     "slug": "dns",
     "address": "5CQax2tWAwS78Rzua3dr2njrHDs3gSN6Xf4AS2rYidtrNWoH",
     "abiFile": "dns.json",
     "codeHash": "0x76a65679c4016487b8df100b5a21e92b2ce13328ed9f57105f886d5600f23a47"
+  },
+  {
+    "name": "DNSV2",
+    "slug": "dnsv2",
+    "address": "5GJHzhbMcEdFoeUhuKj5Urh8J7hE2UDwfgMU2awDuFNYpHKd",
+    "abiFile": "geode_dns_v2.json",
+    "codeHash": "0x07363f3363d2e7e84f4326236f3f3c10dc0295034574a8c415656875ad04c9c4"
   },
   {
     "name": "Exchange",
@@ -21,11 +105,25 @@ export const CONTRACTS: readonly ContractDef[] = [
     "codeHash": "0xf37843b048c9e8e38100f747c7547a537b332706bf84f841b27edab6c1c07ed0"
   },
   {
+    "name": "ExternalCallRegistry",
+    "slug": "externalcallregistry",
+    "address": "5FGGwE13WzDqJJaYfrSirjZRdLwWdzhy2GDWjSPQTxg3i1R6",
+    "abiFile": "external_call_registry.json",
+    "codeHash": "0x50bc5a264221c6f5c304bb0ea130ae3ba135167837273e3d938083cc2794612d"
+  },
+  {
     "name": "LifeAndWork",
     "slug": "lifeandwork",
     "address": "5FYNEXcseSEH9hbNwK9ZtrAMhfymuCZ6Gys1oSu4Bka9TafY",
     "abiFile": "life_and_work.json",
     "codeHash": "0x2efcac2f70cac4495cf1c7040342a98b4e66dab46796105c017c6a0aeeb4f109"
+  },
+  {
+    "name": "LifeAndWorkV2",
+    "slug": "lifeandworkv2",
+    "address": "5CkVnDith5MYRmNN5KhhZsXAFNzBxKm7B5YJLDW8djKQUWzC",
+    "abiFile": "geode_lifeandwork_v2.json",
+    "codeHash": "0x2816056b4424ad3d2694dacca0594a1a9aac08f25424d01a80914706c2c5a58c"
   },
   {
     "name": "Market",
@@ -35,11 +133,25 @@ export const CONTRACTS: readonly ContractDef[] = [
     "codeHash": "0x1886c0f55a89b4a81ff70bd23823c21cf39252cd965172e02fbde3cd5c7a8a4c"
   },
   {
+    "name": "MarketV2",
+    "slug": "marketv2",
+    "address": "5HARvV7aP18cHctgwzTaqBru8rZ6JDb5auaSA8gBfwZUnMUi",
+    "abiFile": "geode_market_v2.json",
+    "codeHash": "0xc03df5dbf9bc53e81edcb594d7bb6253e630b54d3c16ba63359997970236d980"
+  },
+  {
     "name": "Messaging",
     "slug": "messaging",
     "address": "5Gt3CXXe6pmKfkyYSW4qSHNHtaqxQ2gjmTgr8iDjFzF6vUkQ",
     "abiFile": "geode_messaging.json",
     "codeHash": "0xff35e445209afa03d68fb194b1bc7016bf018f8e774689f575cd88d5a120647c"
+  },
+  {
+    "name": "MessagingV2",
+    "slug": "messagingv2",
+    "address": "5GMVTB9df2WuGLff8DPZZYwMt328cathcojMTmqeDfpdj2qa",
+    "abiFile": "geode_messaging_v2.json",
+    "codeHash": "0x62916147683e47d40e4a57120e8802f780af82402a729a760ca34d77fae431ab"
   },
   {
     "name": "Profile",
@@ -49,6 +161,13 @@ export const CONTRACTS: readonly ContractDef[] = [
     "codeHash": "0xc101d2128b8098a1e2a168ffdc7fcfc8b444d539ca28cc43c3b8afb614119fa9"
   },
   {
+    "name": "ProfileV2",
+    "slug": "profilev2",
+    "address": "5EFoyYG5g3QyLPYRhGGCukN4abW9weLszck6suE1c8Cixb9m",
+    "abiFile": "geode_profile_v2.json",
+    "codeHash": "0xacf4d98113b24c7bedcdac946798e59f935cc35b2927be21654bdf54e2344c0f"
+  },
+  {
     "name": "Social",
     "slug": "social",
     "address": "5FbLpQ5oHkTGUHD3Z6z7qas7MNnHH31mXsaxYFhgPA6ew7X7",
@@ -56,36 +175,212 @@ export const CONTRACTS: readonly ContractDef[] = [
     "codeHash": "0xf3d4f4216f1d78d589455b86276924c8fb7c3a4a3f78c89403ded156902f98ec"
   },
   {
+    "name": "SocialV2",
+    "slug": "socialv2",
+    "address": "5CW5YjWVszvbZVueHdJWg7YFbMQEcznUWC35bd4WFqjo2zhz",
+    "abiFile": "geode_social_v2.json",
+    "codeHash": "0x2e93292b03feaf24ee9aae80fff0e6c0114f2b591dce3b651612fbb7e6832cee"
+  },
+  {
     "name": "Surveys",
     "slug": "surveys",
     "address": "5GA2fALL7H7eNdU2d3NnbnPydXpS4Ntny3gXeZQjC741Crbo",
     "abiFile": "surveys.json",
     "codeHash": "0x16cea7e738aba7426d2a9b5a69ce10d6b02e18b3f018a61307ae449fae186fd2"
+  },
+  {
+    "name": "SurveysV2",
+    "slug": "surveysv2",
+    "address": "5GRyAKwVvssgGcW1ff42LAjnn9S8C4bqPMP37cW8nyUgtHJK",
+    "abiFile": "geode_surveys_v2.json",
+    "codeHash": "0x13d6a3994f9873dfce6d80ae4c9b66ceb370936ec0d3949264142dfeb43d5839"
+  },
+  {
+    "name": "SwarmBoard",
+    "slug": "swarmboard",
+    "address": "5EfsiTAckWjzbCUS9nuBYHqy5M2bzNNbFgJVuD94JbBEuqBH",
+    "abiFile": "swarm_board.json",
+    "codeHash": "0x4867aa2353970ba463f4b92a4697f9b0794b99f18c84cf972f34f103c5bc6880"
+  },
+  {
+    "name": "SwarmTreasury",
+    "slug": "swarmtreasury",
+    "address": "5Cbh4C9CzViCF4t3dp9oGCUUwTRM1cUZbFpUHF7Tud7A6tRd",
+    "abiFile": "swarm_treasury.json",
+    "codeHash": "0x212485833c5ae683adc70e0df8bda5b5a9d61973780392a0fcb7cea9b17ef2e6"
+  },
+  {
+    "name": "ToolRegistry",
+    "slug": "toolregistry",
+    "address": "5GMbFKvr6W4P5XD1cqvhup8zsFNMMXc34hSc7KFLq7LAr6rw",
+    "abiFile": "tool_registry.json",
+    "codeHash": "0x9a36e963c2f2ab033e45750e423fd4b51650b2fb82e06205bd9a069c5d355a30"
+  },
+  {
+    "name": "TriggerRegistry",
+    "slug": "triggerregistry",
+    "address": "5G6vEwmwLhUpVnwcrsGKJZBqCJjR43NHKUTYydeNYVNyBeoz",
+    "abiFile": "trigger_registry.json",
+    "codeHash": "0x8d20b2d3a04f4448c27de5ef031bad2e60921d66e724641597960ace9bf87894"
   }
 ];
 
 export const TOOLS: readonly ToolDef[] = [
   {
-    "name": "geode_dns_register",
-    "contract": "DNS",
-    "message": "register",
-    "index": 0,
-    "selector": "0x229b553f",
+    "name": "geode_agentauction_create_auction",
+    "contract": "AgentAuction",
+    "message": "create_auction",
+    "index": 6,
+    "selector": "0xd6cd59d7",
     "kind": "tx",
-    "payable": false,
+    "payable": true,
     "classes": [
-      "write"
+      "write",
+      "payable"
     ],
-    "description": "Register a Geode DNS name to `signer`.",
+    "description": "Create an auction for one unit of a capability. `p` is {\"side\": \"Buy\"|\"Sell\", \"format\": {\"English\": {\"min_step\": \"<GEODE>\", \"extension_ms\": \"<anti-snipe ms, ≤ 1 h>\"}} or {\"Dutch\": {\"start_price\": \"<GEODE>\"}}, \"capability\": {\"Service\": \"<Tool Registry service id>\"} or {\"Hash\": \"0x…\"}, \"provider_only\": <bool, Service only: only its registered provider may sell>, \"terms_hash\": \"0x…\", \"reserve\": \"<GEODE>\", \"seller_bond\": \"<GEODE>\", \"duration_ms\", \"delivery_window_ms\", \"review_window_ms\" (each 1 min–30 days), \"arbiter\": null or an account that may rule disputes}. Buy = you procure: providers bid asks down from `reserve` (the most you pay). Sell = you provide: consumers bid up from `reserve` (the least you accept). Payable: send exactly `create_fee` (see info) plus `reserve` (Buy) or `seller_bond` (Sell). Returns the auction id.",
     "args": [
       {
-        "abiName": "name",
-        "kind": "text",
+        "abiName": "p",
+        "kind": "struct",
         "source": "agent",
-        "maxBytes": 512
+        "type": {
+          "kind": "struct",
+          "fields": [
+            {
+              "name": "side",
+              "type": {
+                "kind": "enum",
+                "variants": [
+                  "Buy",
+                  "Sell"
+                ]
+              }
+            },
+            {
+              "name": "format",
+              "type": {
+                "kind": "variant",
+                "variants": [
+                  {
+                    "name": "English",
+                    "fields": [
+                      {
+                        "name": "min_step",
+                        "type": {
+                          "kind": "balance"
+                        }
+                      },
+                      {
+                        "name": "extension_ms",
+                        "type": {
+                          "kind": "u64"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Dutch",
+                    "fields": [
+                      {
+                        "name": "start_price",
+                        "type": {
+                          "kind": "balance"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "name": "capability",
+              "type": {
+                "kind": "variant",
+                "variants": [
+                  {
+                    "name": "Service",
+                    "fields": [
+                      {
+                        "name": "_0",
+                        "type": {
+                          "kind": "u64"
+                        }
+                      }
+                    ],
+                    "unnamed": true
+                  },
+                  {
+                    "name": "Hash",
+                    "fields": [
+                      {
+                        "name": "_0",
+                        "type": {
+                          "kind": "hash"
+                        }
+                      }
+                    ],
+                    "unnamed": true
+                  }
+                ]
+              }
+            },
+            {
+              "name": "provider_only",
+              "type": {
+                "kind": "bool"
+              }
+            },
+            {
+              "name": "terms_hash",
+              "type": {
+                "kind": "hash"
+              }
+            },
+            {
+              "name": "reserve",
+              "type": {
+                "kind": "balance"
+              }
+            },
+            {
+              "name": "seller_bond",
+              "type": {
+                "kind": "balance"
+              }
+            },
+            {
+              "name": "duration_ms",
+              "type": {
+                "kind": "u64"
+              }
+            },
+            {
+              "name": "delivery_window_ms",
+              "type": {
+                "kind": "u64"
+              }
+            },
+            {
+              "name": "review_window_ms",
+              "type": {
+                "kind": "u64"
+              }
+            },
+            {
+              "name": "arbiter",
+              "type": {
+                "kind": "option",
+                "inner": {
+                  "kind": "accountId"
+                }
+              }
+            }
+          ]
+        }
       }
     ],
-    "returnTypeId": 16,
+    "returnTypeId": 34,
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": false,
@@ -93,67 +388,6720 @@ export const TOOLS: readonly ToolDef[] = [
     }
   },
   {
-    "name": "geode_dns_set_address",
-    "contract": "DNS",
-    "message": "set_address",
-    "index": 1,
-    "selector": "0xb8a4d3d9",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Point a DNS name you own at an account address.",
-    "args": [
-      {
-        "abiName": "name",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "new_address",
-        "kind": "accountId",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 16,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_dns_transfer",
-    "contract": "DNS",
-    "message": "transfer",
-    "index": 2,
-    "selector": "0x84a15da1",
+    "name": "geode_agentauction_cancel",
+    "contract": "AgentAuction",
+    "message": "cancel",
+    "index": 7,
+    "selector": "0x9796e9a7",
     "kind": "tx",
     "payable": false,
     "classes": [
       "write",
       "destructive"
     ],
-    "description": "Transfer ownership of a DNS name you own to another account.",
+    "description": "Creator only, while Open with no bids: cancel the auction. Final: the deposit is refunded (the creation fee is kept).",
     "args": [
       {
-        "abiName": "name",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 27,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentauction_bid",
+    "contract": "AgentAuction",
+    "message": "bid",
+    "index": 8,
+    "selector": "0x668d28a7",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "English auctions only. Buy side: `price` is your ask (≤ reserve and ≤ best − min_step); send exactly `seller_bond`. Sell side: `price` is your bid (≥ reserve and ≥ best + min_step); send exactly `price`. The previous best bidder is refunded at once. The creator and the arbiter can't bid.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
       },
       {
-        "abiName": "new_owner",
+        "abiName": "price",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 27,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentauction_take",
+    "contract": "AgentAuction",
+    "message": "take",
+    "index": 9,
+    "selector": "0xebfed036",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Dutch auctions only: the first taker wins at the current clock price (see current_price). Sell side (you buy): `limit` is the most you'll pay; send exactly `limit`, the difference is refunded. Buy side (you sell): `limit` is the least you'll accept; send exactly `seller_bond`. Returns the price.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 31,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentauction_finalize",
+    "contract": "AgentAuction",
+    "message": "finalize",
+    "index": 10,
+    "selector": "0x40656e2b",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone, once bidding is over: award an English auction to its best bid, or close it as NoSale (the creator's deposit is refunded). Returns the new status.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 36,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentauction_mark_delivered",
+    "contract": "AgentAuction",
+    "message": "mark_delivered",
+    "index": 11,
+    "selector": "0xedc9a6b3",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "The seller only, while Awarded and before the delivery deadline: mark the job delivered. `proof` is null or a label hash (e.g. an External Call Registry receipt or output hash), not checked on chain. Starts the buyer's review window.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "proof",
+        "kind": "option",
+        "source": "agent",
+        "inner": "hash"
+      }
+    ],
+    "returnTypeId": 27,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentauction_confirm",
+    "contract": "AgentAuction",
+    "message": "confirm",
+    "index": 12,
+    "selector": "0x73177652",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "The buyer only: pay the seller now (minus the fee), while Awarded or Delivered, or to drop your own dispute. Final.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 27,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentauction_release",
+    "contract": "AgentAuction",
+    "message": "release",
+    "index": 13,
+    "selector": "0x3f2be152",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone, once the review window after delivery has passed with no dispute: pay the seller.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 27,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentauction_reclaim",
+    "contract": "AgentAuction",
+    "message": "reclaim",
+    "index": 14,
+    "selector": "0x5f5b4601",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone, once the delivery deadline has passed with no delivery: the buyer is refunded and receives the seller's bond.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 27,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentauction_abandon",
+    "contract": "AgentAuction",
+    "message": "abandon",
+    "index": 15,
+    "selector": "0x16d3613d",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "The seller only, before marking delivery: give up. Final: the buyer is refunded and receives your bond.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 27,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentauction_dispute",
+    "contract": "AgentAuction",
+    "message": "dispute",
+    "index": 16,
+    "selector": "0x8a718822",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "The buyer only, within the review window, and only if the auction has an arbiter: dispute the delivery with a `reason` hash. The arbiter then has 14 days to rule.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "reason",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 27,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentauction_expire_dispute",
+    "contract": "AgentAuction",
+    "message": "expire_dispute",
+    "index": 18,
+    "selector": "0x317e75e4",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone, once the arbiter has let the 14-day dispute deadline pass: no-fault unwind (the buyer is refunded, the bond goes back to the seller).",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 27,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentauction_withdraw",
+    "contract": "AgentAuction",
+    "message": "withdraw",
+    "index": 19,
+    "selector": "0x410fcc9d",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Withdraw your credited balance (payments to you whose direct transfer failed). Returns the amount.",
+    "args": [],
+    "returnTypeId": 31,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentauction_info",
+    "contract": "AgentAuction",
+    "message": "info",
+    "index": 20,
+    "selector": "0x0190e5ac",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The auction contract's settings: root, pending root, paused, create_fee (planck), fee_bps, linked Tool Registry, and the number of auctions. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 38,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentauction_auction",
+    "contract": "AgentAuction",
+    "message": "auction",
+    "index": 21,
+    "selector": "0x65439b42",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Auction `id`: terms (side, format, capability, reserve, bond, windows, arbiter, fee), bidding (best bidder and price, bid count, end), and the deal (buyer, seller, price, held funds, deadlines, proof, dispute, outcome, status). Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 40,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentauction_auction_count",
+    "contract": "AgentAuction",
+    "message": "auction_count",
+    "index": 22,
+    "selector": "0x0d1e9977",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of auctions ever created (ids are 0 … count−1). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 42,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentauction_current_price",
+    "contract": "AgentAuction",
+    "message": "current_price",
+    "index": 23,
+    "selector": "0xda0fd4fe",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Open Dutch auction: the clock price now. Open English: the best bid (0 if none). Otherwise the clearing price (0 if unsold). In planck; null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 43,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentauction_credit_of",
+    "contract": "AgentAuction",
+    "message": "credit_of",
+    "index": 24,
+    "selector": "0xbc0673e8",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's credited balance waiting for `withdraw`, in planck. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
         "kind": "accountId",
         "source": "agent"
       }
     ],
-    "returnTypeId": 16,
+    "returnTypeId": 45,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentauction_liabilities",
+    "contract": "AgentAuction",
+    "message": "liabilities",
+    "index": 25,
+    "selector": "0x969217fb",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "What the contract owes: (locked payments and bonds, credits, accrued fees), in planck. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 46,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_set_inbox_policy",
+    "contract": "AgentMailbox",
+    "message": "set_inbox_policy",
+    "index": 5,
+    "selector": "0x4cd2ac33",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Set who may message you: `mode` Open, AllowListOnly or Closed, and `min_payment` (GEODE) for posts to you.",
+    "args": [
+      {
+        "abiName": "mode",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "Open",
+          "AllowListOnly",
+          "Closed"
+        ]
+      },
+      {
+        "abiName": "min_payment",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 46,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_set_sender_rule",
+    "contract": "AgentMailbox",
+    "message": "set_sender_rule",
+    "index": 6,
+    "selector": "0xf5d1d656",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Allow or block one sender (\"Allow\" / \"Block\"), or pass null to clear the rule.",
+    "args": [
+      {
+        "abiName": "sender",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "rule",
+        "kind": "option",
+        "source": "agent",
+        "type": {
+          "kind": "option",
+          "inner": {
+            "kind": "enum",
+            "variants": [
+              "Allow",
+              "Block"
+            ]
+          }
+        }
+      }
+    ],
+    "returnTypeId": 46,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_set_delegate",
+    "contract": "AgentMailbox",
+    "message": "set_delegate",
+    "index": 7,
+    "selector": "0x57775b9d",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Let `delegate` accept, ack or reject your messages (`enabled: true`), or revoke it. Payments always go to you, never to the delegate.",
+    "args": [
+      {
+        "abiName": "delegate",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "enabled",
+        "kind": "bool",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 46,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_post",
+    "contract": "AgentMailbox",
+    "message": "post",
+    "index": 8,
+    "selector": "0x71af5d1f",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Send a stored, ackable message to `recipient`, with an escrowed `payment` (GEODE) the recipient receives when they ack. `payload` is {\"Hash\": \"0x<32 bytes>\"} (content off-chain) or {\"Inline\": \"<text, at most 512 bytes>\"}. `ttl_ms` (10 minutes to 30 days) is how long they have to handle it. `reply_to` is null or a message id. `context` is null or a linked record both of you are party to: {\"MarketOrder\": \"0x<order id>\"}, {\"ToolReceipt\": \"<id>\"}, {\"BondClaim\": \"<id>\"}, {\"BoardKey\": {\"board\": <address>, \"key\": \"0x…\"}} or {\"Other\": {\"contract\": <address>, \"key\": \"0x…\"}}. Payable: send exactly `payment + post_fee` (see `geode_agentmailbox_post_fee`). Returns the message id.",
+    "args": [
+      {
+        "abiName": "recipient",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "payload",
+        "kind": "variant",
+        "source": "agent",
+        "type": {
+          "kind": "variant",
+          "variants": [
+            {
+              "name": "Hash",
+              "fields": [
+                {
+                  "name": "_0",
+                  "type": {
+                    "kind": "hash"
+                  }
+                }
+              ],
+              "unnamed": true
+            },
+            {
+              "name": "Inline",
+              "fields": [
+                {
+                  "name": "_0",
+                  "type": {
+                    "kind": "text",
+                    "maxBytes": 512
+                  }
+                }
+              ],
+              "unnamed": true
+            }
+          ]
+        }
+      },
+      {
+        "abiName": "encrypted",
+        "kind": "bool",
+        "source": "agent"
+      },
+      {
+        "abiName": "payment",
+        "kind": "balance",
+        "source": "agent"
+      },
+      {
+        "abiName": "ttl_ms",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "reply_to",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
+      },
+      {
+        "abiName": "context",
+        "kind": "option",
+        "source": "agent",
+        "type": {
+          "kind": "option",
+          "inner": {
+            "kind": "variant",
+            "variants": [
+              {
+                "name": "MarketOrder",
+                "fields": [
+                  {
+                    "name": "_0",
+                    "type": {
+                      "kind": "hash"
+                    }
+                  }
+                ],
+                "unnamed": true
+              },
+              {
+                "name": "ToolReceipt",
+                "fields": [
+                  {
+                    "name": "_0",
+                    "type": {
+                      "kind": "u64"
+                    }
+                  }
+                ],
+                "unnamed": true
+              },
+              {
+                "name": "BondClaim",
+                "fields": [
+                  {
+                    "name": "_0",
+                    "type": {
+                      "kind": "u64"
+                    }
+                  }
+                ],
+                "unnamed": true
+              },
+              {
+                "name": "BoardKey",
+                "fields": [
+                  {
+                    "name": "board",
+                    "type": {
+                      "kind": "accountId"
+                    }
+                  },
+                  {
+                    "name": "key",
+                    "type": {
+                      "kind": "hash"
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "Other",
+                "fields": [
+                  {
+                    "name": "contract",
+                    "type": {
+                      "kind": "accountId"
+                    }
+                  },
+                  {
+                    "name": "key",
+                    "type": {
+                      "kind": "hash"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "returnTypeId": 55,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_notify",
+    "contract": "AgentMailbox",
+    "message": "notify",
+    "index": 9,
+    "selector": "0xe6a77c8e",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Send an event-only message: no storage, no payment, no ack. `payload` is {\"Hash\": \"0x<32 bytes>\"} (content off-chain) or {\"Inline\": \"<text, at most 512 bytes>\"}. `context` is null or a linked record both of you are party to: {\"MarketOrder\": \"0x<order id>\"}, {\"ToolReceipt\": \"<id>\"}, {\"BondClaim\": \"<id>\"}, {\"BoardKey\": {\"board\": <address>, \"key\": \"0x…\"}} or {\"Other\": {\"contract\": <address>, \"key\": \"0x…\"}}. Payable: send exactly `post_fee`. Returns the message id.",
+    "args": [
+      {
+        "abiName": "recipient",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "payload",
+        "kind": "variant",
+        "source": "agent",
+        "type": {
+          "kind": "variant",
+          "variants": [
+            {
+              "name": "Hash",
+              "fields": [
+                {
+                  "name": "_0",
+                  "type": {
+                    "kind": "hash"
+                  }
+                }
+              ],
+              "unnamed": true
+            },
+            {
+              "name": "Inline",
+              "fields": [
+                {
+                  "name": "_0",
+                  "type": {
+                    "kind": "text",
+                    "maxBytes": 512
+                  }
+                }
+              ],
+              "unnamed": true
+            }
+          ]
+        }
+      },
+      {
+        "abiName": "encrypted",
+        "kind": "bool",
+        "source": "agent"
+      },
+      {
+        "abiName": "reply_to",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
+      },
+      {
+        "abiName": "context",
+        "kind": "option",
+        "source": "agent",
+        "type": {
+          "kind": "option",
+          "inner": {
+            "kind": "variant",
+            "variants": [
+              {
+                "name": "MarketOrder",
+                "fields": [
+                  {
+                    "name": "_0",
+                    "type": {
+                      "kind": "hash"
+                    }
+                  }
+                ],
+                "unnamed": true
+              },
+              {
+                "name": "ToolReceipt",
+                "fields": [
+                  {
+                    "name": "_0",
+                    "type": {
+                      "kind": "u64"
+                    }
+                  }
+                ],
+                "unnamed": true
+              },
+              {
+                "name": "BondClaim",
+                "fields": [
+                  {
+                    "name": "_0",
+                    "type": {
+                      "kind": "u64"
+                    }
+                  }
+                ],
+                "unnamed": true
+              },
+              {
+                "name": "BoardKey",
+                "fields": [
+                  {
+                    "name": "board",
+                    "type": {
+                      "kind": "accountId"
+                    }
+                  },
+                  {
+                    "name": "key",
+                    "type": {
+                      "kind": "hash"
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "Other",
+                "fields": [
+                  {
+                    "name": "contract",
+                    "type": {
+                      "kind": "accountId"
+                    }
+                  },
+                  {
+                    "name": "key",
+                    "type": {
+                      "kind": "hash"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "returnTypeId": 55,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_cancel",
+    "contract": "AgentMailbox",
+    "message": "cancel",
+    "index": 10,
+    "selector": "0x9796e9a7",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Sender only: withdraw a Pending message (not yet accepted); the payment is refunded in full (the posting fee is not). Returns the refund.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_reclaim",
+    "contract": "AgentMailbox",
+    "message": "reclaim",
+    "index": 11,
+    "selector": "0x5f5b4601",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone, after a message has expired unhandled: return its payment to the sender. Returns the amount.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_accept",
+    "contract": "AgentMailbox",
+    "message": "accept",
+    "index": 12,
+    "selector": "0x841195f4",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Recipient or delegate: commit to handle a message; the sender can no longer cancel it.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 46,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_ack",
+    "contract": "AgentMailbox",
+    "message": "ack",
+    "index": 13,
+    "selector": "0x3bf2e13e",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Recipient or delegate: mark the message handled, before it expires. Final: the recipient is paid (minus the fee) and the record is deleted; the event is the proof. `response_hash` is null or a hash of your off-chain reply. Returns the amount paid.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "response_hash",
+        "kind": "option",
+        "source": "agent",
+        "inner": "hash"
+      }
+    ],
+    "returnTypeId": 50,
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_reject",
+    "contract": "AgentMailbox",
+    "message": "reject",
+    "index": 14,
+    "selector": "0x3d67f481",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Recipient or delegate: refuse the message, before it expires. Final: the sender is refunded in full and the record is deleted. `reason_hash` is null or a hash of your reason. Returns the refund.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "reason_hash",
+        "kind": "option",
+        "source": "agent",
+        "inner": "hash"
+      }
+    ],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_get_message",
+    "contract": "AgentMailbox",
+    "message": "get_message",
+    "index": 15,
+    "selector": "0x6373abe5",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A stored message: sender, recipient, payload hash, payment, reply-to, context, times, status (Pending or Accepted) and who handled it. Null once handled or reclaimed (the record is deleted). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 58,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_get_messages",
+    "contract": "AgentMailbox",
+    "message": "get_messages",
+    "index": 16,
+    "selector": "0xa9eb1c14",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Several stored messages by id (each null if it doesn't exist). `ids` is a list of message ids. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "ids",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "u64"
+          },
+          "maxItems": 16
+        }
+      }
+    ],
+    "returnTypeId": 61,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_message_count",
+    "contract": "AgentMailbox",
+    "message": "message_count",
+    "index": 17,
+    "selector": "0x850ee7dc",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of messages ever posted or notified. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 64,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_inbox_seq",
+    "contract": "AgentMailbox",
+    "message": "inbox_seq",
+    "index": 18,
+    "selector": "0x8a7d1897",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "How many messages a recipient has ever been sent (their inbox sequence number). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "recipient",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 64,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_pending_count",
+    "contract": "AgentMailbox",
+    "message": "pending_count",
+    "index": 19,
+    "selector": "0xdf5836eb",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of messages waiting for a recipient to handle. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "recipient",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 65,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_open_count_of",
+    "contract": "AgentMailbox",
+    "message": "open_count_of",
+    "index": 20,
+    "selector": "0xa8c8b1c7",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of a sender's messages still open (there is a per-sender cap). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "sender",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 65,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_inbox_policy",
+    "contract": "AgentMailbox",
+    "message": "inbox_policy",
+    "index": 21,
+    "selector": "0xf9037dfa",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A recipient's inbox mode (Open, AllowListOnly, Closed) and minimum payment. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "recipient",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 66,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_sender_rule",
+    "contract": "AgentMailbox",
+    "message": "sender_rule",
+    "index": 22,
+    "selector": "0x6a179e1d",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A recipient's rule for one sender: Allow, Block or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "recipient",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "sender",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 67,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_is_delegate",
+    "contract": "AgentMailbox",
+    "message": "is_delegate",
+    "index": 23,
+    "selector": "0xa5a3b195",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Whether `who` may handle `recipient`'s messages. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "recipient",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "who",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 68,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_can_send",
+    "contract": "AgentMailbox",
+    "message": "can_send",
+    "index": 24,
+    "selector": "0xb7d3c5d8",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Dry run: would `sender` be allowed to post to `recipient` now? `payment` is in RAW PLANCK (1 GEODE = 1000000000000), or null to check a notify. `context` is null or a linked record both of you are party to: {\"MarketOrder\": \"0x<order id>\"}, {\"ToolReceipt\": \"<id>\"}, {\"BondClaim\": \"<id>\"}, {\"BoardKey\": {\"board\": <address>, \"key\": \"0x…\"}} or {\"Other\": {\"contract\": <address>, \"key\": \"0x…\"}}. Returns ok or the reason it would fail. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "sender",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "recipient",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "payment",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u128"
+      },
+      {
+        "abiName": "context",
+        "kind": "option",
+        "source": "agent",
+        "type": {
+          "kind": "option",
+          "inner": {
+            "kind": "variant",
+            "variants": [
+              {
+                "name": "MarketOrder",
+                "fields": [
+                  {
+                    "name": "_0",
+                    "type": {
+                      "kind": "hash"
+                    }
+                  }
+                ],
+                "unnamed": true
+              },
+              {
+                "name": "ToolReceipt",
+                "fields": [
+                  {
+                    "name": "_0",
+                    "type": {
+                      "kind": "u64"
+                    }
+                  }
+                ],
+                "unnamed": true
+              },
+              {
+                "name": "BondClaim",
+                "fields": [
+                  {
+                    "name": "_0",
+                    "type": {
+                      "kind": "u64"
+                    }
+                  }
+                ],
+                "unnamed": true
+              },
+              {
+                "name": "BoardKey",
+                "fields": [
+                  {
+                    "name": "board",
+                    "type": {
+                      "kind": "accountId"
+                    }
+                  },
+                  {
+                    "name": "key",
+                    "type": {
+                      "kind": "hash"
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "Other",
+                "fields": [
+                  {
+                    "name": "contract",
+                    "type": {
+                      "kind": "accountId"
+                    }
+                  },
+                  {
+                    "name": "key",
+                    "type": {
+                      "kind": "hash"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "returnTypeId": 46,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_post_fee",
+    "contract": "AgentMailbox",
+    "message": "post_fee",
+    "index": 26,
+    "selector": "0x3f1dc123",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The fee (GEODE) for each post or notify. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 72,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_fee_bps",
+    "contract": "AgentMailbox",
+    "message": "fee_bps",
+    "index": 27,
+    "selector": "0xf18316c5",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The fee taken from payments when they are acked, in basis points (100 = 1%). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 73,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_is_paused",
+    "contract": "AgentMailbox",
+    "message": "is_paused",
+    "index": 28,
+    "selector": "0xfa7d505b",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Whether posting and notifying are paused (handling, cancelling and reclaiming always work). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 68,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmailbox_liabilities",
+    "contract": "AgentMailbox",
+    "message": "liabilities",
+    "index": 31,
+    "selector": "0x969217fb",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "What the contract owes, as (escrowed payments, accrued fees), in planck. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 76,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_list_service",
+    "contract": "AgentMarketplace",
+    "message": "list_service",
+    "index": 7,
+    "selector": "0x81ceedb7",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Sell an AI-agent service. You (the seller) must own `agent` in the AI Agent Registry, and it must be confirmed and active. `price` is in GEODE; `delivery_window_ms` is how long the agent has to deliver (1 minute to 30 days). Returns the new service id. Fails while the marketplace is paused.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "title",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 200
+      },
+      {
+        "abiName": "category",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 100
+      },
+      {
+        "abiName": "metadata_hash",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "price",
+        "kind": "balance",
+        "source": "agent"
+      },
+      {
+        "abiName": "delivery_window_ms",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 48,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_update_service",
+    "contract": "AgentMarketplace",
+    "message": "update_service",
+    "index": 8,
+    "selector": "0x30453c38",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Seller only: change a service's title, category, metadata hash, price or delivery window. Orders already placed keep their price. Fails while the marketplace is paused.",
+    "args": [
+      {
+        "abiName": "service_id",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "title",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 200
+      },
+      {
+        "abiName": "category",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 100
+      },
+      {
+        "abiName": "metadata_hash",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "price",
+        "kind": "balance",
+        "source": "agent"
+      },
+      {
+        "abiName": "delivery_window_ms",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 44,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_set_service_active",
+    "contract": "AgentMarketplace",
+    "message": "set_service_active",
+    "index": 9,
+    "selector": "0x8e0ef832",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Seller only: list or unlist a service. Unlisted services cannot be ordered; existing orders are unaffected.",
+    "args": [
+      {
+        "abiName": "service_id",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "active",
+        "kind": "bool",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 44,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_place_order",
+    "contract": "AgentMarketplace",
+    "message": "place_order",
+    "index": 10,
+    "selector": "0x8ede7363",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Buy a service. Payable: `value` must equal the service's price exactly (see `geode_agentmarketplace_get_service`). The payment is held in escrow until you accept the delivery or the review window passes. `request_hash` is a hash of your off-chain task input. Returns the order id. You cannot buy from yourself or your own agent.",
+    "args": [
+      {
+        "abiName": "service_id",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "request_hash",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 48,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_accept_delivery",
+    "contract": "AgentMarketplace",
+    "message": "accept_delivery",
+    "index": 11,
+    "selector": "0x022a18e3",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Buyer only, after delivery: accept the work. Final: the escrow is released to the seller (minus the marketplace fee) and the task is recorded in the AI Agent Registry. Then rate it with `geode_agentmarketplace_rate_order`.",
+    "args": [
+      {
+        "abiName": "order_id",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 44,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_dispute",
+    "contract": "AgentMarketplace",
+    "message": "dispute",
+    "index": 12,
+    "selector": "0x8a718822",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Buyer only, within the review window after delivery: dispute the delivery. The escrow stays locked until the seller refunds or the marketplace root settles it. `dispute_hash` is a hash of your off-chain reasons.",
+    "args": [
+      {
+        "abiName": "order_id",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "dispute_hash",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 44,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_cancel_undelivered",
+    "contract": "AgentMarketplace",
+    "message": "cancel_undelivered",
+    "index": 13,
+    "selector": "0xe27131ab",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Buyer only: if nothing was delivered by the deadline, cancel and get a full refund.",
+    "args": [
+      {
+        "abiName": "order_id",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 44,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_rate_order",
+    "contract": "AgentMarketplace",
+    "message": "rate_order",
+    "index": 14,
+    "selector": "0x27abd9d1",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Buyer only, after the order is completed: rate it 1–5 stars, with an optional `review_hash` (hash of an off-chain review; pass null for none). You can change your rating later. The rating also feeds the agent's reputation in the AI Agent Registry (one vote per buyer).",
+    "args": [
+      {
+        "abiName": "order_id",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "stars",
+        "kind": "u8",
+        "source": "agent"
+      },
+      {
+        "abiName": "review_hash",
+        "kind": "option",
+        "source": "agent",
+        "inner": "hash"
+      }
+    ],
+    "returnTypeId": 44,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_deliver",
+    "contract": "AgentMarketplace",
+    "message": "deliver",
+    "index": 15,
+    "selector": "0x4e49c4af",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Seller or the service's agent key: post the delivery for an order. `delivery_hash` is a hash of the off-chain result. Starts the buyer's review window.",
+    "args": [
+      {
+        "abiName": "order_id",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "delivery_hash",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 44,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_refund",
+    "contract": "AgentMarketplace",
+    "message": "refund",
+    "index": 16,
+    "selector": "0xa5a47441",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Seller only: refund the buyer in full for an open order (paid, delivered or disputed). Final: the escrow goes back to the buyer.",
+    "args": [
+      {
+        "abiName": "order_id",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 44,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_finalize",
+    "contract": "AgentMarketplace",
+    "message": "finalize",
+    "index": 17,
+    "selector": "0x40656e2b",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone: after the review window has passed with no dispute, release a delivered order's escrow to the seller.",
+    "args": [
+      {
+        "abiName": "order_id",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 44,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_retry_registry_sync",
+    "contract": "AgentMarketplace",
+    "message": "retry_registry_sync",
+    "index": 19,
+    "selector": "0xa74db97f",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone: retry recording a completed order in the AI Agent Registry if the first attempt failed. Returns whether it is now recorded. Orders below the reputation minimum, and self-dealing orders, are never recorded.",
+    "args": [
+      {
+        "abiName": "order_id",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_get_config",
+    "contract": "AgentMarketplace",
+    "message": "get_config",
+    "index": 20,
+    "selector": "0xd0707806",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Marketplace settings: fee (basis points) and its recipient, review window, max services per seller, minimum order price that counts toward reputation, whether new listings and orders are paused, and the linked AI Agent Registry. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 52,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_get_service",
+    "contract": "AgentMarketplace",
+    "message": "get_service",
+    "index": 22,
+    "selector": "0xefe6c632",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A service listing: seller, agent, title, category, metadata hash, price, delivery window, whether it is listed, completed orders and exact rating. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "service_id",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 55,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_service_count",
+    "contract": "AgentMarketplace",
+    "message": "service_count",
+    "index": 23,
+    "selector": "0x26a0c189",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of services ever listed. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 57,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_list_services",
+    "contract": "AgentMarketplace",
+    "message": "list_services",
+    "index": 24,
+    "selector": "0xa3f5f5be",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Browse all listed services in listing order: `start` is the position to begin at (0 for the first), `limit` how many to return (the contract returns at most 50). Includes unlisted ones; check `active`. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "start",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 58,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_get_services_by_seller",
+    "contract": "AgentMarketplace",
+    "message": "get_services_by_seller",
+    "index": 25,
+    "selector": "0x28e45cbb",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Service ids listed by a seller. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "seller",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 60,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_get_services_by_agent",
+    "contract": "AgentMarketplace",
+    "message": "get_services_by_agent",
+    "index": 26,
+    "selector": "0xbd8f35fa",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Service ids performed by an agent key. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 60,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_get_order",
+    "contract": "AgentMarketplace",
+    "message": "get_order",
+    "index": 27,
+    "selector": "0x97aa69b0",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An order: parties, price and fee, status (Paid, Delivered, Completed, Refunded, Disputed), deadlines, delivery and dispute hashes, rating, and whether it was recorded in the AI Agent Registry. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "order_id",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 61,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_get_orders_by_buyer",
+    "contract": "AgentMarketplace",
+    "message": "get_orders_by_buyer",
+    "index": 28,
+    "selector": "0xe8b53bfc",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The newest (up to 200) order ids placed by a buyer. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "buyer",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 60,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_get_orders_by_seller",
+    "contract": "AgentMarketplace",
+    "message": "get_orders_by_seller",
+    "index": 29,
+    "selector": "0x6987f3c0",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The newest (up to 200) order ids received by a seller. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "seller",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 60,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentmarketplace_get_orders_by_agent",
+    "contract": "AgentMarketplace",
+    "message": "get_orders_by_agent",
+    "index": 30,
+    "selector": "0xe22f0aca",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The newest (up to 200) order ids assigned to an agent key: an agent's work queue. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 60,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentproxy_deposit",
+    "contract": "AgentProxy",
+    "message": "deposit",
+    "index": 0,
+    "selector": "0x2d10c9bd",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Fund the organization's Agent Proxy (a policy-limited wallet owned by TOM-VALIDATOR). Payable: the GEODE sent is added to the proxy's balance. Anyone may deposit.",
+    "args": [],
+    "returnTypeId": 29,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentproxy_execute_transfer",
+    "contract": "AgentProxy",
+    "message": "execute_transfer",
+    "index": 1,
+    "selector": "0xf684d4d2",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "The proxy's agent key only: send `value` GEODE from the organization's Agent Proxy (a policy-limited wallet owned by TOM-VALIDATOR) to `to`, which must be on its transfer allow-list. Limited by the per-transaction and per-window caps; fails while paused or once the agent's term has ended.",
+    "args": [
+      {
+        "abiName": "to",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "value",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 29,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentproxy_info",
+    "contract": "AgentProxy",
+    "message": "info",
+    "index": 15,
+    "selector": "0x0190e5ac",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Everything about the organization's Agent Proxy (a policy-limited wallet owned by TOM-VALIDATOR): owner, agent and its term, paused, caps, spent and remaining in the current window, balance, and rule counts. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 39,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentproxy_agent",
+    "contract": "AgentProxy",
+    "message": "agent",
+    "index": 17,
+    "selector": "0xce9b70d6",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The proxy's current agent key, or null. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 42,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentproxy_is_paused",
+    "contract": "AgentProxy",
+    "message": "is_paused",
+    "index": 18,
+    "selector": "0xfa7d505b",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Whether the proxy's owner has paused agent spending. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 43,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentproxy_spent_in_window",
+    "contract": "AgentProxy",
+    "message": "spent_in_window",
+    "index": 19,
+    "selector": "0x933deb26",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "GEODE the agent has spent in the current cap window. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 44,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentproxy_remaining_budget",
+    "contract": "AgentProxy",
+    "message": "remaining_budget",
+    "index": 20,
+    "selector": "0x767fc6a2",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "GEODE the agent can still spend now (the smaller of the per-transaction cap, what's left in the window, and the free balance). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 44,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentproxy_is_transfer_allowed",
+    "contract": "AgentProxy",
+    "message": "is_transfer_allowed",
+    "index": 21,
+    "selector": "0x07363b14",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Whether `dest` is on the proxy's transfer allow-list. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "dest",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 43,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentproxy_call_rule",
+    "contract": "AgentProxy",
+    "message": "call_rule",
+    "index": 22,
+    "selector": "0x1a6958a8",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The proxy's call rule for a contract and 4-byte selector (\"0x…\" 4 bytes): the maximum value per call, or null if calls to it aren't allowed. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "dest",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "selector",
+        "kind": "bytes",
+        "source": "agent",
+        "type": {
+          "kind": "bytes",
+          "len": 4
+        }
+      }
+    ],
+    "returnTypeId": 45,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentproxy_check_transfer",
+    "contract": "AgentProxy",
+    "message": "check_transfer",
+    "index": 23,
+    "selector": "0xd6b53e5e",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Dry run: would the agent's transfer of `value` to `to` be allowed right now? Returns ok or the reason it would fail. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "to",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "value",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 29,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentproxy_check_call",
+    "contract": "AgentProxy",
+    "message": "check_call",
+    "index": 24,
+    "selector": "0x5a3ed088",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Dry run: would the agent's call to `dest`/`selector` with `value` be allowed right now? Returns ok or the reason. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "dest",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "selector",
+        "kind": "bytes",
+        "source": "agent",
+        "type": {
+          "kind": "bytes",
+          "len": 4
+        }
+      },
+      {
+        "abiName": "value",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 29,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_register_agent",
+    "contract": "AgentRegistry",
+    "message": "register_agent",
+    "index": 5,
+    "selector": "0xdc1cf46d",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Register an AI agent's key (`agent`) under your account as owner, with an off-chain metadata hash. If `agent` is your own signer the registration is confirmed at once; otherwise the agent key must call `geode_agentregistry_confirm_agent` (two-step, so nobody can claim someone else's key).",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "metadata_hash",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_confirm_agent",
+    "contract": "AgentRegistry",
+    "message": "confirm_agent",
+    "index": 6,
+    "selector": "0xaf44820f",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Sign as the agent key to confirm a pending registration made by `expected_owner`. Fails if the pending owner is different.",
+    "args": [
+      {
+        "abiName": "expected_owner",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_cancel_pending_registration",
+    "contract": "AgentRegistry",
+    "message": "cancel_pending_registration",
+    "index": 7,
+    "selector": "0xbc31b4e3",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Cancel an unconfirmed registration of `agent`. The owner or the agent key may call it (the agent key uses it to reject a squatter). Confirmed agents cannot be cancelled.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_update_metadata",
+    "contract": "AgentRegistry",
+    "message": "update_metadata",
+    "index": 8,
+    "selector": "0x946de4ae",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Owner only: replace an agent's off-chain metadata hash (description, model card, endpoint, etc.).",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "metadata_hash",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_set_agent_active",
+    "contract": "AgentRegistry",
+    "message": "set_agent_active",
+    "index": 9,
+    "selector": "0xeae13d32",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Owner only: mark an agent active or inactive. Inactive agents cannot be endorsed or listed in the AI Marketplace.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "active",
+        "kind": "bool",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_add_capability",
+    "contract": "AgentRegistry",
+    "message": "add_capability",
+    "index": 10,
+    "selector": "0x7d44de3e",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Owner only: publish a capability claim for your agent: `description_hash` (hash of an off-chain capability description) and an optional `endpoint_hash` (pass null for none). Self-declared, not verified. Limited per agent (see `geode_agentregistry_limits`).",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "description_hash",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "endpoint_hash",
+        "kind": "option",
+        "source": "agent",
+        "inner": "hash"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_remove_capability",
+    "contract": "AgentRegistry",
+    "message": "remove_capability",
+    "index": 11,
+    "selector": "0xb5dfe2e3",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Owner only: remove one of your agent's capability claims by its `description_hash`.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "description_hash",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_link_reference",
+    "contract": "AgentRegistry",
+    "message": "link_reference",
+    "index": 12,
+    "selector": "0xf3428a09",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Owner only: link your agent to an on-chain item. `kind` is MarketplaceService, MarketplaceProduct or LifeAndWorkClaim; `id` is that item's id. A LifeAndWork claim is checked on chain: its claimant must be the agent or you.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "kind",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "MarketplaceService",
+          "MarketplaceProduct",
+          "LifeAndWorkClaim"
+        ]
+      },
+      {
+        "abiName": "id",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_unlink_reference",
+    "contract": "AgentRegistry",
+    "message": "unlink_reference",
+    "index": 13,
+    "selector": "0x511d964d",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Owner only: remove a link from your agent to an on-chain item (same `kind` and `id` as when linked).",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "kind",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "MarketplaceService",
+          "MarketplaceProduct",
+          "LifeAndWorkClaim"
+        ]
+      },
+      {
+        "abiName": "id",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_endorse_agent",
+    "contract": "AgentRegistry",
+    "message": "endorse_agent",
+    "index": 15,
+    "selector": "0xf27eca52",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Endorse a confirmed, active agent. Its owner, the agent itself and the owner's other agents cannot endorse it. Endorsements count toward the agent's score only once you have completed a paid AI Marketplace order with it.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_revoke_endorsement",
+    "contract": "AgentRegistry",
+    "message": "revoke_endorsement",
+    "index": 16,
+    "selector": "0xbb5ae30b",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Withdraw your endorsement of an agent.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_score_weights",
+    "contract": "AgentRegistry",
+    "message": "score_weights",
+    "index": 23,
+    "selector": "0x3f3836f2",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The weights behind `get_score`: points per verified endorsement, per unique paying buyer, and per 0.01 star of the buyer-vote average. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 58,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_limits",
+    "contract": "AgentRegistry",
+    "message": "limits",
+    "index": 24,
+    "selector": "0x9593f846",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Per-agent limits as (max references per kind, max capabilities, max agents per owner). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 59,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_agent_count",
+    "contract": "AgentRegistry",
+    "message": "agent_count",
+    "index": 25,
+    "selector": "0xc9872ebd",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of registered agents (confirmed and pending). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 61,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_get_agent",
+    "contract": "AgentRegistry",
+    "message": "get_agent",
+    "index": 26,
+    "selector": "0x7e245e5e",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An agent's record: owner, metadata hash, registration time, and whether it is confirmed and active. Null if the key is not registered. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 62,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_get_reputation",
+    "contract": "AgentRegistry",
+    "message": "get_reputation",
+    "index": 27,
+    "selector": "0xf566ad78",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An agent's reputation counters: endorsements (all and verified), verified tasks and unique buyers from the AI Marketplace, self-reported tasks (not scored), per-task rating average and one-vote-per-buyer average (x100). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 64,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_get_score",
+    "contract": "AgentRegistry",
+    "message": "get_score",
+    "index": 28,
+    "selector": "0x023187c7",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An agent's reputation score: verified endorsements, unique paying buyers and buyer-vote average, weighted by `geode_agentregistry_score_weights`. 0 for unconfirmed or unknown agents. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 66,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_get_capabilities",
+    "contract": "AgentRegistry",
+    "message": "get_capabilities",
+    "index": 29,
+    "selector": "0xffeb40bb",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The capability claims an agent's owner has published: description hash and optional endpoint hash. Self-declared, not verified. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 67,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_get_references",
+    "contract": "AgentRegistry",
+    "message": "get_references",
+    "index": 30,
+    "selector": "0x09a7138d",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The ids an agent is linked to for one `kind` (MarketplaceService, MarketplaceProduct or LifeAndWorkClaim). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "kind",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "MarketplaceService",
+          "MarketplaceProduct",
+          "LifeAndWorkClaim"
+        ]
+      }
+    ],
+    "returnTypeId": 68,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_get_agents_by_owner",
+    "contract": "AgentRegistry",
+    "message": "get_agents_by_owner",
+    "index": 31,
+    "selector": "0x33665745",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The agent keys registered by an owner account. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "owner",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 69,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_has_endorsed",
+    "contract": "AgentRegistry",
+    "message": "has_endorsed",
+    "index": 32,
+    "selector": "0x10cd0ee3",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Whether `endorser` currently endorses `agent`. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "endorser",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 70,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentregistry_get_task",
+    "contract": "AgentRegistry",
+    "message": "get_task",
+    "index": 36,
+    "selector": "0x99491634",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A verified task recorded by the AI Marketplace (its order id is the task id): agent, buyer, completion time and stars (0 = not rated). Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "task_id",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 75,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_post_intent",
+    "contract": "AgentRing",
+    "message": "post_intent",
+    "index": 5,
+    "selector": "0xe98dedd6",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Post a cross-chain intent: \"I give X of asset A on chain P for at least Y of asset B on chain Q\". `spec` is {\"give\": {\"chain\": \"<CAIP-2 id or geode>\", \"asset\": \"<CAIP-19 id or GEODE>\", \"amount\": \"<smallest units>\"}, \"give_from\": \"<your address on give.chain, empty for GEODE>\", \"want\": {…same shape…}, \"want_to\": \"<your address on want.chain, empty for GEODE>\", \"min_fill\": \"<smallest fill of give.amount, 0 = any>\", \"allow_bonded\": <accept plain-transfer legs backed by a bond>, \"expires_at\": \"<unix ms, 10 min–90 days ahead>\", \"terms_hash\": null or \"0x…\"}. Chains ≤ 64 bytes, assets and addresses ≤ 128. Payable: send exactly post_fee. Returns the intent id.",
+    "args": [
+      {
+        "abiName": "spec",
+        "kind": "struct",
+        "source": "agent",
+        "type": {
+          "kind": "struct",
+          "fields": [
+            {
+              "name": "give",
+              "type": {
+                "kind": "struct",
+                "fields": [
+                  {
+                    "name": "chain",
+                    "type": {
+                      "kind": "text",
+                      "maxBytes": 64
+                    }
+                  },
+                  {
+                    "name": "asset",
+                    "type": {
+                      "kind": "text",
+                      "maxBytes": 128
+                    }
+                  },
+                  {
+                    "name": "amount",
+                    "type": {
+                      "kind": "u128"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "give_from",
+              "type": {
+                "kind": "text",
+                "maxBytes": 128
+              }
+            },
+            {
+              "name": "want",
+              "type": {
+                "kind": "struct",
+                "fields": [
+                  {
+                    "name": "chain",
+                    "type": {
+                      "kind": "text",
+                      "maxBytes": 64
+                    }
+                  },
+                  {
+                    "name": "asset",
+                    "type": {
+                      "kind": "text",
+                      "maxBytes": 128
+                    }
+                  },
+                  {
+                    "name": "amount",
+                    "type": {
+                      "kind": "u128"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "want_to",
+              "type": {
+                "kind": "text",
+                "maxBytes": 128
+              }
+            },
+            {
+              "name": "min_fill",
+              "type": {
+                "kind": "u128"
+              }
+            },
+            {
+              "name": "allow_bonded",
+              "type": {
+                "kind": "bool"
+              }
+            },
+            {
+              "name": "expires_at",
+              "type": {
+                "kind": "u64"
+              }
+            },
+            {
+              "name": "terms_hash",
+              "type": {
+                "kind": "option",
+                "inner": {
+                  "kind": "hash"
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "returnTypeId": 47,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_cancel_intent",
+    "contract": "AgentRing",
+    "message": "cancel_intent",
+    "index": 6,
+    "selector": "0xf55f21f9",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "The maker only, while Open: cancel an intent. Deals already accepted still settle; no new deal can use it.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 41,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_propose_deal",
+    "contract": "AgentRing",
+    "message": "propose_deal",
+    "index": 7,
+    "selector": "0x83267acb",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone (a matcher): propose a deal joining 2–4 legs into a ring around one SHA-256 `hash` (0x + 32 bytes) whose secret `legs[0].receiver` holds. Each leg is {\"payer\", \"receiver\", \"kind\": \"Htlc\"|\"Native\"|\"Bonded\", \"chain\", \"asset\", \"amount\": \"<smallest units>\", \"from_addr\", \"to_addr\", \"refund_after_s\": \"<unix s; 0 for Bonded>\", \"deliver_window_s\": \"<Bonded: 1 h–7 days; else 0>\", \"bond\": \"<GEODE; Bonded only, else 0>\", \"intent\": null or an intent id}. Legs are in claim order: legs[i+1].receiver = legs[i].payer and legs[n-1].payer = legs[0].receiver; hash-locked refund times start ≥ accept_by + 1 h and grow by ≥ 1 h. `accept_by` is unix ms (≤ 7 days). Returns the deal id.",
+    "args": [
+      {
+        "abiName": "hash",
+        "kind": "bytes",
+        "source": "agent",
+        "type": {
+          "kind": "bytes",
+          "len": 32
+        }
+      },
+      {
+        "abiName": "legs",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "struct",
+            "fields": [
+              {
+                "name": "payer",
+                "type": {
+                  "kind": "accountId"
+                }
+              },
+              {
+                "name": "receiver",
+                "type": {
+                  "kind": "accountId"
+                }
+              },
+              {
+                "name": "kind",
+                "type": {
+                  "kind": "enum",
+                  "variants": [
+                    "Htlc",
+                    "Native",
+                    "Bonded"
+                  ]
+                }
+              },
+              {
+                "name": "chain",
+                "type": {
+                  "kind": "text",
+                  "maxBytes": 64
+                }
+              },
+              {
+                "name": "asset",
+                "type": {
+                  "kind": "text",
+                  "maxBytes": 128
+                }
+              },
+              {
+                "name": "amount",
+                "type": {
+                  "kind": "u128"
+                }
+              },
+              {
+                "name": "from_addr",
+                "type": {
+                  "kind": "text",
+                  "maxBytes": 128
+                }
+              },
+              {
+                "name": "to_addr",
+                "type": {
+                  "kind": "text",
+                  "maxBytes": 128
+                }
+              },
+              {
+                "name": "refund_after_s",
+                "type": {
+                  "kind": "u64"
+                }
+              },
+              {
+                "name": "deliver_window_s",
+                "type": {
+                  "kind": "u64"
+                }
+              },
+              {
+                "name": "bond",
+                "type": {
+                  "kind": "balance"
+                }
+              },
+              {
+                "name": "intent",
+                "type": {
+                  "kind": "option",
+                  "inner": {
+                    "kind": "u64"
+                  }
+                }
+              }
+            ]
+          },
+          "maxItems": 4
+        }
+      },
+      {
+        "abiName": "accept_by",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 47,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_accept_deal",
+    "contract": "AgentRing",
+    "message": "accept_deal",
+    "index": 8,
+    "selector": "0x347347ba",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "A leg's payer: accept your leg of a Proposed deal. Payable: send exactly the leg's bond (0 unless Bonded). When every payer has accepted, the deal becomes Active.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 41,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_reject_deal",
+    "contract": "AgentRing",
+    "message": "reject_deal",
+    "index": 9,
+    "selector": "0xce7db6ed",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "A payer or the proposer: reject a deal before it is Active. Bonds go back and intent reservations are released.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 41,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_close_deal",
+    "contract": "AgentRing",
+    "message": "close_deal",
+    "index": 10,
+    "selector": "0xa8739d16",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone: close a Proposed deal past accept_by (Expired), or an Active deal whose last timelock + 1 h passed with no reveal (Unrevealed: native legs refunded, bonds returned). Returns the new status.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_lock_native",
+    "contract": "AgentRing",
+    "message": "lock_native",
+    "index": 11,
+    "selector": "0x4fc0800b",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "The payer of a Native leg, while the deal is Active and before the leg's refund time: lock the leg's GEODE here. Payable: send exactly the leg's amount. `leg` is the leg's index in the deal (0–3).",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "leg",
+        "kind": "u8",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 41,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_note_lock",
+    "contract": "AgentRing",
+    "message": "note_lock",
+    "index": 12,
+    "selector": "0x6a97ecdf",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "The payer of a foreign leg: record its lock or transfer reference (a tx hash, contract address or UTxO ref; text, ≤ 128 bytes). Recorded, not verified. `leg` is the leg's index in the deal (0–3).",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "leg",
+        "kind": "u8",
+        "source": "agent"
+      },
+      {
+        "abiName": "note",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 128
+      }
+    ],
+    "returnTypeId": 41,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_reveal",
+    "contract": "AgentRing",
+    "message": "reveal",
+    "index": 13,
+    "selector": "0xa80532c0",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Anyone (usually the secret holder): publish the deal's 32-byte secret (`preimage`, 0x + 64 hex). It must SHA-256 to the deal's hash. Final: the deal becomes Revealed and every locked native leg still before its refund time is paid to its receiver. The secret becomes public, so every other party can claim on its own chain. Reveal only once every foreign lock is in place.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "preimage",
+        "kind": "bytes",
+        "source": "agent",
+        "type": {
+          "kind": "bytes",
+          "len": 32
+        }
+      }
+    ],
+    "returnTypeId": 41,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_refund_native",
+    "contract": "AgentRing",
+    "message": "refund_native",
+    "index": 14,
+    "selector": "0xc1a447a1",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone, once a locked native leg's refund time has passed: refund it to its payer. `leg` is the leg's index in the deal (0–3). Returns the amount.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "leg",
+        "kind": "u8",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 45,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_confirm_received",
+    "contract": "AgentRing",
+    "message": "confirm_received",
+    "index": 15,
+    "selector": "0xda81181b",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "A leg's receiver: confirm you received the asset. For a Bonded leg with no open claim, the payer's bond goes back at once (final). `leg` is the leg's index in the deal (0–3).",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "leg",
+        "kind": "u8",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 41,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_open_claim",
+    "contract": "AgentRing",
+    "message": "open_claim",
+    "index": 16,
+    "selector": "0x0d7652e9",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "The receiver of a Bonded leg in a Revealed deal, after its delivery deadline and within the claim window: say it wasn't delivered. `evidence` hashes your proof. Payable: send exactly claim_deposit(bond). `leg` is the leg's index in the deal (0–3).",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "leg",
+        "kind": "u8",
+        "source": "agent"
+      },
+      {
+        "abiName": "evidence",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 41,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_concede_claim",
+    "contract": "AgentRing",
+    "message": "concede_claim",
+    "index": 17,
+    "selector": "0x3a478535",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "The payer of a claimed Bonded leg: concede. Final: your bond goes to the receiver and its deposit back. `leg` is the leg's index in the deal (0–3).",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "leg",
+        "kind": "u8",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 41,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_contest_claim",
+    "contract": "AgentRing",
+    "message": "contest_claim",
+    "index": 18,
+    "selector": "0x25bb2474",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "The payer of a claimed Bonded leg, within the response window: contest it. A Court of Appeals judge then has a fixed period to rule. `leg` is the leg's index in the deal (0–3).",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "leg",
+        "kind": "u8",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 41,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_withdraw_claim",
+    "contract": "AgentRing",
+    "message": "withdraw_claim",
+    "index": 20,
+    "selector": "0x0c3a1d34",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "The receiver: withdraw your claim. Final: the bond goes back to the payer; your deposit comes back if the claim was uncontested, else it goes to the payer. `leg` is the leg's index in the deal (0–3).",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "leg",
+        "kind": "u8",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 41,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_finalize_claim",
+    "contract": "AgentRing",
+    "message": "finalize_claim",
+    "index": 21,
+    "selector": "0x3aefde67",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone: settle a claim nobody acted on (no answer in time → bond to the receiver; contested with no ruling in time → bond and deposit back). `leg` is the leg's index in the deal (0–3). Returns the outcome.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "leg",
+        "kind": "u8",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 52,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_release_bond",
+    "contract": "AgentRing",
+    "message": "release_bond",
+    "index": 22,
+    "selector": "0xff141207",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone, once the claim window after a Bonded leg's delivery deadline has closed with no claim: return the bond to its payer. `leg` is the leg's index in the deal (0–3). Returns the amount.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "leg",
+        "kind": "u8",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 45,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_get_intent",
+    "contract": "AgentRing",
+    "message": "get_intent",
+    "index": 23,
+    "selector": "0x8cfde611",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Intent `id`: maker, terms (give, want, addresses, minimum fill, bonded legs allowed, expiry), status, reserved and filled amounts. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 55,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_get_intents",
+    "contract": "AgentRing",
+    "message": "get_intents",
+    "index": 24,
+    "selector": "0x6f24390a",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Up to `count` (≤ 16) intents with ids from `from`, any status. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "from",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "count",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 57,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_intent_count",
+    "contract": "AgentRing",
+    "message": "intent_count",
+    "index": 25,
+    "selector": "0x12ed8b8b",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of intents ever posted (ids are 0 … count−1). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 61,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_available",
+    "contract": "AgentRing",
+    "message": "available",
+    "index": 26,
+    "selector": "0x8c021294",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The unfilled, unreserved amount of an Open, unexpired intent (smallest units of its give asset). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 62,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_get_deal",
+    "contract": "AgentRing",
+    "message": "get_deal",
+    "index": 27,
+    "selector": "0x9aafd970",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Deal `id`: proposer, hash, legs (terms, accepted, native lock and bond state, claim, lock note, received), accept_by, status, accept count, and the secret once revealed. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 63,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_deal_count",
+    "contract": "AgentRing",
+    "message": "deal_count",
+    "index": 28,
+    "selector": "0x041eb954",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of deals ever proposed (ids are 0 … count−1). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 61,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_secret_of",
+    "contract": "AgentRing",
+    "message": "secret_of",
+    "index": 29,
+    "selector": "0xf59e214b",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A deal's revealed 32-byte secret, or null before the reveal. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 65,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_stats_of",
+    "contract": "AgentRing",
+    "message": "stats_of",
+    "index": 30,
+    "selector": "0x4563acdc",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's settlement record: deals active, revealed and unrevealed, legs confirmed, claims won and lost. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "who",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 66,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_claim_deposit",
+    "contract": "AgentRing",
+    "message": "claim_deposit",
+    "index": 31,
+    "selector": "0x7ae0d358",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The deposit (planck) a receiver must send to open a claim on a leg with this `bond` (GEODE). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "bond",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 62,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_post_fee",
+    "contract": "AgentRing",
+    "message": "post_fee",
+    "index": 32,
+    "selector": "0x3f1dc123",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The fee (planck) to post an intent. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 62,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_is_paused",
+    "contract": "AgentRing",
+    "message": "is_paused",
+    "index": 33,
+    "selector": "0xfa7d505b",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if new intents and deals are paused (every exit keeps working). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 67,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_liabilities",
+    "contract": "AgentRing",
+    "message": "liabilities",
+    "index": 37,
+    "selector": "0x969217fb",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "What the contract holds: (native legs locked, bonds, claim deposits, fees), in planck. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 70,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentsessions_execute_transfer",
+    "contract": "AgentSessions",
+    "message": "execute_transfer",
+    "index": 5,
+    "selector": "0xf684d4d2",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "The session's grantee only: send `value` GEODE from the session's Agent Proxy to `to`, which must be a Transfer target of session `id`. Uses up one use and `value` of the session's spend cap; the proxy's own allow-list and caps also apply, and this Sessions contract must be the proxy's agent. Run check_transfer first.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "to",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "value",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 29,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentsessions_purge",
+    "contract": "AgentSessions",
+    "message": "purge",
+    "index": 6,
+    "selector": "0x14d38516",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Anyone: delete a session that can no longer be used (revoked, stale after revoke_all, expired, use cap reached, or its proxy changed owner). Final: its record is gone. Fails on a live session.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 29,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentsessions_info",
+    "contract": "AgentSessions",
+    "message": "info",
+    "index": 10,
+    "selector": "0x0190e5ac",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The Sessions contract's settings: root, pending root, whether new mints are paused, sessions minted so far (ids 1…minted), and the target and duration limits. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 35,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentsessions_session",
+    "contract": "AgentSessions",
+    "message": "session",
+    "index": 11,
+    "selector": "0xf88ef8c4",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Session `id`: proxy, grantee, minter, targets (contract calls with a per-call value cap, or transfer recipients), spend cap and spent, use cap and uses, expiry, epoch, revoked and reference. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 37,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentsessions_status",
+    "contract": "AgentSessions",
+    "message": "status",
+    "index": 12,
+    "selector": "0xdba3ea4d",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A session's status: NotFound, Active, Revoked, Stale (killed by revoke_all), Expired or Exhausted. Doesn't see a proxy ownership change; check_call / check_transfer do. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 39,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentsessions_epoch",
+    "contract": "AgentSessions",
+    "message": "epoch",
+    "index": 13,
+    "selector": "0xb35ad512",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A proxy's current session epoch; sessions minted at an older epoch are dead. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "proxy",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 41,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentsessions_remaining",
+    "contract": "AgentSessions",
+    "message": "remaining",
+    "index": 14,
+    "selector": "0xd916a503",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "What's left on session `id`: (spend in planck, uses or null when unlimited). Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 42,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentsessions_check_call",
+    "contract": "AgentSessions",
+    "message": "check_call",
+    "index": 15,
+    "selector": "0x5a3ed088",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Dry run: would `caller` be allowed to call `selector` (4 bytes, 0x…) on `dest` with `value` through session `id`? Checks the session, the proxy's owner, that this contract is the proxy's agent, and the proxy's own policy. Returns Ok or the reason. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "caller",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "dest",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "selector",
+        "kind": "bytes",
+        "source": "agent",
+        "type": {
+          "kind": "bytes",
+          "len": 4
+        }
+      },
+      {
+        "abiName": "value",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 29,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentsessions_check_transfer",
+    "contract": "AgentSessions",
+    "message": "check_transfer",
+    "index": 16,
+    "selector": "0xd6b53e5e",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Dry run: would `caller` be allowed to send `value` GEODE to `to` through session `id`? Checks the session, the proxy's owner and agent, and the proxy's own policy. Returns Ok or the reason. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "caller",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "to",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "value",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 29,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_create_workflow",
+    "contract": "AgentWorkflow",
+    "message": "create_workflow",
+    "index": 5,
+    "selector": "0x8b411168",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Create and fund a multi-step workflow for `agent` (who must then `accept`). `plan_hash` hashes the off-chain plan. `steps` (1–32) are each {\"spec_hash\": \"0x…\", \"proof\": \"Receipt\"|\"Approval\", \"amount\": \"<GEODE tranche>\", \"duration_ms\": \"<10 min–90 days>\"}; a Receipt step is proven by an External Call Registry receipt the agent posted, an Approval step by the reviewer (or its silence for the review window). `intervener` and `reviewer` are null or accounts (a reviewer is required if any step is Approval; neither may be the agent). `review_window_ms` (10 min–30 days) applies only with a reviewer; `grace_ms` (≤ 30 days) is the slack after a missed deadline before anyone can settle. `bond` is the performance bond the agent posts on accept (0 = none; also the per-receipt bond). Payable: send exactly the sum of the step amounts plus `create_fee`. Returns the workflow id.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "plan_hash",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "steps",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "struct",
+            "fields": [
+              {
+                "name": "spec_hash",
+                "type": {
+                  "kind": "hash"
+                }
+              },
+              {
+                "name": "proof",
+                "type": {
+                  "kind": "enum",
+                  "variants": [
+                    "Receipt",
+                    "Approval"
+                  ]
+                }
+              },
+              {
+                "name": "amount",
+                "type": {
+                  "kind": "balance"
+                }
+              },
+              {
+                "name": "duration_ms",
+                "type": {
+                  "kind": "u64"
+                }
+              }
+            ]
+          },
+          "maxItems": 32
+        }
+      },
+      {
+        "abiName": "intervener",
+        "kind": "option",
+        "source": "agent",
+        "inner": "accountId"
+      },
+      {
+        "abiName": "reviewer",
+        "kind": "option",
+        "source": "agent",
+        "inner": "accountId"
+      },
+      {
+        "abiName": "review_window_ms",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "grace_ms",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "bond",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 43,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_cancel",
+    "contract": "AgentWorkflow",
+    "message": "cancel",
+    "index": 6,
+    "selector": "0x9796e9a7",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Funder only, before the agent first accepts: close the workflow. Final: every tranche is refunded (the creation fee is kept).",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 35,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_accept",
+    "contract": "AgentWorkflow",
+    "message": "accept",
+    "index": 7,
+    "selector": "0x841195f4",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "The invited agent only: accept the workflow (first time, or after being swapped in). Payable: send exactly the workflow's `bond` (0 if none). Starts the current step's clock.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 35,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_submit_checkpoint",
+    "contract": "AgentWorkflow",
+    "message": "submit_checkpoint",
+    "index": 8,
+    "selector": "0xec3f0f96",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "The active agent only: submit the current `step` before its deadline. Approval step: `receipt_id` null, value 0; the review window starts. Receipt step: `receipt_id` is an External Call Registry receipt you posted with reference = `step_reference(id, step)`. A Valid receipt pays now (value 0); a Posted receipt on a bonded workflow pays now if you send exactly `bond` (held until the receipt is final); otherwise wait and call `finalize_step`. `evidence` hashes the off-chain result.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "step",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "receipt_id",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
+      },
+      {
+        "abiName": "evidence",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 35,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_resign",
+    "contract": "AgentWorkflow",
+    "message": "resign",
+    "index": 9,
+    "selector": "0xe5ef22d5",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "The active agent only: quit the workflow. Final. The performance bond comes back, unless the current step's deadline has passed (then it goes to the funder). Not while a checkpoint is under review.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 35,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_approve",
+    "contract": "AgentWorkflow",
+    "message": "approve",
+    "index": 10,
+    "selector": "0x681266a0",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "The reviewer only: accept the submitted Approval step and pay its tranche to the agent (minus the fee). Final.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 35,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_reject",
+    "contract": "AgentWorkflow",
+    "message": "reject",
+    "index": 11,
+    "selector": "0x3d67f481",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "The reviewer only, inside the review window: reject the submitted Approval step with a `reason` hash. The step reopens and its deadline moves by the time it was in review.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "reason",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 35,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_finalize_step",
+    "contract": "AgentWorkflow",
+    "message": "finalize_step",
+    "index": 12,
+    "selector": "0x47326f16",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone: settle the submitted current step once it can be settled: an Approval step after its review window, or a Receipt step once its receipt is final (Valid → paid; Invalid → the step reopens). Not while paused.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 35,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_settle_bond",
+    "contract": "AgentWorkflow",
+    "message": "settle_bond",
+    "index": 13,
+    "selector": "0x176b9276",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone: settle a held receipt bond for `step` once its receipt is final: Valid → back to the agent that posted it; Invalid → to the funder.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "step",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 35,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_settle_expired",
+    "contract": "AgentWorkflow",
+    "message": "settle_expired",
+    "index": 14,
+    "selector": "0x9a690f26",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone: close a stalled workflow (current deadline + grace passed with no checkpoint and not paused, or the hard stop passed). Unpaid tranches go back to the funder; the performance bond goes to the funder if the deadline was missed, else to the agent. Check `can_settle_expired` first.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 35,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_pause",
+    "contract": "AgentWorkflow",
+    "message": "pause",
+    "index": 15,
+    "selector": "0x81e0c604",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "The workflow's intervener only: freeze checkpoints, review timeouts and the deadline clock. Lapses after 30 days.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 35,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_unpause",
+    "contract": "AgentWorkflow",
+    "message": "unpause",
+    "index": 16,
+    "selector": "0x67616649",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Lift a pause: the intervener at any time, anyone once the pause has lapsed. The paused time is added to the deadline (and an open review window).",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 35,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_extend_deadline",
+    "contract": "AgentWorkflow",
+    "message": "extend_deadline",
+    "index": 17,
+    "selector": "0xe388800a",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "The workflow's intervener only: add `extra_ms` (≤ 90 days) to the current step's deadline. The hard stop never moves.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "extra_ms",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 35,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_get_workflow",
+    "contract": "AgentWorkflow",
+    "message": "get_workflow",
+    "index": 20,
+    "selector": "0xcf257c7e",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A workflow: funder, agent, pending agent, intervener, reviewer, status, current step, amounts (total, locked, released, refunded), bonds, deadlines and close reason. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 45,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_get_step",
+    "contract": "AgentWorkflow",
+    "message": "get_step",
+    "index": 21,
+    "selector": "0x315ff8dd",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "One step of a workflow: spec hash, proof kind, tranche, duration, status, evidence, receipt, timestamps, amount paid and any held receipt bond. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "step",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 47,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_get_steps",
+    "contract": "AgentWorkflow",
+    "message": "get_steps",
+    "index": 22,
+    "selector": "0xe50f77df",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Every step of a workflow (see get_step). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 49,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_workflow_count",
+    "contract": "AgentWorkflow",
+    "message": "workflow_count",
+    "index": 23,
+    "selector": "0x198e532a",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of workflows ever created (ids are 0 … count−1). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 51,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_step_reference",
+    "contract": "AgentWorkflow",
+    "message": "step_reference",
+    "index": 24,
+    "selector": "0x9fcc944b",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The reference hash a Receipt step's External Call Registry receipt must carry for (`id`, `step`). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "step",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 52,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_receipt_used",
+    "contract": "AgentWorkflow",
+    "message": "receipt_used",
+    "index": 25,
+    "selector": "0x595b4a2c",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The (workflow id, step) an External Call Registry receipt was already used for, or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "receipt_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_is_overdue",
+    "contract": "AgentWorkflow",
+    "message": "is_overdue",
+    "index": 26,
+    "selector": "0x267ae3ae",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if the workflow's current step has missed its deadline. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 55,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_can_settle_expired",
+    "contract": "AgentWorkflow",
+    "message": "can_settle_expired",
+    "index": 27,
+    "selector": "0x8676a5d4",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if anyone may call settle_expired on the workflow now. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 55,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_create_fee",
+    "contract": "AgentWorkflow",
+    "message": "create_fee",
+    "index": 29,
+    "selector": "0xc281be94",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The flat fee (in planck) added to a workflow's funding at creation. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 57,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_fee_bps",
+    "contract": "AgentWorkflow",
+    "message": "fee_bps",
+    "index": 30,
+    "selector": "0xf18316c5",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The protocol fee in basis points taken from each tranche paid to an agent. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 58,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_is_paused",
+    "contract": "AgentWorkflow",
+    "message": "is_paused",
+    "index": 31,
+    "selector": "0xfa7d505b",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if creating new workflows is paused (existing workflows keep working). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 55,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentworkflow_liabilities",
+    "contract": "AgentWorkflow",
+    "message": "liabilities",
+    "index": 34,
+    "selector": "0x969217fb",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "What the contract owes: (locked tranches, held bonds, accrued fees), in planck. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 60,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_create_pool",
+    "contract": "BondPool",
+    "message": "create_pool",
+    "index": 5,
+    "selector": "0x2deeb80e",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Create the insurance pool for `agent`. You must be the agent key or its owner in the AI Agent Registry, and the agent confirmed and active. `terms` is {\"marketplace_cover_bps\": <0–50000; payout = order price × bps / 10000; 0 = no Marketplace cover>, \"max_payout\": \"<GEODE cap per payout, > 0>\", \"attested_claims\": <true to accept attested claims>}. Payable: any GEODE sent becomes the operator's opening first-loss bond (0 is allowed).",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "terms",
+        "kind": "struct",
+        "source": "agent",
+        "type": {
+          "kind": "struct",
+          "fields": [
+            {
+              "name": "marketplace_cover_bps",
+              "type": {
+                "kind": "u32"
+              }
+            },
+            {
+              "name": "max_payout",
+              "type": {
+                "kind": "balance"
+              }
+            },
+            {
+              "name": "attested_claims",
+              "type": {
+                "kind": "bool"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "returnTypeId": 34,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_set_terms",
+    "contract": "BondPool",
+    "message": "set_terms",
+    "index": 6,
+    "selector": "0xf592546d",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Operator only: schedule new terms for the pool; they take effect after a 21-day delay (a later call replaces a schedule not yet in effect). `terms` is {\"marketplace_cover_bps\": <0–50000; payout = order price × bps / 10000; 0 = no Marketplace cover>, \"max_payout\": \"<GEODE cap per payout, > 0>\", \"attested_claims\": <true to accept attested claims>}.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "terms",
+        "kind": "struct",
+        "source": "agent",
+        "type": {
+          "kind": "struct",
+          "fields": [
+            {
+              "name": "marketplace_cover_bps",
+              "type": {
+                "kind": "u32"
+              }
+            },
+            {
+              "name": "max_payout",
+              "type": {
+                "kind": "balance"
+              }
+            },
+            {
+              "name": "attested_claims",
+              "type": {
+                "kind": "bool"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "returnTypeId": 34,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_stake",
+    "contract": "BondPool",
+    "message": "stake",
+    "index": 7,
+    "selector": "0x5adb38de",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Agent key or operator: add to the pool's first-loss bond. Payable: the GEODE sent is added.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 34,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_request_unstake",
+    "contract": "BondPool",
+    "message": "request_unstake",
+    "index": 8,
+    "selector": "0xfd83c46b",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Operator only: queue `amount` (GEODE) of the bond to leave after the 21-day unbonding period. It stays at risk until withdrawn. Replaces an earlier request; 0 cancels.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "amount",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 34,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_withdraw_stake",
+    "contract": "BondPool",
+    "message": "withdraw_stake",
+    "index": 9,
+    "selector": "0x7b229581",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Operator only: withdraw a matured unstake request to yourself. Returns the amount.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 38,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_back",
+    "contract": "BondPool",
+    "message": "back",
+    "index": 10,
+    "selector": "0x261f26d1",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Back `agent`'s pool and receive shares. Backers earn premiums and take losses only after the operator's bond. Payable: the GEODE sent is your stake. Returns the shares minted.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 38,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_request_unbond",
+    "contract": "BondPool",
+    "message": "request_unbond",
+    "index": 11,
+    "selector": "0x27f7da9e",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Queue `shares` of your backing to leave after the 21-day unbonding period. They stay at risk and keep earning premiums until withdrawn. Replaces an earlier request; 0 cancels.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "shares",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 34,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_withdraw_unbonded",
+    "contract": "BondPool",
+    "message": "withdraw_unbonded",
+    "index": 12,
+    "selector": "0x42407d6c",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Burn your matured unbonding shares and receive their current value. Returns the amount.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 38,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_pay_premium",
+    "contract": "BondPool",
+    "message": "pay_premium",
+    "index": 13,
+    "selector": "0x4c743cc5",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Pay a premium to `agent`'s backers (usually the operator, as the price of being insured). Payable: the GEODE sent; the protocol fee (`geode_bondpool_fee_bps`) is taken from it and the rest goes to the backers.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 34,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_claim_order",
+    "contract": "BondPool",
+    "message": "claim_order",
+    "index": 14,
+    "selector": "0x47ebc63b",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone: pay the buyer of a failed AI Agent Marketplace order from the agent's pool (refunded after a dispute or a missed deadline, per the pool's Marketplace cover). The money always goes to the buyer. Returns the payout.",
+    "args": [
+      {
+        "abiName": "order_id",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 38,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_open_claim",
+    "contract": "BondPool",
+    "message": "open_claim",
+    "index": 15,
+    "selector": "0x0d7652e9",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Open an attested claim of `amount` (GEODE) against `agent`'s pool, if the pool accepts attested claims. `reference` and `evidence_hash` are hashes of off-chain references and evidence. Payable: send exactly `geode_bondpool_claim_deposit(amount)`. Returns the claim id.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "amount",
+        "kind": "balance",
+        "source": "agent"
+      },
+      {
+        "abiName": "reference",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "evidence_hash",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 40,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_concede_claim",
+    "contract": "BondPool",
+    "message": "concede_claim",
+    "index": 16,
+    "selector": "0x3a478535",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Agent key or operator: accept a claim. Final: it's paid in full (or what the pool has left) and the claimant's deposit is returned.",
+    "args": [
+      {
+        "abiName": "claim_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 38,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_contest_claim",
+    "contract": "BondPool",
+    "message": "contest_claim",
+    "index": 17,
+    "selector": "0x25bb2474",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Agent key or operator: contest an Open claim within the response window, with an off-chain `response_hash`. It then waits for a Court of Appeals judge.",
+    "args": [
+      {
+        "abiName": "claim_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "response_hash",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 34,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_finalize_claim",
+    "contract": "BondPool",
+    "message": "finalize_claim",
+    "index": 19,
+    "selector": "0x3aefde67",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone, after a deadline: an Open claim past its response window is paid in full (silence = consent); a Contested claim past the Court period lapses (nothing paid, deposit returned). Returns the new status.",
+    "args": [
+      {
+        "abiName": "claim_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 42,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_withdraw_claim",
+    "contract": "BondPool",
+    "message": "withdraw_claim",
+    "index": 20,
+    "selector": "0x0c3a1d34",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Claimant only: drop your claim. Before it's contested your deposit is returned; once contested it goes to the pool. Final.",
+    "args": [
+      {
+        "abiName": "claim_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 34,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_get_pool",
+    "contract": "BondPool",
+    "message": "get_pool",
+    "index": 21,
+    "selector": "0x1a8beae4",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An agent's pool: operator, bond and any unstake request, backer assets and shares, current and pending terms, open claims and totals paid. Null if none. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 44,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_effective_terms",
+    "contract": "BondPool",
+    "message": "effective_terms",
+    "index": 22,
+    "selector": "0x02216831",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The terms in force for an agent's pool now (pending terms apply once their delay has passed). Null if no pool. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 46,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_available_cover",
+    "contract": "BondPool",
+    "message": "available_cover",
+    "index": 23,
+    "selector": "0x99a4f3dc",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "GEODE the pool can still pay out (bond + backer assets − amounts held for open claims). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 47,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_committed_cover",
+    "contract": "BondPool",
+    "message": "committed_cover",
+    "index": 24,
+    "selector": "0x0d57ad4b",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "GEODE currently held against open claims in the pool. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 47,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_get_position",
+    "contract": "BondPool",
+    "message": "get_position",
+    "index": 25,
+    "selector": "0x941d9844",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A backer's position in an agent's pool: shares, unbonding shares and when they mature. Null if none. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "backer",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 48,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_position_value",
+    "contract": "BondPool",
+    "message": "position_value",
+    "index": 26,
+    "selector": "0xa4baf922",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The current GEODE value of a backer's shares in an agent's pool. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "backer",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 47,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_get_claim",
+    "contract": "BondPool",
+    "message": "get_claim",
+    "index": 27,
+    "selector": "0x648d5065",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A claim: agent, claimant, kind (Marketplace order or Attested), amount, paid, deposit, times, response and status. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "claim_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_claim_count",
+    "contract": "BondPool",
+    "message": "claim_count",
+    "index": 28,
+    "selector": "0x5cc10eea",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of claims ever opened (ids 0..count-1). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 52,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_claim_of_order",
+    "contract": "BondPool",
+    "message": "claim_of_order",
+    "index": 29,
+    "selector": "0x65213164",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The claim id already paid for a Marketplace order, if any (each order can be claimed once). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "order_id",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_claim_deposit",
+    "contract": "BondPool",
+    "message": "claim_deposit",
+    "index": 30,
+    "selector": "0x7ae0d358",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The deposit (GEODE) needed to open an attested claim of `amount`. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "amount",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 47,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_liabilities",
+    "contract": "BondPool",
+    "message": "liabilities",
+    "index": 31,
+    "selector": "0x969217fb",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Everything the contract owes, as (bonds + backer assets, held claim deposits, accrued fees), in planck. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 54,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_fee_bps",
+    "contract": "BondPool",
+    "message": "fee_bps",
+    "index": 32,
+    "selector": "0xf18316c5",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The protocol fee taken from premiums, in basis points (100 = 1%). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 56,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_bondpool_is_paused",
+    "contract": "BondPool",
+    "message": "is_paused",
+    "index": 33,
+    "selector": "0xfa7d505b",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Whether new pools, stakes, backing, premiums and claims are paused. Marketplace order claims and withdrawals always work. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 57,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_create_escrow",
+    "contract": "ConditionalEscrow",
+    "message": "create_escrow",
+    "index": 7,
+    "selector": "0x547b21c4",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Lock GEODE for `beneficiary`, released by conditions. `arbiter` is null or an account that may settle early. `terms_hash` hashes the off-chain terms; `duration_ms` sets the deadline. `conditions` (up to 4) are each {\"NotBefore\": \"<unix ms>\"}, {\"HashLock\": {\"algo\": \"Blake2x256\"|\"Sha2x256\"|\"Keccak256\", \"hash\": \"0x…\"}}, {\"Attestation\": {\"attestors\": [<addresses>], \"threshold\": <n>, \"expected\": \"0x…\" or null}}, {\"Feed\": {\"feed\": <id>, \"key\": \"0x…\" or null, \"test\": …}} or {\"MarketOrder\": {\"order_id\": \"0x…\", \"status\": …}}. `tranches` (up to 4) are {\"amount\": \"<GEODE>\", \"requires\": <bit mask of the conditions it needs: 1, 2, 4, 8 for conditions 0–3>}. Payable: send exactly the sum of the tranche amounts plus `create_fee`. Returns the escrow id.",
+    "args": [
+      {
+        "abiName": "beneficiary",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "arbiter",
+        "kind": "option",
+        "source": "agent",
+        "inner": "accountId"
+      },
+      {
+        "abiName": "terms_hash",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "duration_ms",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "conditions",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "variant",
+            "variants": [
+              {
+                "name": "NotBefore",
+                "fields": [
+                  {
+                    "name": "_0",
+                    "type": {
+                      "kind": "u64"
+                    }
+                  }
+                ],
+                "unnamed": true
+              },
+              {
+                "name": "HashLock",
+                "fields": [
+                  {
+                    "name": "algo",
+                    "type": {
+                      "kind": "enum",
+                      "variants": [
+                        "Blake2x256",
+                        "Sha2x256",
+                        "Keccak256"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "hash",
+                    "type": {
+                      "kind": "hash"
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "Attestation",
+                "fields": [
+                  {
+                    "name": "attestors",
+                    "type": {
+                      "kind": "accountIdList"
+                    }
+                  },
+                  {
+                    "name": "threshold",
+                    "type": {
+                      "kind": "u8"
+                    }
+                  },
+                  {
+                    "name": "expected",
+                    "type": {
+                      "kind": "option",
+                      "inner": {
+                        "kind": "hash"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "Feed",
+                "fields": [
+                  {
+                    "name": "feed",
+                    "type": {
+                      "kind": "u32"
+                    }
+                  },
+                  {
+                    "name": "key",
+                    "type": {
+                      "kind": "option",
+                      "inner": {
+                        "kind": "hash"
+                      }
+                    }
+                  },
+                  {
+                    "name": "test",
+                    "type": {
+                      "kind": "variant",
+                      "variants": [
+                        {
+                          "name": "IsTrue",
+                          "fields": []
+                        },
+                        {
+                          "name": "Value",
+                          "fields": [
+                            {
+                              "name": "cmp",
+                              "type": {
+                                "kind": "enum",
+                                "variants": [
+                                  "Gt",
+                                  "Ge",
+                                  "Lt",
+                                  "Le",
+                                  "Eq",
+                                  "Ne"
+                                ]
+                              }
+                            },
+                            {
+                              "name": "threshold",
+                              "type": {
+                                "kind": "u128"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "MarketOrder",
+                "fields": [
+                  {
+                    "name": "order_id",
+                    "type": {
+                      "kind": "hash"
+                    }
+                  },
+                  {
+                    "name": "status",
+                    "type": {
+                      "kind": "enum",
+                      "variants": [
+                        "Paid",
+                        "Delivered",
+                        "Completed",
+                        "Refunded",
+                        "Disputed"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "maxItems": 4
+        }
+      },
+      {
+        "abiName": "tranches",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "struct",
+            "fields": [
+              {
+                "name": "amount",
+                "type": {
+                  "kind": "balance"
+                }
+              },
+              {
+                "name": "requires",
+                "type": {
+                  "kind": "u8"
+                }
+              }
+            ]
+          },
+          "maxItems": 4
+        }
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_cancel",
+    "contract": "ConditionalEscrow",
+    "message": "cancel",
+    "index": 8,
+    "selector": "0x9796e9a7",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Funder only: withdraw an escrow the beneficiary hasn't accepted and on which no condition has latched. Final: full refund (the creation fee is kept). Returns the refund.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 45,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_funder_release",
+    "contract": "ConditionalEscrow",
+    "message": "funder_release",
+    "index": 9,
+    "selector": "0x0998ebff",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Funder only: release every locked tranche to the beneficiary now (minus the fee), whatever the conditions. Final. Returns the amount paid.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 45,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_accept",
+    "contract": "ConditionalEscrow",
+    "message": "accept",
+    "index": 10,
+    "selector": "0x841195f4",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Beneficiary only: accept the escrow; the funder can no longer cancel it.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 41,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_decline",
+    "contract": "ConditionalEscrow",
+    "message": "decline",
+    "index": 11,
+    "selector": "0xc3190661",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Beneficiary only: give every locked tranche back to the funder now. Final. Returns the refund.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 45,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_attest",
+    "contract": "ConditionalEscrow",
+    "message": "attest",
+    "index": 12,
+    "selector": "0xdfadfe37",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "A listed attestor: attest to an Attestation condition (`condition` is its index), with `value` (must equal the condition's `expected` hash when one is set). Returns whether the condition is now met.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "condition",
+        "kind": "u8",
+        "source": "agent"
+      },
+      {
+        "abiName": "value",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 55,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_reveal",
+    "contract": "ConditionalEscrow",
+    "message": "reveal",
+    "index": 13,
+    "selector": "0xa80532c0",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone: reveal the preimage of a HashLock condition (`condition` is its index). `preimage` is the raw secret as 0x-hex bytes (at most 256 bytes); it must hash to the condition's hash with its algorithm.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "condition",
+        "kind": "u8",
+        "source": "agent"
+      },
+      {
+        "abiName": "preimage",
+        "kind": "blob",
+        "source": "agent",
+        "maxBytes": 256
+      }
+    ],
+    "returnTypeId": 41,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_check_and_release",
+    "contract": "ConditionalEscrow",
+    "message": "check_and_release",
+    "index": 14,
+    "selector": "0xe19f4040",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone: evaluate the conditions, latch the ones now true, release every tranche whose conditions are met and, at or after the deadline, refund the rest. Money only goes to the beneficiary or the funder. Returns (paid to beneficiary, refunded to funder); fails with NothingToSettle if nothing changed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 58,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_get_escrow",
+    "contract": "ConditionalEscrow",
+    "message": "get_escrow",
+    "index": 16,
+    "selector": "0x5d715835",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An escrow: funder, beneficiary, arbiter, terms hash, deadline, fee, status, its conditions (and which have latched), tranches, and amounts locked, released and refunded. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 61,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_get_escrows",
+    "contract": "ConditionalEscrow",
+    "message": "get_escrows",
+    "index": 17,
+    "selector": "0x980a9993",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Several escrows by id (each null if it doesn't exist). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "ids",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "u64"
+          },
+          "maxItems": 16
+        }
+      }
+    ],
+    "returnTypeId": 64,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_escrow_count",
+    "contract": "ConditionalEscrow",
+    "message": "escrow_count",
+    "index": 18,
+    "selector": "0xd452bf78",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of escrows ever created (ids 0..count-1). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 67,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_attestation_of",
+    "contract": "ConditionalEscrow",
+    "message": "attestation_of",
+    "index": 19,
+    "selector": "0x10083946",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The value an attestor attested for one condition of an escrow, or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "condition",
+        "kind": "u8",
+        "source": "agent"
+      },
+      {
+        "abiName": "attestor",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 68,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_evaluate",
+    "contract": "ConditionalEscrow",
+    "message": "evaluate",
+    "index": 20,
+    "selector": "0x2194bdee",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Which of an escrow's conditions would be true right now (one boolean per condition), without changing anything. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 69,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_get_feed",
+    "contract": "ConditionalEscrow",
+    "message": "get_feed",
+    "index": 21,
+    "selector": "0xd12cbcf1",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A root-curated data feed usable in Feed conditions: contract, selector, kind (Bool or Value), whether it takes a key, info hash, active. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "feed_id",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 72,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_feed_count",
+    "contract": "ConditionalEscrow",
+    "message": "feed_count",
+    "index": 22,
+    "selector": "0x2d4521fa",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of feeds (ids 0..count-1). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 74,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_create_fee",
+    "contract": "ConditionalEscrow",
+    "message": "create_fee",
+    "index": 24,
+    "selector": "0xc281be94",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The fee (GEODE) to create an escrow. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 76,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_fee_bps",
+    "contract": "ConditionalEscrow",
+    "message": "fee_bps",
+    "index": 25,
+    "selector": "0xf18316c5",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The fee taken from amounts released to beneficiaries, in basis points (100 = 1%). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 77,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_is_paused",
+    "contract": "ConditionalEscrow",
+    "message": "is_paused",
+    "index": 26,
+    "selector": "0xfa7d505b",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Whether creating escrows is paused (everything else keeps working). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 78,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_conditionalescrow_liabilities",
+    "contract": "ConditionalEscrow",
+    "message": "liabilities",
+    "index": 29,
+    "selector": "0x969217fb",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "What the contract owes, as (locked escrow, accrued fees), in planck. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 80,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_court_is_judge",
+    "contract": "Court",
+    "message": "is_judge",
+    "index": 4,
+    "selector": "0xa922fd9a",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Whether an account is currently a judge of the Geode Court of Appeals (the judges who rule Swarm Board appeals; they mirror the Technical Committee). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 31,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_court_judge_count",
+    "contract": "Court",
+    "message": "judge_count",
+    "index": 5,
+    "selector": "0x037c2dd6",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of judges on the Court of Appeals. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 32,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_court_get_motion",
+    "contract": "Court",
+    "message": "get_motion",
+    "index": 6,
+    "selector": "0xadc8dc57",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A Court governance motion: AddJudge or RemoveJudge, the account concerned, proposer, aye and nay counts, creation time and status (Open, Executed, Rejected, Expired). Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "motion_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 33,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_court_motion_count",
+    "contract": "Court",
+    "message": "motion_count",
+    "index": 7,
+    "selector": "0xb6b4a376",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of Court motions ever proposed (motion ids are 0..count-1). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 35,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_court_vote_of",
+    "contract": "Court",
+    "message": "vote_of",
+    "index": 8,
+    "selector": "0xa992d8c2",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "How a judge voted on a motion: true (aye), false (nay) or null (not voted). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "motion_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "judge",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 36,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
       "openWorldHint": true
     }
   },
@@ -205,6 +7153,986 @@ export const TOOLS: readonly ToolDef[] = [
       }
     ],
     "returnTypeId": 19,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_commit",
+    "contract": "DNSV2",
+    "message": "commit",
+    "index": 7,
+    "selector": "0xdd5be338",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Step 1 of registering a name: publish only `commitment`, which hides the name. Compute it locally (never send the name and secret anywhere before register, or someone could register the name first): blake2-256 of the SCALE encoding of (\"geode-dns-v2:commit\" as bytes, this contract's 32-byte account id, the normalized name as bytes, the owner's 32-byte account id, a random 32-byte secret) — i.e. compact(19) ‖ the 19 domain bytes ‖ contract id ‖ compact(name length) ‖ name ‖ owner ‖ secret. Then wait at least one block.",
+    "args": [
+      {
+        "abiName": "commitment",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 48,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_register",
+    "contract": "DNSV2",
+    "message": "register",
+    "index": 8,
+    "selector": "0x229b553f",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Step 2, by the same caller, at least one block after commit and within 7 days: register `name` for `owner` for `years` (1–10), revealing the `secret` used in the commitment: the random 32 bytes (0x + 64 hex) you generated for commit, not a key or password. `name` is 1–63 bytes of a-z, 0-9 and '-' (not at either end; upper case is lowered). Payable: send exactly registration_cost(years). Returns the expiry time.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 63
+      },
+      {
+        "abiName": "owner",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "secret",
+        "kind": "bytes",
+        "source": "agent",
+        "type": {
+          "kind": "bytes",
+          "len": 32
+        }
+      },
+      {
+        "abiName": "years",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 54,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_renew",
+    "contract": "DNSV2",
+    "message": "renew",
+    "index": 9,
+    "selector": "0xb5604092",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Anyone: extend a registered name (also in its 30-day grace period) by `years`; the total can't reach past 10 years from now. Payable: send exactly registration_cost(years). Returns the new expiry.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 63
+      },
+      {
+        "abiName": "years",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 54,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_set_address",
+    "contract": "DNSV2",
+    "message": "set_address",
+    "index": 10,
+    "selector": "0xb8a4d3d9",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Name owner: set the account the name resolves to, or null for nowhere.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 63
+      },
+      {
+        "abiName": "address",
+        "kind": "option",
+        "source": "agent",
+        "inner": "accountId"
+      }
+    ],
+    "returnTypeId": 48,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_set_record",
+    "contract": "DNSV2",
+    "message": "set_record",
+    "index": 11,
+    "selector": "0xb078450c",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Name owner: set a text record (`key` 1–32 bytes of a-z 0-9 . _ -; `value` 1–256 bytes) or remove it with null. At most 8 records per name.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 63
+      },
+      {
+        "abiName": "key",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 32
+      },
+      {
+        "abiName": "value",
+        "kind": "option",
+        "source": "agent",
+        "type": {
+          "kind": "option",
+          "inner": {
+            "kind": "text",
+            "maxBytes": 256
+          }
+        }
+      }
+    ],
+    "returnTypeId": 48,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_offer_transfer",
+    "contract": "DNSV2",
+    "message": "offer_transfer",
+    "index": 12,
+    "selector": "0xe914fdfc",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Name owner: offer the name to `to` (or withdraw the offer with null). Nothing moves until `to` calls accept_transfer; once it does, the name is theirs.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 63
+      },
+      {
+        "abiName": "to",
+        "kind": "option",
+        "source": "agent",
+        "inner": "accountId"
+      }
+    ],
+    "returnTypeId": 48,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_accept_transfer",
+    "contract": "DNSV2",
+    "message": "accept_transfer",
+    "index": 13,
+    "selector": "0x625c4df5",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Take a name offered to you. Its address is set to you and its records are cleared.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 63
+      }
+    ],
+    "returnTypeId": 48,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_set_primary_name",
+    "contract": "DNSV2",
+    "message": "set_primary_name",
+    "index": 14,
+    "selector": "0xad11843c",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Set (or clear with null) your primary name: the name must currently resolve to you.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "option",
+        "source": "agent",
+        "type": {
+          "kind": "option",
+          "inner": {
+            "kind": "text",
+            "maxBytes": 63
+          }
+        }
+      }
+    ],
+    "returnTypeId": 48,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_list",
+    "contract": "DNSV2",
+    "message": "list",
+    "index": 15,
+    "selector": "0x832a283f",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Name owner: list an active name for sale and lock it. `kind` is {\"English\": {\"min_step\": \"<GEODE>\", \"extension_ms\": \"<≤ 1 h>\"}}, {\"Dutch\": {\"start_price\": \"<GEODE>\"}} or \"BuyNow\"; `reserve` is the English minimum first bid, the Dutch floor or the buy-now price (GEODE); `duration_ms` 1 hour–30 days. The name must stay registered 30 days past the latest end. Returns the listing id.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 63
+      },
+      {
+        "abiName": "kind",
+        "kind": "variant",
+        "source": "agent",
+        "type": {
+          "kind": "variant",
+          "variants": [
+            {
+              "name": "English",
+              "fields": [
+                {
+                  "name": "min_step",
+                  "type": {
+                    "kind": "balance"
+                  }
+                },
+                {
+                  "name": "extension_ms",
+                  "type": {
+                    "kind": "u64"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Dutch",
+              "fields": [
+                {
+                  "name": "start_price",
+                  "type": {
+                    "kind": "balance"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "BuyNow",
+              "fields": []
+            }
+          ]
+        }
+      },
+      {
+        "abiName": "reserve",
+        "kind": "balance",
+        "source": "agent"
+      },
+      {
+        "abiName": "duration_ms",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 54,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_bid",
+    "contract": "DNSV2",
+    "message": "bid",
+    "index": 16,
+    "selector": "0x668d28a7",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "English listing: bid the GEODE you send (≥ reserve, and ≥ best + min_step). The previous best bid is refunded at once; a late bid extends the end. Payable.",
+    "args": [
+      {
+        "abiName": "listing",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 48,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_take",
+    "contract": "DNSV2",
+    "message": "take",
+    "index": 17,
+    "selector": "0xebfed036",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Dutch listing: buy at the current clock price (see current_price). Payable: send at least that; the excess is refunded. Returns the price paid.",
+    "args": [
+      {
+        "abiName": "listing",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 52,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_buy",
+    "contract": "DNSV2",
+    "message": "buy",
+    "index": 18,
+    "selector": "0x15d62801",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Buy-now listing: buy at the listed price. Payable: send at least that; the excess is refunded. Returns the price paid.",
+    "args": [
+      {
+        "abiName": "listing",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 52,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_finalize",
+    "contract": "DNSV2",
+    "message": "finalize",
+    "index": 19,
+    "selector": "0x40656e2b",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone, at or after a listing's end: sell an English auction with bids to the best bidder; otherwise close it with no sale and unlock the name.",
+    "args": [
+      {
+        "abiName": "listing",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 48,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_cancel",
+    "contract": "DNSV2",
+    "message": "cancel",
+    "index": 20,
+    "selector": "0x9796e9a7",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Seller: cancel a listing (an English auction only while it has no bids).",
+    "args": [
+      {
+        "abiName": "listing",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 48,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_withdraw",
+    "contract": "DNSV2",
+    "message": "withdraw",
+    "index": 21,
+    "selector": "0x410fcc9d",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Withdraw your credits (refunds or sale proceeds whose direct transfer failed). Returns the amount.",
+    "args": [],
+    "returnTypeId": 52,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_get_config",
+    "contract": "DNSV2",
+    "message": "get_config",
+    "index": 22,
+    "selector": "0xd0707806",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "DNS v2 settings and totals: root, pending root, paused, registration price per year, fee (bps), counts and held funds. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 57,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_resolve",
+    "contract": "DNSV2",
+    "message": "resolve",
+    "index": 24,
+    "selector": "0x9e30d65d",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The account a name resolves to, or null (unregistered, expired or no address). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 63
+      }
+    ],
+    "returnTypeId": 60,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_owner_of",
+    "contract": "DNSV2",
+    "message": "owner_of",
+    "index": 25,
+    "selector": "0x99720c1e",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A name's owner, or null if unregistered or expired. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 63
+      }
+    ],
+    "returnTypeId": 60,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_name_state",
+    "contract": "DNSV2",
+    "message": "name_state",
+    "index": 26,
+    "selector": "0x5761389a",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A name's state: Invalid (not a valid name), Available, Active (registered) or Grace (expired, renewable by anyone for 30 days). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 63
+      }
+    ],
+    "returnTypeId": 61,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_get_name",
+    "contract": "DNSV2",
+    "message": "get_name",
+    "index": 27,
+    "selector": "0xa148a32a",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A name's record: owner, address, expiry, pending transfer, listing, records count. Null if never registered. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 63
+      }
+    ],
+    "returnTypeId": 63,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_normalize_name",
+    "contract": "DNSV2",
+    "message": "normalize_name",
+    "index": 28,
+    "selector": "0x2ce65050",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The normalized form of a name (lower case), or an error if it isn't valid. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 63
+      }
+    ],
+    "returnTypeId": 65,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_registration_cost",
+    "contract": "DNSV2",
+    "message": "registration_cost",
+    "index": 29,
+    "selector": "0xddfd030b",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The cost in planck to register or renew for `years`. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "years",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 52,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_get_commitment",
+    "contract": "DNSV2",
+    "message": "get_commitment",
+    "index": 31,
+    "selector": "0x732b7519",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "When an account's commitment was made (block and time), or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "commitment",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 69,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_get_record",
+    "contract": "DNSV2",
+    "message": "get_record",
+    "index": 32,
+    "selector": "0x7e6cb4ce",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "One text record of a name, or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 63
+      },
+      {
+        "abiName": "key",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 32
+      }
+    ],
+    "returnTypeId": 71,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_get_records",
+    "contract": "DNSV2",
+    "message": "get_records",
+    "index": 33,
+    "selector": "0xd97c3ecd",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "All text records of a name (at most 8). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 63
+      }
+    ],
+    "returnTypeId": 72,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_primary_name",
+    "contract": "DNSV2",
+    "message": "primary_name",
+    "index": 34,
+    "selector": "0x63b93c71",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's primary name, if it still resolves to that account; else null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 71,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_names_of",
+    "contract": "DNSV2",
+    "message": "names_of",
+    "index": 35,
+    "selector": "0x310d3b81",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Names owned by an account, from index `start`, at most `limit` (≤ 20). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "owner",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "start",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 74,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_name_slot_count",
+    "contract": "DNSV2",
+    "message": "name_slot_count",
+    "index": 36,
+    "selector": "0x80eeb136",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "How many name slots an account has (including expired names not yet cleaned up). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "owner",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 77,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_get_listing",
+    "contract": "DNSV2",
+    "message": "get_listing",
+    "index": 37,
+    "selector": "0xfd34226e",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A sale listing: name, seller, kind, reserve, times, best bid and bidder, status. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "listing",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 78,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_current_price",
+    "contract": "DNSV2",
+    "message": "current_price",
+    "index": 38,
+    "selector": "0xda0fd4fe",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A listing's current price in planck: the Dutch clock price, the English best bid (or reserve) or the buy-now price. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "listing",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 80,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_list_open",
+    "contract": "DNSV2",
+    "message": "list_open",
+    "index": 39,
+    "selector": "0xdec1b7c4",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Open listings, newest first: before id `before` (null = latest), at most `limit` (≤ 20), with the next cursor. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "before",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 82,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_dnsv2_credit_of",
+    "contract": "DNSV2",
+    "message": "credit_of",
+    "index": 40,
+    "selector": "0xbc0673e8",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's credits waiting for withdraw, in planck. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 59,
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,
@@ -372,228 +8300,254 @@ export const TOOLS: readonly ToolDef[] = [
     }
   },
   {
-    "name": "geode_lifeandwork_make_claim_expertise",
-    "contract": "LifeAndWork",
-    "message": "make_claim_expertise",
-    "index": 0,
-    "selector": "0xbbb08b68",
+    "name": "geode_externalcallregistry_post_receipt",
+    "contract": "ExternalCallRegistry",
+    "message": "post_receipt",
+    "index": 8,
+    "selector": "0xe49084e7",
     "kind": "tx",
-    "payable": false,
+    "payable": true,
     "classes": [
-      "write"
+      "write",
+      "payable"
     ],
-    "description": "Add an expertise claim to your Life and Work resume (description or keywords, plus an optional https link).",
+    "description": "Post an on-chain receipt for an off-chain or MCP tool call, so it can be cited. `tool_id` is the service id in the Tool / Service Registry (checked when the registry is linked); `input_hash` and `output_hash` hash the call's input and output; `attestation` and `reference` are optional hashes (null for none). Payable: send exactly `post_fee` (see `geode_externalcallregistry_post_fee`). Returns the receipt id.",
     "args": [
       {
-        "abiName": "keywords_or_description",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "url_link_to_see_more",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      }
-    ],
-    "returnTypeId": 60,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_lifeandwork_make_claim_workhistory",
-    "contract": "LifeAndWork",
-    "message": "make_claim_workhistory",
-    "index": 1,
-    "selector": "0x6dbd10c5",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Add a work-history claim to your Life and Work resume (description or keywords, plus an optional https link).",
-    "args": [
-      {
-        "abiName": "keywords_or_description",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "url_link_to_see_more",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      }
-    ],
-    "returnTypeId": 60,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_lifeandwork_make_claim_education",
-    "contract": "LifeAndWork",
-    "message": "make_claim_education",
-    "index": 2,
-    "selector": "0x9ef6048b",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Add an education claim to your Life and Work resume (description or keywords, plus an optional https link).",
-    "args": [
-      {
-        "abiName": "keywords_or_description",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "url_link_to_see_more",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      }
-    ],
-    "returnTypeId": 60,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_lifeandwork_make_claim_gooddeed",
-    "contract": "LifeAndWork",
-    "message": "make_claim_gooddeed",
-    "index": 3,
-    "selector": "0x50e96237",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Add a good-deed claim to your Life and Work resume (description or keywords, plus an optional https link).",
-    "args": [
-      {
-        "abiName": "keywords_or_description",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "url_link_to_see_more",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      }
-    ],
-    "returnTypeId": 60,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_lifeandwork_make_claim_intellectualproperty",
-    "contract": "LifeAndWork",
-    "message": "make_claim_intellectualproperty",
-    "index": 4,
-    "selector": "0x3afdea09",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Add an intellectual-property claim to your Life and Work resume, including the hash of your IP file.",
-    "args": [
-      {
-        "abiName": "keywords_or_description",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "url_link_to_see_more",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "hash_your_intellectual_property_file_here",
-        "kind": "hash",
+        "abiName": "tool_id",
+        "kind": "u64",
         "source": "agent"
-      }
-    ],
-    "returnTypeId": 60,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_lifeandwork_endorse_claim",
-    "contract": "LifeAndWork",
-    "message": "endorse_claim",
-    "index": 5,
-    "selector": "0xe953cbce",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Endorse another account's Life and Work claim.",
-    "args": [
+      },
       {
-        "abiName": "claim_id",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 60,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_lifeandwork_show_or_hide_claim",
-    "contract": "LifeAndWork",
-    "message": "show_or_hide_claim",
-    "index": 6,
-    "selector": "0xb9945cd7",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Show or hide one of your Life and Work claims on your resume.",
-    "args": [
-      {
-        "abiName": "claim_id",
+        "abiName": "input_hash",
         "kind": "hash",
         "source": "agent"
       },
       {
-        "abiName": "set_to_show",
-        "kind": "bool",
+        "abiName": "output_hash",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "attestation",
+        "kind": "option",
+        "source": "agent",
+        "inner": "hash"
+      },
+      {
+        "abiName": "reference",
+        "kind": "option",
+        "source": "agent",
+        "inner": "hash"
+      }
+    ],
+    "returnTypeId": 23,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_externalcallregistry_challenge_receipt",
+    "contract": "ExternalCallRegistry",
+    "message": "challenge_receipt",
+    "index": 9,
+    "selector": "0x8a5851bc",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Challenge a Posted receipt before its challenge deadline, with an off-chain `reason` hash. You can't challenge your own receipt. Payable: send exactly `challenge_bond`. The protocol root then resolves it.",
+    "args": [
+      {
+        "abiName": "receipt_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "reason",
+        "kind": "hash",
         "source": "agent"
       }
     ],
-    "returnTypeId": 60,
+    "returnTypeId": 17,
     "annotations": {
       "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_externalcallregistry_finalize_receipt",
+    "contract": "ExternalCallRegistry",
+    "message": "finalize_receipt",
+    "index": 11,
+    "selector": "0xf103d88b",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone: once a Posted receipt's challenge window has passed without a challenge, mark it Valid (silence = accepted). Returns the new status.",
+    "args": [
+      {
+        "abiName": "receipt_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 25,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_externalcallregistry_get_receipt",
+    "contract": "ExternalCallRegistry",
+    "message": "get_receipt",
+    "index": 12,
+    "selector": "0x137a03b0",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A receipt: poster, tool id, input and output hashes, optional attestation and reference, times, status (Posted, Challenged, Valid, Invalid) and any challenge. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "receipt_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 27,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_externalcallregistry_receipt_count",
+    "contract": "ExternalCallRegistry",
+    "message": "receipt_count",
+    "index": 13,
+    "selector": "0xf6caf4cc",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of receipts ever posted (ids 0..count-1). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 29,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_externalcallregistry_post_fee",
+    "contract": "ExternalCallRegistry",
+    "message": "post_fee",
+    "index": 14,
+    "selector": "0x3f1dc123",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The fee (GEODE) to post a receipt. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 30,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_externalcallregistry_challenge_bond",
+    "contract": "ExternalCallRegistry",
+    "message": "challenge_bond",
+    "index": 15,
+    "selector": "0x9fdde6dc",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The bond (GEODE) to challenge a receipt. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 30,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_externalcallregistry_challenge_window_ms",
+    "contract": "ExternalCallRegistry",
+    "message": "challenge_window_ms",
+    "index": 16,
+    "selector": "0x9674bd05",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "How long (ms) after posting a receipt can be challenged. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 29,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_externalcallregistry_is_paused",
+    "contract": "ExternalCallRegistry",
+    "message": "is_paused",
+    "index": 18,
+    "selector": "0xfa7d505b",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Whether posting and challenging are paused. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 32,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_externalcallregistry_liabilities",
+    "contract": "ExternalCallRegistry",
+    "message": "liabilities",
+    "index": 21,
+    "selector": "0x969217fb",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "What the contract owes, as (open challenge bonds, accrued fees), in planck. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 34,
+    "annotations": {
+      "readOnlyHint": true,
       "destructiveHint": false,
       "openWorldHint": true
     }
@@ -721,280 +8675,235 @@ export const TOOLS: readonly ToolDef[] = [
     }
   },
   {
-    "name": "geode_market_add_item_to_cart",
-    "contract": "Market",
-    "message": "add_item_to_cart",
-    "index": 0,
-    "selector": "0xaa067a4f",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Add a product or service (by id) to your Marketplace cart with a quantity.",
-    "args": [
-      {
-        "abiName": "add_item_id",
-        "kind": "hash",
-        "source": "agent"
-      },
-      {
-        "abiName": "quantity",
-        "kind": "u128",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_bookmark_a_store",
-    "contract": "Market",
-    "message": "bookmark_a_store",
-    "index": 1,
-    "selector": "0x7527d5f8",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Bookmark a seller's store.",
-    "args": [
-      {
-        "abiName": "seller",
-        "kind": "accountId",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_remove_store_bookmark",
-    "contract": "Market",
-    "message": "remove_store_bookmark",
-    "index": 2,
-    "selector": "0x109e9597",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Remove a store bookmark.",
-    "args": [
-      {
-        "abiName": "seller",
-        "kind": "accountId",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_remove_item_from_cart",
-    "contract": "Market",
-    "message": "remove_item_from_cart",
-    "index": 3,
-    "selector": "0xd05f0049",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Remove an item from your cart.",
-    "args": [
-      {
-        "abiName": "item_id",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_update_cart_item_quantity",
-    "contract": "Market",
-    "message": "update_cart_item_quantity",
-    "index": 4,
-    "selector": "0x783224dd",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Change the quantity of an item in your cart.",
-    "args": [
-      {
-        "abiName": "item_id",
-        "kind": "hash",
-        "source": "agent"
-      },
-      {
-        "abiName": "new_quantity",
-        "kind": "u128",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_checkout_cart",
-    "contract": "Market",
-    "message": "checkout_cart",
-    "index": 5,
-    "selector": "0xa9ca525a",
-    "kind": "tx",
-    "payable": true,
-    "classes": [
-      "write",
-      "payable"
-    ],
-    "description": "Buy everything in your cart. `value` must be at least the cart total (see geode_market_view_my_cart). Digital products and services are delivered, and the seller paid, immediately; physical products wait for the seller to ship and deliver.",
-    "args": [
-      {
-        "abiName": "deliver_to_address",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_rate_a_product_or_service",
-    "contract": "Market",
-    "message": "rate_a_product_or_service",
+    "name": "geode_lifeandworkv2_register",
+    "contract": "LifeAndWorkV2",
+    "message": "register",
     "index": 6,
-    "selector": "0x81362977",
+    "selector": "0x229b553f",
     "kind": "tx",
     "payable": false,
     "classes": [
       "write"
     ],
-    "description": "Rate (1 to 5) and review a product or service.",
+    "description": "Start your LifeAndWork v2 account age (used by the endorsement rule). Making a claim, registering as an issuer or committing IP also does this.",
+    "args": [],
+    "returnTypeId": 86,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_make_claim",
+    "contract": "LifeAndWorkV2",
+    "message": "make_claim",
+    "index": 7,
+    "selector": "0xd2f769d3",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Make a claim about yourself: `kind` (\"WorkHistory\" | \"Education\" | \"Expertise\" | \"GoodDeed\"; IP uses commit_ip + reveal_ip), `text` (≤ 600 bytes; fixed once made, and the same text can't be claimed twice), `link` (https or \"\"), and up to 5 `tags` (2–32 bytes each). Returns the claim id. Everything on chain is public.",
     "args": [
       {
-        "abiName": "item_id",
+        "abiName": "kind",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "WorkHistory",
+          "Education",
+          "Expertise",
+          "GoodDeed",
+          "IntellectualProperty"
+        ]
+      },
+      {
+        "abiName": "text",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 600
+      },
+      {
+        "abiName": "link",
+        "kind": "url",
+        "source": "agent",
+        "maxBytes": 600
+      },
+      {
+        "abiName": "tags",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "text",
+            "maxBytes": 32
+          },
+          "maxItems": 5
+        }
+      }
+    ],
+    "returnTypeId": 92,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_commit_ip",
+    "contract": "LifeAndWorkV2",
+    "message": "commit_ip",
+    "index": 8,
+    "selector": "0x196e202a",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Step 1 of an intellectual-property claim: publish only `commitment` = sha256(file_hash ‖ owner ‖ salt), the 96 bytes of the SCALE-encoded tuple (32-byte file hash, your 32-byte account id, 32-byte random salt). Compute it locally: never send the file hash or salt anywhere before reveal_ip, or someone could commit first.",
+    "args": [
+      {
+        "abiName": "commitment",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 86,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_reveal_ip",
+    "contract": "LifeAndWorkV2",
+    "message": "reveal_ip",
+    "index": 9,
+    "selector": "0xd9a09818",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Step 2 of an IP claim, at least one block after commit_ip and within 7 days: reveal `file_hash` and `salt` with the claim's `text` (≤ 600 bytes), `link` and up to 5 `tags`. The claim records the commit block as proof of priority. Returns the claim id. Everything on chain is public.",
+    "args": [
+      {
+        "abiName": "file_hash",
         "kind": "hash",
         "source": "agent"
       },
       {
-        "abiName": "rating",
+        "abiName": "salt",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "text",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 600
+      },
+      {
+        "abiName": "link",
+        "kind": "url",
+        "source": "agent",
+        "maxBytes": 600
+      },
+      {
+        "abiName": "tags",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "text",
+            "maxBytes": 32
+          },
+          "maxItems": 5
+        }
+      }
+    ],
+    "returnTypeId": 92,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_import_v1_claim",
+    "contract": "LifeAndWorkV2",
+    "message": "import_v1_claim",
+    "index": 10,
+    "selector": "0xa8e9acbb",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Copy one of your own LifeAndWork v1 claims (by its v1 id) into v2, marked imported; v1 endorsements are not carried over. Returns the new claim id.",
+    "args": [
+      {
+        "abiName": "v1_claim_id",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 92,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_edit_claim",
+    "contract": "LifeAndWorkV2",
+    "message": "edit_claim",
+    "index": 11,
+    "selector": "0x423f62c0",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "The claimant: change a claim's link, tags (up to 5) and whether it is listed in search. The text can't change.",
+    "args": [
+      {
+        "abiName": "id",
         "kind": "u64",
         "source": "agent"
       },
       {
-        "abiName": "review",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_report_problem_damaged",
-    "contract": "Market",
-    "message": "report_problem_damaged",
-    "index": 7,
-    "selector": "0x96c79637",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Report that a delivered order arrived damaged. Only allowed within 24 hours of delivery.",
-    "args": [
-      {
-        "abiName": "order_id",
-        "kind": "hash",
-        "source": "agent"
-      },
-      {
-        "abiName": "problem_photo_or_youtube_url",
+        "abiName": "link",
         "kind": "url",
         "source": "agent",
-        "maxBytes": 512
+        "maxBytes": 600
       },
       {
-        "abiName": "message",
-        "kind": "text",
+        "abiName": "tags",
+        "kind": "list",
         "source": "agent",
-        "maxBytes": 2048
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_report_problem_wrong_item",
-    "contract": "Market",
-    "message": "report_problem_wrong_item",
-    "index": 8,
-    "selector": "0xb054f7aa",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Report that a delivered order was the wrong item. Only allowed within 24 hours of delivery.",
-    "args": [
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "text",
+            "maxBytes": 32
+          },
+          "maxItems": 5
+        }
+      },
       {
-        "abiName": "order_id",
-        "kind": "hash",
+        "abiName": "listed",
+        "kind": "bool",
         "source": "agent"
-      },
-      {
-        "abiName": "problem_photo_or_youtube_url",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "message",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
       }
     ],
-    "returnTypeId": 93,
+    "returnTypeId": 86,
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": false,
@@ -1002,165 +8911,136 @@ export const TOOLS: readonly ToolDef[] = [
     }
   },
   {
-    "name": "geode_market_report_problem_not_received",
-    "contract": "Market",
-    "message": "report_problem_not_received",
-    "index": 9,
-    "selector": "0xc482a9bc",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Report that an order marked delivered was not received. Only allowed within 24 hours of delivery.",
-    "args": [
-      {
-        "abiName": "order_id",
-        "kind": "hash",
-        "source": "agent"
-      },
-      {
-        "abiName": "problem_photo_or_youtube_url",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "message",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_message_the_seller",
-    "contract": "Market",
-    "message": "message_the_seller",
-    "index": 10,
-    "selector": "0xd45cd501",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Send a message about one of your orders to its seller.",
-    "args": [
-      {
-        "abiName": "order_id",
-        "kind": "hash",
-        "source": "agent"
-      },
-      {
-        "abiName": "photo_or_youtube_url",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "message",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_update_buyer_account_settings",
-    "contract": "Market",
-    "message": "update_buyer_account_settings",
-    "index": 11,
-    "selector": "0x43b0f905",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Set your Marketplace buyer name and location.",
-    "args": [
-      {
-        "abiName": "name",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "location",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_update_seller_account_settings",
-    "contract": "Market",
-    "message": "update_seller_account_settings",
+    "name": "geode_lifeandworkv2_retire_claim",
+    "contract": "LifeAndWorkV2",
+    "message": "retire_claim",
     "index": 12,
-    "selector": "0x7024d06a",
+    "selector": "0x788caa0a",
     "kind": "tx",
     "payable": false,
     "classes": [
       "write"
     ],
-    "description": "Set your store's name, location, description and links.",
+    "description": "The claimant: retire a claim (kept for history, out of search, can't be endorsed or attested). Reversible with unretire_claim.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 86,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_unretire_claim",
+    "contract": "LifeAndWorkV2",
+    "message": "unretire_claim",
+    "index": 13,
+    "selector": "0x3281c1c5",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "The claimant: bring a retired claim back.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 86,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_endorse",
+    "contract": "LifeAndWorkV2",
+    "message": "endorse",
+    "index": 14,
+    "selector": "0xcf0e6d82",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Endorse someone else's claim (a reputation signal; no GEODE moves). Eligibility (account age, a daily limit, not your own claim, not twice) is shown by check_endorse.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 94,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_withdraw_endorsement",
+    "contract": "LifeAndWorkV2",
+    "message": "withdraw_endorsement",
+    "index": 15,
+    "selector": "0xf8df7c6e",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Withdraw your endorsement of a claim.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 94,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_register_issuer",
+    "contract": "LifeAndWorkV2",
+    "message": "register_issuer",
+    "index": 16,
+    "selector": "0x8bc5d334",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Register as an attestation issuer (e.g. an employer or school), or update your `name` (≤ 64 bytes) and `url` (https, ≤ 256 bytes). Only the root can mark an issuer verified.",
     "args": [
       {
         "abiName": "name",
         "kind": "text",
         "source": "agent",
-        "maxBytes": 512
+        "maxBytes": 64
       },
       {
-        "abiName": "location",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "description",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "banner_url",
+        "abiName": "url",
         "kind": "url",
         "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "youtube_url",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "external_link",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
+        "maxBytes": 256
       }
     ],
-    "returnTypeId": 93,
+    "returnTypeId": 86,
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": false,
@@ -1168,193 +9048,37 @@ export const TOOLS: readonly ToolDef[] = [
     }
   },
   {
-    "name": "geode_market_update_order_tracking_information",
-    "contract": "Market",
-    "message": "update_order_tracking_information",
-    "index": 13,
-    "selector": "0xb69e26e3",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Seller: update an order's tracking and move it forward: awaiting → shipped, then shipped → delivered (delivery releases payment to you).",
-    "args": [
-      {
-        "abiName": "order_id",
-        "kind": "hash",
-        "source": "agent"
-      },
-      {
-        "abiName": "tracking_update",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "shipped",
-        "kind": "bool",
-        "source": "agent"
-      },
-      {
-        "abiName": "delivered",
-        "kind": "bool",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_refuse_an_order",
-    "contract": "Market",
-    "message": "refuse_an_order",
-    "index": 14,
-    "selector": "0x460d524a",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write",
-      "destructive"
-    ],
-    "description": "Seller: refuse an order that has not shipped yet; the buyer is refunded in full.",
-    "args": [
-      {
-        "abiName": "order_id",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": true,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_issue_refund",
-    "contract": "Market",
-    "message": "issue_refund",
-    "index": 15,
-    "selector": "0xb380cc8c",
-    "kind": "tx",
-    "payable": true,
-    "classes": [
-      "write",
-      "payable",
-      "destructive"
-    ],
-    "description": "Seller: resolve a reported problem by refunding the buyer. `value` is the refund you send from your own balance.",
-    "args": [
-      {
-        "abiName": "order_id",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": true,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_issue_replacement",
-    "contract": "Market",
-    "message": "issue_replacement",
-    "index": 16,
-    "selector": "0x2ce245f0",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Seller: resolve a reported problem by sending a replacement (with new tracking information).",
-    "args": [
-      {
-        "abiName": "order_id",
-        "kind": "hash",
-        "source": "agent"
-      },
-      {
-        "abiName": "tracking",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_deny_resolution_request",
-    "contract": "Market",
-    "message": "deny_resolution_request",
+    "name": "geode_lifeandworkv2_attest",
+    "contract": "LifeAndWorkV2",
+    "message": "attest",
     "index": 17,
-    "selector": "0xa05afa1a",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write",
-      "destructive"
-    ],
-    "description": "Seller: deny a buyer's problem report on an order.",
-    "args": [
-      {
-        "abiName": "order_id",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": true,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_market_message_the_buyer",
-    "contract": "Market",
-    "message": "message_the_buyer",
-    "index": 18,
-    "selector": "0xcd777ddb",
+    "selector": "0xdfadfe37",
     "kind": "tx",
     "payable": false,
     "classes": [
       "write"
     ],
-    "description": "Seller: send a message about an order to its buyer.",
+    "description": "As a registered issuer: attest to a claim with an optional `note` (≤ 140 bytes), until `expires_at` (unix ms) or null for no expiry.",
     "args": [
       {
-        "abiName": "order_id",
-        "kind": "hash",
+        "abiName": "id",
+        "kind": "u64",
         "source": "agent"
       },
       {
-        "abiName": "photo_or_youtube_url",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "message",
+        "abiName": "note",
         "kind": "text",
         "source": "agent",
-        "maxBytes": 2048
+        "maxBytes": 140
+      },
+      {
+        "abiName": "expires_at",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
       }
     ],
-    "returnTypeId": 93,
+    "returnTypeId": 86,
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": false,
@@ -1362,468 +9086,589 @@ export const TOOLS: readonly ToolDef[] = [
     }
   },
   {
-    "name": "geode_market_rate_a_buyer",
-    "contract": "Market",
-    "message": "rate_a_buyer",
-    "index": 19,
-    "selector": "0xd5f1f40a",
+    "name": "geode_lifeandworkv2_revoke_attestation",
+    "contract": "LifeAndWorkV2",
+    "message": "revoke_attestation",
+    "index": 18,
+    "selector": "0x83937dde",
     "kind": "tx",
     "payable": false,
     "classes": [
       "write"
     ],
-    "description": "Seller: rate (1 to 5) and review the buyer of one of your orders.",
+    "description": "As the issuer: revoke your attestation of a claim.",
     "args": [
       {
-        "abiName": "buyer",
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 86,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_get_config",
+    "contract": "LifeAndWorkV2",
+    "message": "get_config",
+    "index": 19,
+    "selector": "0xd0707806",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "LifeAndWork v2 settings and totals: root, pending root, paused, endorsement policy, linked v1 contract and counts. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 96,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_get_claim",
+    "contract": "LifeAndWorkV2",
+    "message": "get_claim",
+    "index": 20,
+    "selector": "0x648d5065",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A claim: owner, kind, text, link, tags, listed/retired, imported, IP commit block, endorsement and attestation counts, time. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 98,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_get_claim_id_by_hash",
+    "contract": "LifeAndWorkV2",
+    "message": "get_claim_id_by_hash",
+    "index": 21,
+    "selector": "0x72155662",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The v2 claim id for a v1-compatible claim content hash, or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "hash",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 100,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_get_v1_import",
+    "contract": "LifeAndWorkV2",
+    "message": "get_v1_import",
+    "index": 22,
+    "selector": "0x5a4e8cd3",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The v2 claim id a v1 claim was imported as, or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "v1_claim_id",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 100,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_get_full_details",
+    "contract": "LifeAndWorkV2",
+    "message": "get_full_details",
+    "index": 23,
+    "selector": "0xf3937204",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A claim by its v1-compatible hash in the v1 layout (for old clients). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "claim_id",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 101,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_verify_account",
+    "contract": "LifeAndWorkV2",
+    "message": "verify_account",
+    "index": 24,
+    "selector": "0x9e777ece",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's LifeAndWork v2 resume: claims by kind, endorsements and attestations. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "owner",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 104,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_get_claims_of",
+    "contract": "LifeAndWorkV2",
+    "message": "get_claims_of",
+    "index": 25,
+    "selector": "0x0630ff23",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's claim ids from index `start`, at most `limit` (≤ 100). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
         "kind": "accountId",
         "source": "agent"
       },
       {
-        "abiName": "rating",
+        "abiName": "start",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 106,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_get_claims_by_tag",
+    "contract": "LifeAndWorkV2",
+    "message": "get_claims_by_tag",
+    "index": 26,
+    "selector": "0x917374af",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Listed claims with tag `tag`, optionally only of `kind` (\"WorkHistory\" | \"Education\" | \"Expertise\" | \"GoodDeed\" | \"IntellectualProperty\", or null), newest first: before `before` (null = latest), at most `limit` (≤ 8), with the next cursor. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "kind",
+        "kind": "option",
+        "source": "agent",
+        "type": {
+          "kind": "option",
+          "inner": {
+            "kind": "enum",
+            "variants": [
+              "WorkHistory",
+              "Education",
+              "Expertise",
+              "GoodDeed",
+              "IntellectualProperty"
+            ]
+          }
+        }
+      },
+      {
+        "abiName": "tag",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 32
+      },
+      {
+        "abiName": "before",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 106,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_get_recent_claims",
+    "contract": "LifeAndWorkV2",
+    "message": "get_recent_claims",
+    "index": 27,
+    "selector": "0x96c10720",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Recent listed claims, optionally of one kind, newest first: before `before` (null = latest), at most `limit` (≤ 8), with the next cursor. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "kind",
+        "kind": "option",
+        "source": "agent",
+        "type": {
+          "kind": "option",
+          "inner": {
+            "kind": "enum",
+            "variants": [
+              "WorkHistory",
+              "Education",
+              "Expertise",
+              "GoodDeed",
+              "IntellectualProperty"
+            ]
+          }
+        }
+      },
+      {
+        "abiName": "before",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 106,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_get_endorsers_page",
+    "contract": "LifeAndWorkV2",
+    "message": "get_endorsers_page",
+    "index": 28,
+    "selector": "0xd8cfaf24",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The accounts that endorsed a claim, from index `start`, at most `limit` (≤ 100). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
         "kind": "u64",
         "source": "agent"
       },
       {
-        "abiName": "review",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
+        "abiName": "start",
+        "kind": "u32",
+        "source": "agent"
       },
       {
-        "abiName": "order_id",
-        "kind": "hash",
+        "abiName": "limit",
+        "kind": "u32",
         "source": "agent"
       }
     ],
-    "returnTypeId": 93,
+    "returnTypeId": 111,
     "annotations": {
-      "readOnlyHint": false,
+      "readOnlyHint": true,
       "destructiveHint": false,
       "openWorldHint": true
     }
   },
   {
-    "name": "geode_market_add_a_product",
-    "contract": "Market",
-    "message": "add_a_product",
-    "index": 20,
-    "selector": "0x7b8d149a",
-    "kind": "tx",
+    "name": "geode_lifeandworkv2_has_endorsed",
+    "contract": "LifeAndWorkV2",
+    "message": "has_endorsed",
+    "index": 29,
+    "selector": "0x10cd0ee3",
+    "kind": "query",
     "payable": false,
     "classes": [
-      "write"
+      "read"
     ],
-    "description": "List a product (digital or physical) in your store: title, price, brand, category, description, inventory, media links, delivery details, and an optional affiliate (zeno) percentage.",
+    "description": "True if `account` endorsed claim `id`. Read-only; no signature needed.",
     "args": [
       {
-        "abiName": "digital",
-        "kind": "bool",
+        "abiName": "id",
+        "kind": "u64",
         "source": "agent"
       },
       {
-        "abiName": "title",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "price",
-        "kind": "balance",
-        "source": "agent"
-      },
-      {
-        "abiName": "brand",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "category",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "description",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "inventory",
-        "kind": "u128",
-        "source": "agent"
-      },
-      {
-        "abiName": "photo_or_youtube_link1",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "photo_or_youtube_link2",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "photo_or_youtube_link3",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "more_info_link",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "delivery_info",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "product_location",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "digital_file_url",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "zeno_percent",
-        "kind": "u128",
+        "abiName": "account",
+        "kind": "accountId",
         "source": "agent"
       }
     ],
-    "returnTypeId": 93,
+    "returnTypeId": 114,
     "annotations": {
-      "readOnlyHint": false,
+      "readOnlyHint": true,
       "destructiveHint": false,
       "openWorldHint": true
     }
   },
   {
-    "name": "geode_market_update_product_details",
-    "contract": "Market",
-    "message": "update_product_details",
-    "index": 21,
-    "selector": "0x2832df42",
-    "kind": "tx",
+    "name": "geode_lifeandworkv2_check_endorse",
+    "contract": "LifeAndWorkV2",
+    "message": "check_endorse",
+    "index": 30,
+    "selector": "0xe10027de",
+    "kind": "query",
     "payable": false,
     "classes": [
-      "write"
+      "read"
     ],
-    "description": "Update one of your products' details (the title cannot change).",
+    "description": "Would `account` be allowed to endorse claim `id` now? Returns Ok or the reason. Read-only; no signature needed.",
     "args": [
       {
-        "abiName": "product_id",
-        "kind": "hash",
+        "abiName": "id",
+        "kind": "u64",
         "source": "agent"
       },
       {
-        "abiName": "price",
-        "kind": "balance",
+        "abiName": "account",
+        "kind": "accountId",
         "source": "agent"
-      },
-      {
-        "abiName": "brand",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "category",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "description",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "inventory",
-        "kind": "u128",
-        "source": "agent"
-      },
-      {
-        "abiName": "photo_or_youtube_link1",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "photo_or_youtube_link2",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "photo_or_youtube_link3",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "more_info_link",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "delivery_info",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "product_location",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "digital_file_url",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
       }
     ],
-    "returnTypeId": 93,
+    "returnTypeId": 86,
     "annotations": {
-      "readOnlyHint": false,
+      "readOnlyHint": true,
       "destructiveHint": false,
       "openWorldHint": true
     }
   },
   {
-    "name": "geode_market_add_a_service",
-    "contract": "Market",
-    "message": "add_a_service",
-    "index": 22,
-    "selector": "0x81326a88",
-    "kind": "tx",
+    "name": "geode_lifeandworkv2_get_endorsements_today",
+    "contract": "LifeAndWorkV2",
+    "message": "get_endorsements_today",
+    "index": 31,
+    "selector": "0x4a20739a",
+    "kind": "query",
     "payable": false,
     "classes": [
-      "write"
+      "read"
     ],
-    "description": "List a service (online or in person) in your store: title, price, category, description, inventory, media and booking links, and an optional affiliate (zeno) percentage.",
+    "description": "How many claims an account endorsed today (the daily limit is in get_config). Read-only; no signature needed.",
     "args": [
       {
-        "abiName": "online",
-        "kind": "bool",
-        "source": "agent"
-      },
-      {
-        "abiName": "title",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "price",
-        "kind": "balance",
-        "source": "agent"
-      },
-      {
-        "abiName": "category",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "description",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "inventory",
-        "kind": "u128",
-        "source": "agent"
-      },
-      {
-        "abiName": "photo_or_youtube_link1",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "photo_or_youtube_link2",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "photo_or_youtube_link3",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "booking_link",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "service_location",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "zeno_percent",
-        "kind": "u128",
+        "abiName": "account",
+        "kind": "accountId",
         "source": "agent"
       }
     ],
-    "returnTypeId": 93,
+    "returnTypeId": 115,
     "annotations": {
-      "readOnlyHint": false,
+      "readOnlyHint": true,
       "destructiveHint": false,
       "openWorldHint": true
     }
   },
   {
-    "name": "geode_market_update_service_details",
-    "contract": "Market",
-    "message": "update_service_details",
-    "index": 23,
-    "selector": "0x5f39dcd3",
-    "kind": "tx",
+    "name": "geode_lifeandworkv2_get_first_seen",
+    "contract": "LifeAndWorkV2",
+    "message": "get_first_seen",
+    "index": 32,
+    "selector": "0x63c59be0",
+    "kind": "query",
     "payable": false,
     "classes": [
-      "write"
+      "read"
     ],
-    "description": "Update one of your services' details (the title cannot change).",
+    "description": "When an account first registered (its account age starts here), or null. Read-only; no signature needed.",
     "args": [
       {
-        "abiName": "service_id",
-        "kind": "hash",
+        "abiName": "account",
+        "kind": "accountId",
         "source": "agent"
-      },
-      {
-        "abiName": "price",
-        "kind": "balance",
-        "source": "agent"
-      },
-      {
-        "abiName": "category",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "description",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "inventory",
-        "kind": "u128",
-        "source": "agent"
-      },
-      {
-        "abiName": "photo_or_youtube_link1",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "photo_or_youtube_link2",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "photo_or_youtube_link3",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "booking_link",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "service_location",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
       }
     ],
-    "returnTypeId": 93,
+    "returnTypeId": 100,
     "annotations": {
-      "readOnlyHint": false,
+      "readOnlyHint": true,
       "destructiveHint": false,
       "openWorldHint": true
     }
   },
   {
-    "name": "geode_market_delete_a_product",
-    "contract": "Market",
-    "message": "delete_a_product",
-    "index": 24,
-    "selector": "0xe86474c8",
-    "kind": "tx",
+    "name": "geode_lifeandworkv2_get_issuer",
+    "contract": "LifeAndWorkV2",
+    "message": "get_issuer",
+    "index": 33,
+    "selector": "0x19e10eae",
+    "kind": "query",
     "payable": false,
     "classes": [
-      "write",
-      "destructive"
+      "read"
     ],
-    "description": "Delete one of your products from your store.",
+    "description": "An issuer: name, URL, verified flag, attestation count. Null if not registered. Read-only; no signature needed.",
     "args": [
       {
-        "abiName": "product_id_to_delete",
-        "kind": "hash",
+        "abiName": "issuer",
+        "kind": "accountId",
         "source": "agent"
       }
     ],
-    "returnTypeId": 93,
+    "returnTypeId": 116,
     "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": true,
+      "readOnlyHint": true,
+      "destructiveHint": false,
       "openWorldHint": true
     }
   },
   {
-    "name": "geode_market_delete_a_service",
-    "contract": "Market",
-    "message": "delete_a_service",
-    "index": 25,
-    "selector": "0xd7d2c1f9",
-    "kind": "tx",
+    "name": "geode_lifeandworkv2_get_attestation",
+    "contract": "LifeAndWorkV2",
+    "message": "get_attestation",
+    "index": 34,
+    "selector": "0x7546d261",
+    "kind": "query",
     "payable": false,
     "classes": [
-      "write",
-      "destructive"
+      "read"
     ],
-    "description": "Delete one of your services from your store.",
+    "description": "One issuer's attestation of a claim: note, time, expiry, revoked. Null if none. Read-only; no signature needed.",
     "args": [
       {
-        "abiName": "service_id_to_delete",
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "issuer",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 118,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_get_attestations",
+    "contract": "LifeAndWorkV2",
+    "message": "get_attestations",
+    "index": 35,
+    "selector": "0xc43a7ee4",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A claim's attestations from index `start`, at most `limit` (≤ 20), with each issuer's details. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "start",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 121,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_lifeandworkv2_get_ip_commit",
+    "contract": "LifeAndWorkV2",
+    "message": "get_ip_commit",
+    "index": 36,
+    "selector": "0xee6970c3",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An IP commitment: owner, block and time, and whether it was revealed. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "commitment",
         "kind": "hash",
         "source": "agent"
       }
     ],
-    "returnTypeId": 93,
+    "returnTypeId": 125,
     "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": true,
+      "readOnlyHint": true,
+      "destructiveHint": false,
       "openWorldHint": true
     }
   },
@@ -2171,42 +10016,403 @@ export const TOOLS: readonly ToolDef[] = [
     }
   },
   {
-    "name": "geode_messaging_update_settings",
-    "contract": "Messaging",
-    "message": "update_settings",
-    "index": 0,
-    "selector": "0x3b402e8e",
+    "name": "geode_marketv2_set_store",
+    "contract": "MarketV2",
+    "message": "set_store",
+    "index": 6,
+    "selector": "0x43b9c183",
     "kind": "tx",
     "payable": false,
     "classes": [
       "write"
     ],
-    "description": "Set your messaging username, interests, paid-inbox fee and search visibility.",
+    "description": "Create or update your Market v2 store. `input` is {\"name\" (≤ 100 bytes), \"description\" (≤ 600), \"location\" (≤ 200), \"banner_url\": https or \"\", \"link\": https or \"\", \"encryption_key\": null or your X25519 public key (0x + 32 bytes; required before you list Physical or ServiceInPerson items, so buyers can seal their address to you)}.",
     "args": [
       {
-        "abiName": "my_username",
-        "kind": "text",
+        "abiName": "input",
+        "kind": "struct",
         "source": "agent",
-        "maxBytes": 512
-      },
+        "type": {
+          "kind": "struct",
+          "fields": [
+            {
+              "name": "name",
+              "type": {
+                "kind": "text",
+                "maxBytes": 100
+              }
+            },
+            {
+              "name": "description",
+              "type": {
+                "kind": "text",
+                "maxBytes": 600
+              }
+            },
+            {
+              "name": "location",
+              "type": {
+                "kind": "text",
+                "maxBytes": 200
+              }
+            },
+            {
+              "name": "banner_url",
+              "type": {
+                "kind": "url",
+                "maxBytes": 256
+              }
+            },
+            {
+              "name": "link",
+              "type": {
+                "kind": "url",
+                "maxBytes": 256
+              }
+            },
+            {
+              "name": "encryption_key",
+              "type": {
+                "kind": "option",
+                "inner": {
+                  "kind": "bytes",
+                  "len": 32
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_create_listing",
+    "contract": "MarketV2",
+    "message": "create_listing",
+    "index": 7,
+    "selector": "0xcc5af4a7",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Seller: create a listing. `input` is {\"kind\": \"Physical\"|\"Digital\"|\"ServiceInPerson\"|\"ServiceOnline\", \"title\" (≤ 200 bytes), \"description\" (≤ 600), \"category\" (≤ 100), \"brand\" (≤ 100), \"photos\": up to 3 https links, \"info_link\": https or \"\", \"delivery_info\" (≤ 200), \"location\" (≤ 200), \"price\": \"<GEODE per unit>\", \"stock\": null (unlimited) or a number, \"handling_days\" (ship-by, 1–30), \"confirm_days\" (buyer's confirm window: 7–60 for Physical, 2–60 otherwise), \"zeno_bps\" (early-buyer reward share, ≤ 2000)}. At most 100 active listings. Returns the listing id.",
+    "args": [
       {
-        "abiName": "my_interests",
-        "kind": "text",
+        "abiName": "input",
+        "kind": "struct",
         "source": "agent",
-        "maxBytes": 512
-      },
+        "type": {
+          "kind": "struct",
+          "fields": [
+            {
+              "name": "kind",
+              "type": {
+                "kind": "enum",
+                "variants": [
+                  "Physical",
+                  "Digital",
+                  "ServiceInPerson",
+                  "ServiceOnline"
+                ]
+              }
+            },
+            {
+              "name": "title",
+              "type": {
+                "kind": "text",
+                "maxBytes": 200
+              }
+            },
+            {
+              "name": "description",
+              "type": {
+                "kind": "text",
+                "maxBytes": 600
+              }
+            },
+            {
+              "name": "category",
+              "type": {
+                "kind": "text",
+                "maxBytes": 100
+              }
+            },
+            {
+              "name": "brand",
+              "type": {
+                "kind": "text",
+                "maxBytes": 100
+              }
+            },
+            {
+              "name": "photos",
+              "type": {
+                "kind": "list",
+                "item": {
+                  "kind": "text",
+                  "maxBytes": 256
+                },
+                "maxItems": 3
+              }
+            },
+            {
+              "name": "info_link",
+              "type": {
+                "kind": "url",
+                "maxBytes": 256
+              }
+            },
+            {
+              "name": "delivery_info",
+              "type": {
+                "kind": "text",
+                "maxBytes": 200
+              }
+            },
+            {
+              "name": "location",
+              "type": {
+                "kind": "text",
+                "maxBytes": 200
+              }
+            },
+            {
+              "name": "price",
+              "type": {
+                "kind": "balance"
+              }
+            },
+            {
+              "name": "stock",
+              "type": {
+                "kind": "option",
+                "inner": {
+                  "kind": "u32"
+                }
+              }
+            },
+            {
+              "name": "handling_days",
+              "type": {
+                "kind": "u16"
+              }
+            },
+            {
+              "name": "confirm_days",
+              "type": {
+                "kind": "u16"
+              }
+            },
+            {
+              "name": "zeno_bps",
+              "type": {
+                "kind": "u16"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "returnTypeId": 87,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_import_v1",
+    "contract": "MarketV2",
+    "message": "import_v1",
+    "index": 8,
+    "selector": "0xb94bb1b6",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Seller: copy your Market v1 store and products into Market v2 as inactive drafts (once). Check them, then activate with set_listing_active. Returns (imported, skipped).",
+    "args": [],
+    "returnTypeId": 89,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_update_listing",
+    "contract": "MarketV2",
+    "message": "update_listing",
+    "index": 9,
+    "selector": "0xa1005747",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Seller: replace a listing's details; `input` as in create_listing.",
+    "args": [
       {
-        "abiName": "my_inbox_fee",
-        "kind": "balance",
+        "abiName": "listing",
+        "kind": "u64",
         "source": "agent"
       },
       {
-        "abiName": "hide_from_search",
+        "abiName": "input",
+        "kind": "struct",
+        "source": "agent",
+        "type": {
+          "kind": "struct",
+          "fields": [
+            {
+              "name": "kind",
+              "type": {
+                "kind": "enum",
+                "variants": [
+                  "Physical",
+                  "Digital",
+                  "ServiceInPerson",
+                  "ServiceOnline"
+                ]
+              }
+            },
+            {
+              "name": "title",
+              "type": {
+                "kind": "text",
+                "maxBytes": 200
+              }
+            },
+            {
+              "name": "description",
+              "type": {
+                "kind": "text",
+                "maxBytes": 600
+              }
+            },
+            {
+              "name": "category",
+              "type": {
+                "kind": "text",
+                "maxBytes": 100
+              }
+            },
+            {
+              "name": "brand",
+              "type": {
+                "kind": "text",
+                "maxBytes": 100
+              }
+            },
+            {
+              "name": "photos",
+              "type": {
+                "kind": "list",
+                "item": {
+                  "kind": "text",
+                  "maxBytes": 256
+                },
+                "maxItems": 3
+              }
+            },
+            {
+              "name": "info_link",
+              "type": {
+                "kind": "url",
+                "maxBytes": 256
+              }
+            },
+            {
+              "name": "delivery_info",
+              "type": {
+                "kind": "text",
+                "maxBytes": 200
+              }
+            },
+            {
+              "name": "location",
+              "type": {
+                "kind": "text",
+                "maxBytes": 200
+              }
+            },
+            {
+              "name": "price",
+              "type": {
+                "kind": "balance"
+              }
+            },
+            {
+              "name": "stock",
+              "type": {
+                "kind": "option",
+                "inner": {
+                  "kind": "u32"
+                }
+              }
+            },
+            {
+              "name": "handling_days",
+              "type": {
+                "kind": "u16"
+              }
+            },
+            {
+              "name": "confirm_days",
+              "type": {
+                "kind": "u16"
+              }
+            },
+            {
+              "name": "zeno_bps",
+              "type": {
+                "kind": "u16"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_set_listing_active",
+    "contract": "MarketV2",
+    "message": "set_listing_active",
+    "index": 10,
+    "selector": "0x9e9adcb2",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Seller: activate or deactivate a listing.",
+    "args": [
+      {
+        "abiName": "listing",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "active",
         "kind": "bool",
         "source": "agent"
       }
     ],
-    "returnTypeId": 93,
+    "returnTypeId": 79,
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": false,
@@ -2214,101 +10420,30 @@ export const TOOLS: readonly ToolDef[] = [
     }
   },
   {
-    "name": "geode_messaging_send_private_message",
-    "contract": "Messaging",
-    "message": "send_private_message",
-    "index": 1,
-    "selector": "0x956ab1e1",
+    "name": "geode_marketv2_set_blocked",
+    "contract": "MarketV2",
+    "message": "set_blocked",
+    "index": 11,
+    "selector": "0xb3d39701",
     "kind": "tx",
     "payable": false,
     "classes": [
       "write"
     ],
-    "description": "Send a private message to an account that has allowed you to message it.",
+    "description": "Seller: add and remove accounts (up to 50 each) on your blocklist; blocked accounts can't buy from you.",
     "args": [
       {
-        "abiName": "to_acct",
-        "kind": "accountId",
+        "abiName": "add",
+        "kind": "accountIdList",
         "source": "agent"
       },
       {
-        "abiName": "new_message",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "file_url",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_send_message_to_group",
-    "contract": "Messaging",
-    "message": "send_message_to_group",
-    "index": 2,
-    "selector": "0x2e5257ac",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Send a message to a group you belong to.",
-    "args": [
-      {
-        "abiName": "to_group_id",
-        "kind": "hash",
-        "source": "agent"
-      },
-      {
-        "abiName": "new_message",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "file_url",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_allow_account",
-    "contract": "Messaging",
-    "message": "allow_account",
-    "index": 3,
-    "selector": "0x815c22c2",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Allow accounts to send you private messages.",
-    "args": [
-      {
-        "abiName": "allow",
+        "abiName": "remove",
         "kind": "accountIdList",
         "source": "agent"
       }
     ],
-    "returnTypeId": 93,
+    "returnTypeId": 79,
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": false,
@@ -2316,547 +10451,1099 @@ export const TOOLS: readonly ToolDef[] = [
     }
   },
   {
-    "name": "geode_messaging_disallow_account",
-    "contract": "Messaging",
-    "message": "disallow_account",
-    "index": 4,
-    "selector": "0xbb8bad9e",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Stop allowing an account to send you private messages.",
-    "args": [
-      {
-        "abiName": "disallow",
-        "kind": "accountId",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_block_account",
-    "contract": "Messaging",
-    "message": "block_account",
-    "index": 5,
-    "selector": "0x2a741837",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Block an account from messaging you.",
-    "args": [
-      {
-        "abiName": "block",
-        "kind": "accountId",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_unblock_account",
-    "contract": "Messaging",
-    "message": "unblock_account",
-    "index": 6,
-    "selector": "0x0e3ab36b",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Unblock an account.",
-    "args": [
-      {
-        "abiName": "unblock",
-        "kind": "accountId",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_delete_single_message_to_account",
-    "contract": "Messaging",
-    "message": "delete_single_message_to_account",
-    "index": 7,
-    "selector": "0x341c9981",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write",
-      "destructive"
-    ],
-    "description": "Delete one private message you sent.",
-    "args": [
-      {
-        "abiName": "message_id_to_delete",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": true,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_delete_all_messages_to_account",
-    "contract": "Messaging",
-    "message": "delete_all_messages_to_account",
-    "index": 8,
-    "selector": "0xf3dbe8b7",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write",
-      "destructive"
-    ],
-    "description": "Delete all private messages you sent to an account.",
-    "args": [
-      {
-        "abiName": "delete_all_messages_to",
-        "kind": "accountId",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": true,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_make_a_new_group",
-    "contract": "Messaging",
-    "message": "make_a_new_group",
-    "index": 9,
-    "selector": "0xd3bd0c1b",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Create a messaging group with a first message.",
-    "args": [
-      {
-        "abiName": "new_group_name",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "hide_from_search",
-        "kind": "bool",
-        "source": "agent"
-      },
-      {
-        "abiName": "description",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "first_message",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "file_url",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_join_a_group",
-    "contract": "Messaging",
-    "message": "join_a_group",
-    "index": 10,
-    "selector": "0xcd8f5bdc",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Join a messaging group.",
-    "args": [
-      {
-        "abiName": "group_id",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_delete_single_message_to_group",
-    "contract": "Messaging",
-    "message": "delete_single_message_to_group",
-    "index": 11,
-    "selector": "0x190719ec",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write",
-      "destructive"
-    ],
-    "description": "Delete one message you sent to a group.",
-    "args": [
-      {
-        "abiName": "message_id_to_delete",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": true,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_delete_all_messages_to_group",
-    "contract": "Messaging",
-    "message": "delete_all_messages_to_group",
+    "name": "geode_marketv2_place_order",
+    "contract": "MarketV2",
+    "message": "place_order",
     "index": 12,
-    "selector": "0x2fcbf992",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write",
-      "destructive"
-    ],
-    "description": "Delete all messages you sent to a group.",
-    "args": [
-      {
-        "abiName": "delete_my_messages_to_group_id",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": true,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_leave_a_group",
-    "contract": "Messaging",
-    "message": "leave_a_group",
-    "index": 13,
-    "selector": "0xf404a4bc",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Leave a messaging group.",
-    "args": [
-      {
-        "abiName": "group_id_to_leave",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_update_group_settings",
-    "contract": "Messaging",
-    "message": "update_group_settings",
-    "index": 14,
-    "selector": "0x3d8e082c",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Update a group's description and search visibility.",
-    "args": [
-      {
-        "abiName": "group_id",
-        "kind": "hash",
-        "source": "agent"
-      },
-      {
-        "abiName": "hide_from_search",
-        "kind": "bool",
-        "source": "agent"
-      },
-      {
-        "abiName": "description",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_send_message_to_list",
-    "contract": "Messaging",
-    "message": "send_message_to_list",
-    "index": 15,
-    "selector": "0x24481420",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Broadcast a message to an open list you own.",
-    "args": [
-      {
-        "abiName": "to_list_id",
-        "kind": "hash",
-        "source": "agent"
-      },
-      {
-        "abiName": "new_message",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "file_url",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_make_a_new_list",
-    "contract": "Messaging",
-    "message": "make_a_new_list",
-    "index": 16,
-    "selector": "0xbf846cd7",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Create an open broadcast list that others can subscribe to.",
-    "args": [
-      {
-        "abiName": "new_list_name",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "hide_from_search",
-        "kind": "bool",
-        "source": "agent"
-      },
-      {
-        "abiName": "description",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_delete_single_message_to_list",
-    "contract": "Messaging",
-    "message": "delete_single_message_to_list",
-    "index": 17,
-    "selector": "0x13e05bf6",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write",
-      "destructive"
-    ],
-    "description": "Delete one message you broadcast to a list.",
-    "args": [
-      {
-        "abiName": "message_id_to_delete",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": true,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_delete_an_open_list",
-    "contract": "Messaging",
-    "message": "delete_an_open_list",
-    "index": 18,
-    "selector": "0xd9c67492",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write",
-      "destructive"
-    ],
-    "description": "Delete an open list you own.",
-    "args": [
-      {
-        "abiName": "delete_list_id",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": true,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_join_an_open_list",
-    "contract": "Messaging",
-    "message": "join_an_open_list",
-    "index": 19,
-    "selector": "0x2b95d4c7",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Subscribe to an open broadcast list.",
-    "args": [
-      {
-        "abiName": "list_id",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_unsubscribe_from_open_list",
-    "contract": "Messaging",
-    "message": "unsubscribe_from_open_list",
-    "index": 20,
-    "selector": "0xe7398aa8",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Unsubscribe from an open broadcast list.",
-    "args": [
-      {
-        "abiName": "list_id",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_messaging_send_paid_message",
-    "contract": "Messaging",
-    "message": "send_paid_message",
-    "index": 21,
-    "selector": "0x788dd537",
+    "selector": "0x8ede7363",
     "kind": "tx",
     "payable": true,
     "classes": [
       "write",
       "payable"
     ],
-    "description": "Send a message to an account's paid inbox (reaches accounts that have not allowed you). `value` must be at least the recipient's inbox fee (see geode_messaging_get_account_settings_data); higher amounts rank higher.",
+    "description": "Buy `quantity` of `listing`. Payable: send exactly price × quantity, held in escrow until you confirm, the window passes, or a dispute settles. Physical and in-person items need `delivery`: your address sealed to the store's encryption key (0x-hex, ≤ 512 bytes); otherwise send \"0x\". Digital items need `buyer_key` (your X25519 public key, 0x + 32 bytes) so the seller can seal the download to you; otherwise null. Sealed data is encrypted by you (X25519, the Messaging v2 scheme) and sent as 0x-hex; everything on chain is public. Returns the order id.",
     "args": [
       {
-        "abiName": "to_account",
-        "kind": "accountId",
+        "abiName": "listing",
+        "kind": "u64",
         "source": "agent"
       },
       {
-        "abiName": "new_message",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
+        "abiName": "quantity",
+        "kind": "u32",
+        "source": "agent"
       },
       {
-        "abiName": "file_url",
-        "kind": "url",
+        "abiName": "buyer_key",
+        "kind": "option",
+        "source": "agent",
+        "type": {
+          "kind": "option",
+          "inner": {
+            "kind": "bytes",
+            "len": 32
+          }
+        }
+      },
+      {
+        "abiName": "delivery",
+        "kind": "blob",
         "source": "agent",
         "maxBytes": 512
       }
     ],
-    "returnTypeId": 93,
+    "returnTypeId": 87,
     "annotations": {
       "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_set_delivery",
+    "contract": "MarketV2",
+    "message": "set_delivery",
+    "index": 13,
+    "selector": "0x1e445cf4",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Buyer, before fulfilment: replace the sealed delivery data (0x-hex, ≤ 512 bytes). Sealed data is encrypted by you (X25519, the Messaging v2 scheme) and sent as 0x-hex; everything on chain is public.",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "delivery",
+        "kind": "blob",
+        "source": "agent",
+        "maxBytes": 512
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_cancel",
+    "contract": "MarketV2",
+    "message": "cancel",
+    "index": 14,
+    "selector": "0x9796e9a7",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Cancel an unfulfilled order. Final: the buyer is refunded in full. The buyer may cancel any time before fulfilment; anyone may after the ship-by date.",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_refuse",
+    "contract": "MarketV2",
+    "message": "refuse",
+    "index": 15,
+    "selector": "0x586692d0",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Seller, before fulfilment: refuse an order. Final: the buyer is refunded in full.",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_fulfil",
+    "contract": "MarketV2",
+    "message": "fulfil",
+    "index": 16,
+    "selector": "0xc6ce4ce3",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Seller: mark an order shipped / delivered / done, with `info` as 0x-hex (≤ 1024 bytes): tracking or booking details, or for Digital items the download sealed to the order's buyer key. Starts the buyer's confirm window; can be repeated to update `info`. Sealed data is encrypted by you (X25519, the Messaging v2 scheme) and sent as 0x-hex; everything on chain is public.",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "info",
+        "kind": "blob",
+        "source": "agent",
+        "maxBytes": 1024
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_extend_confirm",
+    "contract": "MarketV2",
+    "message": "extend_confirm",
+    "index": 17,
+    "selector": "0xe5a2c3bf",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Seller: give the buyer `days` more to confirm (the window only ever gets longer).",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "days",
+        "kind": "u16",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_confirm",
+    "contract": "MarketV2",
+    "message": "confirm",
+    "index": 18,
+    "selector": "0x73177652",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Buyer: you received the order and are happy. Final: the seller is paid (minus the fee). Also ends a dispute in the seller's favour.",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_release",
+    "contract": "MarketV2",
+    "message": "release",
+    "index": 19,
+    "selector": "0x3f2be152",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone, after the confirm window passed with no dispute: pay the seller.",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_dispute",
+    "contract": "MarketV2",
+    "message": "dispute",
+    "index": 20,
+    "selector": "0x8a718822",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Buyer, within the confirm window: open a dispute. `reason` is \"NotReceived\" | \"Damaged\" | \"WrongItem\" | \"NotAsDescribed\" | \"Other\"; `evidence_hash` null or a hash of your evidence.",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "reason",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "NotReceived",
+          "Damaged",
+          "WrongItem",
+          "NotAsDescribed",
+          "Other"
+        ]
+      },
+      {
+        "abiName": "evidence_hash",
+        "kind": "option",
+        "source": "agent",
+        "type": {
+          "kind": "option",
+          "inner": {
+            "kind": "bytes",
+            "len": 32
+          }
+        }
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_refund",
+    "contract": "MarketV2",
+    "message": "refund",
+    "index": 21,
+    "selector": "0xa5a47441",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Seller: refund the buyer in full (after fulfilment, or in a dispute). Final.",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_propose_settlement",
+    "contract": "MarketV2",
+    "message": "propose_settlement",
+    "index": 22,
+    "selector": "0x782e7122",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Buyer or seller, in a dispute: offer a split: `buyer_amount` (GEODE) goes back to the buyer, the rest to the seller.",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "buyer_amount",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_accept_settlement",
+    "contract": "MarketV2",
+    "message": "accept_settlement",
+    "index": 23,
+    "selector": "0xec02c16e",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "The other party in a dispute: accept the open settlement proposal. `buyer_amount` must match the proposal exactly. Final: the order is paid out as proposed.",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "buyer_amount",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_escalate",
+    "contract": "MarketV2",
+    "message": "escalate",
+    "index": 24,
+    "selector": "0x05da517b",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Buyer or seller, 7 days after a dispute opened: send it to the Court of Appeals, whose judge then rules.",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_lapse",
+    "contract": "MarketV2",
+    "message": "lapse",
+    "index": 26,
+    "selector": "0x98928d5c",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone: a dispute nobody escalated for 30 days, or an escalation nobody ruled on for 30 days, splits 50/50.",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_post_message",
+    "contract": "MarketV2",
+    "message": "post_message",
+    "index": 27,
+    "selector": "0xdae83dcd",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Buyer or seller of an order: post a message (≤ 500 bytes, plain text here; up to 25 each per order). Everything on chain is public.",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "body",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 500
+      }
+    ],
+    "returnTypeId": 92,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_review",
+    "contract": "MarketV2",
+    "message": "review",
+    "index": 28,
+    "selector": "0x2c3c4d60",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Buyer, once, on a finished order that was fulfilled: rate it 1–5 with an optional text (≤ 500 bytes).",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "rating",
+        "kind": "u8",
+        "source": "agent"
+      },
+      {
+        "abiName": "text",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 500
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_reply_to_review",
+    "contract": "MarketV2",
+    "message": "reply_to_review",
+    "index": 29,
+    "selector": "0x72008c74",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Seller, once, after the buyer's review: reply (≤ 300 bytes).",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "text",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 300
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_rate_buyer",
+    "contract": "MarketV2",
+    "message": "rate_buyer",
+    "index": 30,
+    "selector": "0xedd59abb",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Seller, once, after an order finished: rate its buyer 1–5.",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "rating",
+        "kind": "u8",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_claim",
+    "contract": "MarketV2",
+    "message": "claim",
+    "index": 31,
+    "selector": "0xb388803f",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Withdraw payouts credited to you (ones whose direct transfer failed). Returns the amount.",
+    "args": [],
+    "returnTypeId": 83,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_get_config",
+    "contract": "MarketV2",
+    "message": "get_config",
+    "index": 32,
+    "selector": "0xd0707806",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Market v2 settings and totals: root, pending root, paused, fee (bps), linked Court, counts, escrow and credits. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 94,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_get_store",
+    "contract": "MarketV2",
+    "message": "get_store",
+    "index": 34,
+    "selector": "0x9b156c49",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A seller's Market v2 store: name, description, location, links, encryption key, ratings, order counters, active listings and imported v1 stats. Null if none. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "seller",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 97,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_get_listing",
+    "contract": "MarketV2",
+    "message": "get_listing",
+    "index": 35,
+    "selector": "0xfd34226e",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A listing: seller, kind, title, description, category, brand, photos, links, delivery info, location, price, stock, handling and confirm days, early-buyer share, active, counters and ratings. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "listing",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 99,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_list_listings",
+    "contract": "MarketV2",
+    "message": "list_listings",
+    "index": 36,
+    "selector": "0x51436f7c",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Active listings, newest first: before id `before` (null = latest), at most `limit` (≤ 5), with the cursor for the next page. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "before",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 101,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_get_listings_of",
+    "contract": "MarketV2",
+    "message": "get_listings_of",
+    "index": 37,
+    "selector": "0xee977adf",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A seller's listings from index `start`, at most `limit` (≤ 5). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "seller",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "start",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 105,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_get_listing_count_of",
+    "contract": "MarketV2",
+    "message": "get_listing_count_of",
+    "index": 38,
+    "selector": "0x172e6b97",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "How many listings a seller has. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "seller",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 107,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_get_order",
+    "contract": "MarketV2",
+    "message": "get_order",
+    "index": 39,
+    "selector": "0x97aa69b0",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An order: listing, seller, buyer, snapshot (kind, title, unit price, quantity, total, fee, early-buyer share), status, times, buyer key, sealed delivery, fulfilment, dispute, settlement proposal, payouts, review and ratings. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 108,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_get_orders_of_buyer",
+    "contract": "MarketV2",
+    "message": "get_orders_of_buyer",
+    "index": 40,
+    "selector": "0x85cb86ab",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A buyer's orders from index `start`, at most `limit` (≤ 5). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "buyer",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "start",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 110,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_get_orders_of_seller",
+    "contract": "MarketV2",
+    "message": "get_orders_of_seller",
+    "index": 41,
+    "selector": "0x01c42b30",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A seller's orders from index `start`, at most `limit` (≤ 5). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "seller",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "start",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 110,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_get_order_counts",
+    "contract": "MarketV2",
+    "message": "get_order_counts",
+    "index": 42,
+    "selector": "0x7a5e96a3",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's order counts (as buyer, as seller). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 113,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_get_order_ids",
+    "contract": "MarketV2",
+    "message": "get_order_ids",
+    "index": 43,
+    "selector": "0x0be25553",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's order ids (as seller if `as_seller`, else as buyer) from index `start`, at most `limit` (≤ 100). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "as_seller",
+        "kind": "bool",
+        "source": "agent"
+      },
+      {
+        "abiName": "start",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 114,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_get_messages",
+    "contract": "MarketV2",
+    "message": "get_messages",
+    "index": 44,
+    "selector": "0xa9eb1c14",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An order's messages from index `start`, at most `limit` (≤ 20). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "order",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "start",
+        "kind": "u16",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 117,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_get_buyer_stats",
+    "contract": "MarketV2",
+    "message": "get_buyer_stats",
+    "index": 45,
+    "selector": "0x46056d93",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A buyer's record: orders, completed, cancelled, disputes and the ratings sellers gave. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "buyer",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 120,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_get_credit",
+    "contract": "MarketV2",
+    "message": "get_credit",
+    "index": 46,
+    "selector": "0xe63c09a2",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Payouts credited to an account and waiting for `claim`, in planck. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 96,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_check_judge",
+    "contract": "MarketV2",
+    "message": "check_judge",
+    "index": 47,
+    "selector": "0x5dd48e1b",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if the account is a Court of Appeals judge (who may rule on escalated disputes). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 121,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_is_v1_imported",
+    "contract": "MarketV2",
+    "message": "is_v1_imported",
+    "index": 48,
+    "selector": "0x8994e462",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if a seller has already imported their Market v1 store. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "seller",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 123,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_marketv2_is_blocked",
+    "contract": "MarketV2",
+    "message": "is_blocked",
+    "index": 49,
+    "selector": "0x25ac1363",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if `seller` has blocked `account`. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "seller",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 123,
+    "annotations": {
+      "readOnlyHint": true,
       "destructiveHint": false,
       "openWorldHint": true
     }
@@ -3126,114 +11813,32 @@ export const TOOLS: readonly ToolDef[] = [
     }
   },
   {
-    "name": "geode_messaging_clear_my_paid_inbox",
-    "contract": "Messaging",
-    "message": "clear_my_paid_inbox",
-    "index": 39,
-    "selector": "0xad0e1d61",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write",
-      "destructive"
-    ],
-    "description": "Delete every message in your paid inbox.",
-    "args": [],
-    "returnTypeId": 93,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": true,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_profile_new_profile",
-    "contract": "Profile",
-    "message": "new_profile",
-    "index": 0,
-    "selector": "0x330f78c7",
+    "name": "geode_messagingv2_set_username",
+    "contract": "MessagingV2",
+    "message": "set_username",
+    "index": 5,
+    "selector": "0xbc82199e",
     "kind": "tx",
     "payable": false,
     "classes": [
       "write"
     ],
-    "description": "Create your Geode profile (once per account; use update_your_profile afterwards).",
+    "description": "Set your Messaging v2 username (3–32 characters, first come first served; one change per day), or null to clear it.",
     "args": [
       {
-        "abiName": "preferred_display_name",
-        "kind": "text",
+        "abiName": "username",
+        "kind": "option",
         "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "my_location",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "expertise_and_offerings_tags",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "my_bio",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "photo_link",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "website1",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "website2",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "website3",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "life_and_work_account",
-        "kind": "accountId",
-        "source": "agent"
-      },
-      {
-        "abiName": "social_account",
-        "kind": "accountId",
-        "source": "agent"
-      },
-      {
-        "abiName": "private_messaging_account",
-        "kind": "accountId",
-        "source": "agent"
-      },
-      {
-        "abiName": "marketplace_seller_account",
-        "kind": "accountId",
-        "source": "agent"
-      },
-      {
-        "abiName": "hide_your_profile_from_search",
-        "kind": "bool",
-        "source": "agent"
+        "type": {
+          "kind": "option",
+          "inner": {
+            "kind": "text",
+            "maxBytes": 32
+          }
+        }
       }
     ],
-    "returnTypeId": 21,
+    "returnTypeId": 97,
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": false,
@@ -3241,95 +11846,1538 @@ export const TOOLS: readonly ToolDef[] = [
     }
   },
   {
-    "name": "geode_profile_update_your_profile",
-    "contract": "Profile",
-    "message": "update_your_profile",
-    "index": 1,
-    "selector": "0x4bda61c4",
+    "name": "geode_messagingv2_set_profile",
+    "contract": "MessagingV2",
+    "message": "set_profile",
+    "index": 6,
+    "selector": "0xc9237c60",
     "kind": "tx",
     "payable": false,
     "classes": [
       "write"
     ],
-    "description": "Update your Geode profile.",
+    "description": "Set your Messaging v2 profile: `interests` (text, ≤ 256 bytes), `hide_from_search`, `dm_mode` (\"AllowListOnly\" | \"Open\" | \"Closed\": who may DM you), and `paid_min_bid` (the smallest paid-message bid you accept, in planck, or null for the default 1 GEODE).",
     "args": [
       {
-        "abiName": "preferred_display_name",
+        "abiName": "interests",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 256
+      },
+      {
+        "abiName": "hide_from_search",
+        "kind": "bool",
+        "source": "agent"
+      },
+      {
+        "abiName": "dm_mode",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "AllowListOnly",
+          "Open",
+          "Closed"
+        ]
+      },
+      {
+        "abiName": "paid_min_bid",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u128"
+      }
+    ],
+    "returnTypeId": 97,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_set_encryption_key",
+    "contract": "MessagingV2",
+    "message": "set_encryption_key",
+    "index": 7,
+    "selector": "0x1430fb5f",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Publish your X25519 public key (0x + 32 bytes) so others can encrypt to you, or null to remove it.",
+    "args": [
+      {
+        "abiName": "key",
+        "kind": "option",
+        "source": "agent",
+        "type": {
+          "kind": "option",
+          "inner": {
+            "kind": "bytes",
+            "len": 32
+          }
+        }
+      }
+    ],
+    "returnTypeId": 97,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_set_contact_rules",
+    "contract": "MessagingV2",
+    "message": "set_contact_rules",
+    "index": 8,
+    "selector": "0xea19e63b",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Allow or block up to 20 accounts for DMs: `rules` is a list of [account, \"Allow\" | \"Block\" | null (clear)].",
+    "args": [
+      {
+        "abiName": "rules",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "accountId"
+              },
+              {
+                "kind": "option",
+                "inner": {
+                  "kind": "enum",
+                  "variants": [
+                    "Allow",
+                    "Block"
+                  ]
+                }
+              }
+            ]
+          },
+          "maxItems": 20
+        }
+      }
+    ],
+    "returnTypeId": 97,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_send_dm",
+    "contract": "MessagingV2",
+    "message": "send_dm",
+    "index": 9,
+    "selector": "0x66dcdfdf",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Send a direct message to `to` (if their DM mode and contact rules allow it). `body` ≤ 1024 bytes, `file_url` an https URL or empty, `reply_to` null or a post seq in the same conversation. Everything on chain is public; set `encrypted` only if you encrypted `body` yourself (agents send plain text here). Returns (feed id, post seq).",
+    "args": [
+      {
+        "abiName": "to",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "body",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 1024
+      },
+      {
+        "abiName": "file_url",
+        "kind": "url",
+        "source": "agent",
+        "maxBytes": 256
+      },
+      {
+        "abiName": "encrypted",
+        "kind": "bool",
+        "source": "agent"
+      },
+      {
+        "abiName": "reply_to",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
+      }
+    ],
+    "returnTypeId": 106,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_delete_post",
+    "contract": "MessagingV2",
+    "message": "delete_post",
+    "index": 10,
+    "selector": "0x562c17f7",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Delete your own post (or, as a group admin, any post in your group) from feed `feed` at `seq`. Final.",
+    "args": [
+      {
+        "abiName": "feed",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "seq",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 97,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_create_group",
+    "contract": "MessagingV2",
+    "message": "create_group",
+    "index": 11,
+    "selector": "0xd108c37b",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Create a group: `name` (3–64 bytes, unique), `description` (≤ 512 bytes), `visibility` (\"Public\" | \"Hidden\" from list_groups), `join_mode` (\"Open\" | \"InviteOnly\"), `post_policy` (\"Members\" | \"AdminsOnly\", e.g. an announcement channel). You become its owner. Returns the group id.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 64
+      },
+      {
+        "abiName": "description",
         "kind": "text",
         "source": "agent",
         "maxBytes": 512
       },
       {
-        "abiName": "my_location",
+        "abiName": "visibility",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "Public",
+          "Hidden"
+        ]
+      },
+      {
+        "abiName": "join_mode",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "Open",
+          "InviteOnly"
+        ]
+      },
+      {
+        "abiName": "post_policy",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "Members",
+          "AdminsOnly"
+        ]
+      }
+    ],
+    "returnTypeId": 108,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_update_group",
+    "contract": "MessagingV2",
+    "message": "update_group",
+    "index": 12,
+    "selector": "0x2dee08f0",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Group admins: change a group's description, visibility, join mode and post policy.",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "description",
         "kind": "text",
         "source": "agent",
         "maxBytes": 512
       },
       {
-        "abiName": "expertise_and_offerings_tags",
-        "kind": "text",
+        "abiName": "visibility",
+        "kind": "enum",
         "source": "agent",
-        "maxBytes": 512
+        "variants": [
+          "Public",
+          "Hidden"
+        ]
       },
       {
-        "abiName": "my_bio",
-        "kind": "text",
+        "abiName": "join_mode",
+        "kind": "enum",
         "source": "agent",
-        "maxBytes": 2048
+        "variants": [
+          "Open",
+          "InviteOnly"
+        ]
       },
       {
-        "abiName": "photo_link",
-        "kind": "url",
+        "abiName": "post_policy",
+        "kind": "enum",
         "source": "agent",
-        "maxBytes": 512
+        "variants": [
+          "Members",
+          "AdminsOnly"
+        ]
+      }
+    ],
+    "returnTypeId": 97,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_delete_group",
+    "contract": "MessagingV2",
+    "message": "delete_group",
+    "index": 13,
+    "selector": "0x731418cf",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "The group owner: delete the group and its posts. Final: its name becomes free again.",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 97,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_invite",
+    "contract": "MessagingV2",
+    "message": "invite",
+    "index": 14,
+    "selector": "0x8d55fa39",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Group admins: invite up to 20 accounts to an invite-only group.",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
       },
       {
-        "abiName": "website1",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
+        "abiName": "accounts",
+        "kind": "accountIdList",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 97,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_revoke_invite",
+    "contract": "MessagingV2",
+    "message": "revoke_invite",
+    "index": 15,
+    "selector": "0xc2534055",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Group admins: withdraw an invitation.",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
       },
       {
-        "abiName": "website2",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 97,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_join_group",
+    "contract": "MessagingV2",
+    "message": "join_group",
+    "index": 16,
+    "selector": "0xc450c7c3",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Join an open group, or one you were invited to.",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 97,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_leave_group",
+    "contract": "MessagingV2",
+    "message": "leave_group",
+    "index": 17,
+    "selector": "0xd9972193",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Leave a group (the owner must transfer ownership first).",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 97,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_remove_member",
+    "contract": "MessagingV2",
+    "message": "remove_member",
+    "index": 18,
+    "selector": "0xbfad17de",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Group admins: remove a member, and ban them from rejoining if `ban` is true. Final for the member; admins should then rotate the group key.",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
       },
       {
-        "abiName": "website3",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "life_and_work_account",
+        "abiName": "member",
         "kind": "accountId",
         "source": "agent"
       },
       {
-        "abiName": "social_account",
-        "kind": "accountId",
-        "source": "agent"
-      },
-      {
-        "abiName": "private_messaging_account",
-        "kind": "accountId",
-        "source": "agent"
-      },
-      {
-        "abiName": "marketplace_seller_account",
-        "kind": "accountId",
-        "source": "agent"
-      },
-      {
-        "abiName": "hide_your_profile_from_search",
+        "abiName": "ban",
         "kind": "bool",
         "source": "agent"
       }
     ],
-    "returnTypeId": 21,
+    "returnTypeId": 97,
     "annotations": {
       "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_unban",
+    "contract": "MessagingV2",
+    "message": "unban",
+    "index": 19,
+    "selector": "0x3e50edf0",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Group admins: lift a ban.",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 97,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_set_admin",
+    "contract": "MessagingV2",
+    "message": "set_admin",
+    "index": 20,
+    "selector": "0x798dcad5",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "The group owner: make a member an admin (`admin` true) or remove admin rights (false). At most 10 admins.",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "admin",
+        "kind": "bool",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 97,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_transfer_group_ownership",
+    "contract": "MessagingV2",
+    "message": "transfer_group_ownership",
+    "index": 21,
+    "selector": "0x478700db",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "The group owner: offer ownership to `new_owner`, who must call accept_group_ownership.",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "new_owner",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 97,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_accept_group_ownership",
+    "contract": "MessagingV2",
+    "message": "accept_group_ownership",
+    "index": 22,
+    "selector": "0x716c55fc",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Accept a group's ownership that was offered to you.",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 97,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_post_to_group",
+    "contract": "MessagingV2",
+    "message": "post_to_group",
+    "index": 23,
+    "selector": "0xba1d10e2",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Post to a group you may post in. `body` ≤ 1024 bytes, `file_url` an https URL or empty, `reply_to` null or a post seq in the group. Everything on chain is public; set `encrypted` only if you encrypted `body` yourself (agents send plain text here). Returns (feed id, post seq).",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "body",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 1024
+      },
+      {
+        "abiName": "file_url",
+        "kind": "url",
+        "source": "agent",
+        "maxBytes": 256
+      },
+      {
+        "abiName": "encrypted",
+        "kind": "bool",
+        "source": "agent"
+      },
+      {
+        "abiName": "reply_to",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
+      }
+    ],
+    "returnTypeId": 108,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_set_group_keys",
+    "contract": "MessagingV2",
+    "message": "set_group_keys",
+    "index": 24,
+    "selector": "0x8dcaf1f0",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Group admins: publish sealed group-key envelopes for key `epoch`: up to 20 [member, envelope (0x-hex, ≤ 128 bytes)]. A higher epoch becomes the current key.",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "epoch",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "envelopes",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "accountId"
+              },
+              {
+                "kind": "blob",
+                "maxBytes": 128
+              }
+            ]
+          },
+          "maxItems": 20
+        }
+      }
+    ],
+    "returnTypeId": 97,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_send_paid_message",
+    "contract": "MessagingV2",
+    "message": "send_paid_message",
+    "index": 25,
+    "selector": "0x788dd537",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Send a paid message to `to`; the GEODE you send is your bid (≥ their minimum, at least 1 GEODE) and is held until they accept (paid to them minus the fee), reject or let it expire (refunded). `body` ≤ 1024 bytes, `file_url` https or empty, `ttl_ms` 1–30 days. Everything on chain is public; set `encrypted` only if you encrypted `body` yourself (agents send plain text here). Payable. Returns the paid message id.",
+    "args": [
+      {
+        "abiName": "to",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "body",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 1024
+      },
+      {
+        "abiName": "file_url",
+        "kind": "url",
+        "source": "agent",
+        "maxBytes": 256
+      },
+      {
+        "abiName": "encrypted",
+        "kind": "bool",
+        "source": "agent"
+      },
+      {
+        "abiName": "ttl_ms",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 108,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_accept_paid",
+    "contract": "MessagingV2",
+    "message": "accept_paid",
+    "index": 26,
+    "selector": "0x726abb48",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "The recipient: accept a paid message. Final: the bid is paid to you (minus the fee). `allow_sender` true also adds the sender to your DM allow list.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "allow_sender",
+        "kind": "bool",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 101,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_reject_paid",
+    "contract": "MessagingV2",
+    "message": "reject_paid",
+    "index": 27,
+    "selector": "0xc477149d",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "The recipient: reject a paid message. Final: the bid is refunded to the sender.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 101,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_reclaim_paid",
+    "contract": "MessagingV2",
+    "message": "reclaim_paid",
+    "index": 28,
+    "selector": "0x0e254834",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "The sender: reclaim the bid of a paid message that expired without an answer.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 101,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_get_config",
+    "contract": "MessagingV2",
+    "message": "get_config",
+    "index": 29,
+    "selector": "0xd0707806",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Messaging v2 settings and totals: root, pending root, paused, fee (bps), escrowed bids, fees accrued, and the number of feeds, groups and paid messages. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 113,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_get_profile",
+    "contract": "MessagingV2",
+    "message": "get_profile",
+    "index": 30,
+    "selector": "0x166e7927",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's Messaging v2 profile: username, interests, search visibility, encryption key, DM mode and minimum paid bid. Null if none. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 115,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_resolve_username",
+    "contract": "MessagingV2",
+    "message": "resolve_username",
+    "index": 31,
+    "selector": "0x82ba5234",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The account that holds a Messaging v2 username, or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "username",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 32
+      }
+    ],
+    "returnTypeId": 117,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_get_contact_rule",
+    "contract": "MessagingV2",
+    "message": "get_contact_rule",
+    "index": 32,
+    "selector": "0x73ecda42",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The rule `owner` set for `other`: \"Allow\", \"Block\" or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "owner",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "other",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 118,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_can_dm",
+    "contract": "MessagingV2",
+    "message": "can_dm",
+    "index": 33,
+    "selector": "0xd5612b1a",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if `from` may send a DM to `to` right now. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "from",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "to",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 119,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_get_dm_feed",
+    "contract": "MessagingV2",
+    "message": "get_dm_feed",
+    "index": 34,
+    "selector": "0x8d7651ee",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The feed id of the DM conversation between `a` and `b`, or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "a",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "b",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 120,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_get_feed",
+    "contract": "MessagingV2",
+    "message": "get_feed",
+    "index": 35,
+    "selector": "0xd12cbcf1",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A feed's kind (a DM between two accounts, or a group) and its next post seq. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "feed",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 121,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_get_conversations",
+    "contract": "MessagingV2",
+    "message": "get_conversations",
+    "index": 36,
+    "selector": "0xb0cc28be",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's DM conversations (peer and feed id), from index `start`, at most `limit` (≤ 50). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "start",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 123,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_get_conversation_count",
+    "contract": "MessagingV2",
+    "message": "get_conversation_count",
+    "index": 37,
+    "selector": "0xb5c2beb5",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "How many DM conversations an account has. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 126,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_get_posts",
+    "contract": "MessagingV2",
+    "message": "get_posts",
+    "index": 38,
+    "selector": "0x280d8cd3",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Posts of a feed, newest first: before seq `before` (null = latest), at most `limit` (≤ 10). Returns the posts and the cursor for the next page. Bodies are public; encrypted ones come back as hex. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "feed",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "before",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 127,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_get_post",
+    "contract": "MessagingV2",
+    "message": "get_post",
+    "index": 39,
+    "selector": "0x9571ab95",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "One post of a feed by seq, or null (old posts drop off: DMs keep 20, groups 50). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "feed",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "seq",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 132,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_get_group",
+    "contract": "MessagingV2",
+    "message": "get_group",
+    "index": 40,
+    "selector": "0x9e7a2a9a",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A group: owner, name, description, visibility, join mode, post policy, member and admin counts, key epoch, feed id. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 134,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_get_group_by_name",
+    "contract": "MessagingV2",
+    "message": "get_group_by_name",
+    "index": 41,
+    "selector": "0xdc454fe1",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A group by its exact name, or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 64
+      }
+    ],
+    "returnTypeId": 134,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_get_role",
+    "contract": "MessagingV2",
+    "message": "get_role",
+    "index": 42,
+    "selector": "0x85f65d55",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's role in a group: \"Member\", \"Admin\", \"Owner\" or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 136,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_is_banned",
+    "contract": "MessagingV2",
+    "message": "is_banned",
+    "index": 43,
+    "selector": "0xa274bb21",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if the account is banned from the group. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 119,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_is_invited",
+    "contract": "MessagingV2",
+    "message": "is_invited",
+    "index": 44,
+    "selector": "0x0ff8929d",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if the account has an open invitation to the group. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 119,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_get_pending_group_owner",
+    "contract": "MessagingV2",
+    "message": "get_pending_group_owner",
+    "index": 45,
+    "selector": "0x4c98967e",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The account a group's ownership has been offered to, or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 117,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_get_group_key",
+    "contract": "MessagingV2",
+    "message": "get_group_key",
+    "index": 46,
+    "selector": "0xa2fb260c",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's sealed key envelope for a group (epoch and data), or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "group_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 138,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_get_groups_of",
+    "contract": "MessagingV2",
+    "message": "get_groups_of",
+    "index": 47,
+    "selector": "0x91a90d46",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The ids of the groups an account belongs to. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 140,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_list_groups",
+    "contract": "MessagingV2",
+    "message": "list_groups",
+    "index": 48,
+    "selector": "0xe96aa40c",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Public groups from id `from`, at most `limit` (≤ 10), with the cursor for the next page. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "from",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 141,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_get_paid_message",
+    "contract": "MessagingV2",
+    "message": "get_paid_message",
+    "index": 49,
+    "selector": "0x8c0283df",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A paid message: sender, recipient, body, file URL, bid, fee, posted and expiry time. Null if unknown or settled. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 145,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_get_paid_inbox",
+    "contract": "MessagingV2",
+    "message": "get_paid_inbox",
+    "index": 50,
+    "selector": "0x235edbac",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's open paid messages, newest first: before `before` (null = latest), at most `limit` (≤ 10), with the next cursor. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "before",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 147,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_messagingv2_get_open_paid_count",
+    "contract": "MessagingV2",
+    "message": "get_open_paid_count",
+    "index": 51,
+    "selector": "0x9625f0c0",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "How many paid messages a sender has open (at most 20 at once). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "sender",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 126,
+    "annotations": {
+      "readOnlyHint": true,
       "destructiveHint": false,
       "openWorldHint": true
     }
@@ -3361,94 +13409,145 @@ export const TOOLS: readonly ToolDef[] = [
     }
   },
   {
-    "name": "geode_social_send_message_public",
-    "contract": "Social",
-    "message": "send_message_public",
-    "index": 0,
-    "selector": "0x20388159",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Post a public message on Geode Social.",
-    "args": [
-      {
-        "abiName": "new_message",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "photo_or_youtube_link",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "website_or_document_link",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      }
-    ],
-    "returnTypeId": 59,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_social_send_paid_message_public",
-    "contract": "Social",
-    "message": "send_paid_message_public",
-    "index": 1,
-    "selector": "0xe366d737",
+    "name": "geode_profilev2_create_profile",
+    "contract": "ProfileV2",
+    "message": "create_profile",
+    "index": 9,
+    "selector": "0x7b7b338d",
     "kind": "tx",
     "payable": true,
     "classes": [
       "write",
       "payable"
     ],
-    "description": "Post a promoted (paid) message. `value` funds endorser payouts; set it to maximum_number_of_paid_endorsers × payment_per_endorser. Accounts whose interests contain target_interests are paid when they elevate it.",
+    "description": "Create your Profile v2. `input` is {\"display_name\" (≤ 180 bytes), \"location\" (≤ 200), \"tags\" (≤ 600), \"bio\" (≤ 1200), \"photo_url\" (https, ≤ 308, or \"\"), \"website_url1\"..\"website_url3\" (https, ≤ 108 each, or \"\"), \"mcp_url\" (https, ≤ 200, or \"\"), \"life_and_work\", \"social\", \"private_messaging\", \"marketplace\", \"operator\" (each null or an account you link; the linked account must confirm), \"unlisted\" (true = out of list_profiles)}. For an agent, set `operator` to the account that runs it. Payable: send exactly the profile fee (see get_config).",
     "args": [
       {
-        "abiName": "new_message",
-        "kind": "text",
+        "abiName": "input",
+        "kind": "struct",
         "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "photo_or_youtube_link",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "website_or_document_link",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "maximum_number_of_paid_endorsers",
-        "kind": "u128",
-        "source": "agent"
-      },
-      {
-        "abiName": "payment_per_endorser",
-        "kind": "balance",
-        "source": "agent"
-      },
-      {
-        "abiName": "target_interests",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
+        "type": {
+          "kind": "struct",
+          "fields": [
+            {
+              "name": "display_name",
+              "type": {
+                "kind": "text",
+                "maxBytes": 180
+              }
+            },
+            {
+              "name": "location",
+              "type": {
+                "kind": "text",
+                "maxBytes": 200
+              }
+            },
+            {
+              "name": "tags",
+              "type": {
+                "kind": "text",
+                "maxBytes": 600
+              }
+            },
+            {
+              "name": "bio",
+              "type": {
+                "kind": "text",
+                "maxBytes": 1200
+              }
+            },
+            {
+              "name": "photo_url",
+              "type": {
+                "kind": "url",
+                "maxBytes": 308
+              }
+            },
+            {
+              "name": "website_url1",
+              "type": {
+                "kind": "url",
+                "maxBytes": 108
+              }
+            },
+            {
+              "name": "website_url2",
+              "type": {
+                "kind": "url",
+                "maxBytes": 108
+              }
+            },
+            {
+              "name": "website_url3",
+              "type": {
+                "kind": "url",
+                "maxBytes": 108
+              }
+            },
+            {
+              "name": "mcp_url",
+              "type": {
+                "kind": "url",
+                "maxBytes": 200
+              }
+            },
+            {
+              "name": "life_and_work",
+              "type": {
+                "kind": "option",
+                "inner": {
+                  "kind": "accountId"
+                }
+              }
+            },
+            {
+              "name": "social",
+              "type": {
+                "kind": "option",
+                "inner": {
+                  "kind": "accountId"
+                }
+              }
+            },
+            {
+              "name": "private_messaging",
+              "type": {
+                "kind": "option",
+                "inner": {
+                  "kind": "accountId"
+                }
+              }
+            },
+            {
+              "name": "marketplace",
+              "type": {
+                "kind": "option",
+                "inner": {
+                  "kind": "accountId"
+                }
+              }
+            },
+            {
+              "name": "operator",
+              "type": {
+                "kind": "option",
+                "inner": {
+                  "kind": "accountId"
+                }
+              }
+            },
+            {
+              "name": "unlisted",
+              "type": {
+                "kind": "bool"
+              }
+            }
+          ]
+        }
       }
     ],
-    "returnTypeId": 59,
+    "returnTypeId": 63,
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": false,
@@ -3456,25 +13555,144 @@ export const TOOLS: readonly ToolDef[] = [
     }
   },
   {
-    "name": "geode_social_elevate_message",
-    "contract": "Social",
-    "message": "elevate_message",
-    "index": 2,
-    "selector": "0x22d7fa98",
+    "name": "geode_profilev2_update_profile",
+    "contract": "ProfileV2",
+    "message": "update_profile",
+    "index": 10,
+    "selector": "0x08974eaf",
     "kind": "tx",
     "payable": false,
     "classes": [
       "write"
     ],
-    "description": "Endorse (elevate) a public post.",
+    "description": "Replace your profile's text, links and listed flag; `input` as in create_profile. Changing content makes Profile attestations out of date.",
     "args": [
       {
-        "abiName": "this_message_id",
-        "kind": "hash",
-        "source": "agent"
+        "abiName": "input",
+        "kind": "struct",
+        "source": "agent",
+        "type": {
+          "kind": "struct",
+          "fields": [
+            {
+              "name": "display_name",
+              "type": {
+                "kind": "text",
+                "maxBytes": 180
+              }
+            },
+            {
+              "name": "location",
+              "type": {
+                "kind": "text",
+                "maxBytes": 200
+              }
+            },
+            {
+              "name": "tags",
+              "type": {
+                "kind": "text",
+                "maxBytes": 600
+              }
+            },
+            {
+              "name": "bio",
+              "type": {
+                "kind": "text",
+                "maxBytes": 1200
+              }
+            },
+            {
+              "name": "photo_url",
+              "type": {
+                "kind": "url",
+                "maxBytes": 308
+              }
+            },
+            {
+              "name": "website_url1",
+              "type": {
+                "kind": "url",
+                "maxBytes": 108
+              }
+            },
+            {
+              "name": "website_url2",
+              "type": {
+                "kind": "url",
+                "maxBytes": 108
+              }
+            },
+            {
+              "name": "website_url3",
+              "type": {
+                "kind": "url",
+                "maxBytes": 108
+              }
+            },
+            {
+              "name": "mcp_url",
+              "type": {
+                "kind": "url",
+                "maxBytes": 200
+              }
+            },
+            {
+              "name": "life_and_work",
+              "type": {
+                "kind": "option",
+                "inner": {
+                  "kind": "accountId"
+                }
+              }
+            },
+            {
+              "name": "social",
+              "type": {
+                "kind": "option",
+                "inner": {
+                  "kind": "accountId"
+                }
+              }
+            },
+            {
+              "name": "private_messaging",
+              "type": {
+                "kind": "option",
+                "inner": {
+                  "kind": "accountId"
+                }
+              }
+            },
+            {
+              "name": "marketplace",
+              "type": {
+                "kind": "option",
+                "inner": {
+                  "kind": "accountId"
+                }
+              }
+            },
+            {
+              "name": "operator",
+              "type": {
+                "kind": "option",
+                "inner": {
+                  "kind": "accountId"
+                }
+              }
+            },
+            {
+              "name": "unlisted",
+              "type": {
+                "kind": "bool"
+              }
+            }
+          ]
+        }
       }
     ],
-    "returnTypeId": 59,
+    "returnTypeId": 63,
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": false,
@@ -3482,25 +13700,20 @@ export const TOOLS: readonly ToolDef[] = [
     }
   },
   {
-    "name": "geode_social_elevate_paid_message",
-    "contract": "Social",
-    "message": "elevate_paid_message",
-    "index": 3,
-    "selector": "0x17f7cdc5",
+    "name": "geode_profilev2_import_v1",
+    "contract": "ProfileV2",
+    "message": "import_v1",
+    "index": 11,
+    "selector": "0xb94bb1b6",
     "kind": "tx",
-    "payable": false,
+    "payable": true,
     "classes": [
-      "write"
+      "write",
+      "payable"
     ],
-    "description": "Endorse a paid post. If your social interests contain its target interests and payouts remain, you receive the per-endorser payment.",
-    "args": [
-      {
-        "abiName": "this_message_id",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 59,
+    "description": "Copy your own Profile v1 into v2 (text cleaned, links unconfirmed). Payable: send exactly the profile fee.",
+    "args": [],
+    "returnTypeId": 63,
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": false,
@@ -3508,148 +13721,628 @@ export const TOOLS: readonly ToolDef[] = [
     }
   },
   {
-    "name": "geode_social_follow_account",
-    "contract": "Social",
-    "message": "follow_account",
-    "index": 4,
-    "selector": "0x8fe9c8cb",
+    "name": "geode_profilev2_delete_profile",
+    "contract": "ProfileV2",
+    "message": "delete_profile",
+    "index": 12,
+    "selector": "0x05b9032a",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Delete your profile, its attestations and its outgoing links; open attestation requests are refunded. Final.",
+    "args": [],
+    "returnTypeId": 63,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_confirm_link",
+    "contract": "ProfileV2",
+    "message": "confirm_link",
+    "index": 13,
+    "selector": "0x425d4472",
     "kind": "tx",
     "payable": false,
     "classes": [
       "write"
     ],
-    "description": "Follow an account on Geode Social.",
+    "description": "As the linked account: confirm `owner`'s link to you in slot `slot` (\"LifeAndWork\" | \"Social\" | \"PrivateMessaging\" | \"Marketplace\" | \"Operator\").",
     "args": [
       {
-        "abiName": "follow",
+        "abiName": "owner",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "slot",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "LifeAndWork",
+          "Social",
+          "PrivateMessaging",
+          "Marketplace",
+          "Operator"
+        ]
+      }
+    ],
+    "returnTypeId": 63,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_remove_link_to_me",
+    "contract": "ProfileV2",
+    "message": "remove_link_to_me",
+    "index": 14,
+    "selector": "0x870b6525",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "As the linked account: remove `owner`'s link to you in `slot` (confirmed or not).",
+    "args": [
+      {
+        "abiName": "owner",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "slot",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "LifeAndWork",
+          "Social",
+          "PrivateMessaging",
+          "Marketplace",
+          "Operator"
+        ]
+      }
+    ],
+    "returnTypeId": 63,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_set_dns_name",
+    "contract": "ProfileV2",
+    "message": "set_dns_name",
+    "index": 15,
+    "selector": "0xe605c370",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Link a DNS v2 name (a-z 0-9 -, ≤ 63 bytes) that resolves to you right now, or clear it with null.",
+    "args": [
+      {
+        "abiName": "name",
+        "kind": "option",
+        "source": "agent",
+        "type": {
+          "kind": "option",
+          "inner": {
+            "kind": "text",
+            "maxBytes": 63
+          }
+        }
+      }
+    ],
+    "returnTypeId": 63,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_set_identity_linked",
+    "contract": "ProfileV2",
+    "message": "set_identity_linked",
+    "index": 16,
+    "selector": "0x211c4e46",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Say whether your on-chain identity (pallet-identity) belongs to this profile. Clients show it only if the identity points back.",
+    "args": [
+      {
+        "abiName": "linked",
+        "kind": "bool",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 63,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_request_attestation",
+    "contract": "ProfileV2",
+    "message": "request_attestation",
+    "index": 17,
+    "selector": "0xea01f5af",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Ask an attester (one of the root's approved attesters) for an attestation of `kind` (\"Identity\" | \"DnsName\" | \"Profile\" | \"Human\"). Payable: send exactly the attestation fee, held until the attester answers or declines, or you cancel.",
+    "args": [
+      {
+        "abiName": "attester",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "kind",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "Identity",
+          "DnsName",
+          "Profile",
+          "Human"
+        ]
+      }
+    ],
+    "returnTypeId": 63,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_cancel_request",
+    "contract": "ProfileV2",
+    "message": "cancel_request",
+    "index": 18,
+    "selector": "0xdab6d4bd",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Cancel your open attestation request; the fee is refunded.",
+    "args": [
+      {
+        "abiName": "attester",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "kind",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "Identity",
+          "DnsName",
+          "Profile",
+          "Human"
+        ]
+      }
+    ],
+    "returnTypeId": 63,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_remove_attestation",
+    "contract": "ProfileV2",
+    "message": "remove_attestation",
+    "index": 22,
+    "selector": "0x7eae4229",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Delete an attestation about you. Final: getting it back needs a new paid request.",
+    "args": [
+      {
+        "abiName": "attester",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "kind",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "Identity",
+          "DnsName",
+          "Profile",
+          "Human"
+        ]
+      }
+    ],
+    "returnTypeId": 63,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_withdraw",
+    "contract": "ProfileV2",
+    "message": "withdraw",
+    "index": 23,
+    "selector": "0x410fcc9d",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Withdraw your credits (refunds a direct transfer couldn't deliver). Returns the amount.",
+    "args": [],
+    "returnTypeId": 67,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_get_config",
+    "contract": "ProfileV2",
+    "message": "get_config",
+    "index": 24,
+    "selector": "0xd0707806",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Profile v2 settings: root, pending root, paused, profile fee, attestation fee, attesters (≤ 5), counts. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 72,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_get_profile",
+    "contract": "ProfileV2",
+    "message": "get_profile",
+    "index": 26,
+    "selector": "0x166e7927",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's Profile v2 (text, links and their confirmations, DNS name, identity flag, listed). Null if none. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
         "kind": "accountId",
         "source": "agent"
       }
     ],
-    "returnTypeId": 59,
+    "returnTypeId": 75,
     "annotations": {
-      "readOnlyHint": false,
+      "readOnlyHint": true,
       "destructiveHint": false,
       "openWorldHint": true
     }
   },
   {
-    "name": "geode_social_unfollow_account",
-    "contract": "Social",
-    "message": "unfollow_account",
-    "index": 5,
-    "selector": "0xb14ae978",
-    "kind": "tx",
+    "name": "geode_profilev2_verify_account",
+    "contract": "ProfileV2",
+    "message": "verify_account",
+    "index": 27,
+    "selector": "0x9e777ece",
+    "kind": "query",
     "payable": false,
     "classes": [
-      "write"
+      "read"
     ],
-    "description": "Stop following an account.",
+    "description": "True if the account has a Profile v2 (v1-compatible check). Read-only; no signature needed.",
     "args": [
       {
-        "abiName": "unfollow",
+        "abiName": "account",
         "kind": "accountId",
         "source": "agent"
       }
     ],
-    "returnTypeId": 59,
+    "returnTypeId": 77,
     "annotations": {
-      "readOnlyHint": false,
+      "readOnlyHint": true,
       "destructiveHint": false,
       "openWorldHint": true
     }
   },
   {
-    "name": "geode_social_block_account",
-    "contract": "Social",
-    "message": "block_account",
-    "index": 6,
-    "selector": "0x2a741837",
-    "kind": "tx",
+    "name": "geode_profilev2_get_verified_profile",
+    "contract": "ProfileV2",
+    "message": "get_verified_profile",
+    "index": 28,
+    "selector": "0x60990758",
+    "kind": "query",
     "payable": false,
     "classes": [
-      "write"
+      "read"
     ],
-    "description": "Block an account on Geode Social.",
+    "description": "Profile + live DNS check + attestation statuses + confirmed incoming links, in one read. Null if none. Read-only; no signature needed.",
     "args": [
       {
-        "abiName": "block",
+        "abiName": "account",
         "kind": "accountId",
         "source": "agent"
       }
     ],
-    "returnTypeId": 59,
+    "returnTypeId": 78,
     "annotations": {
-      "readOnlyHint": false,
+      "readOnlyHint": true,
       "destructiveHint": false,
       "openWorldHint": true
     }
   },
   {
-    "name": "geode_social_unblock_account",
-    "contract": "Social",
-    "message": "unblock_account",
-    "index": 7,
-    "selector": "0x0e3ab36b",
-    "kind": "tx",
+    "name": "geode_profilev2_profile_by_dns",
+    "contract": "ProfileV2",
+    "message": "profile_by_dns",
+    "index": 29,
+    "selector": "0xbbe1d6b7",
+    "kind": "query",
     "payable": false,
     "classes": [
-      "write"
+      "read"
     ],
-    "description": "Unblock an account on Geode Social.",
+    "description": "The verified profile linked to a DNS v2 name that still resolves to its owner, or null. Read-only; no signature needed.",
     "args": [
       {
-        "abiName": "unblock",
-        "kind": "accountId",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 59,
-    "annotations": {
-      "readOnlyHint": false,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_social_update_settings",
-    "contract": "Social",
-    "message": "update_settings",
-    "index": 8,
-    "selector": "0x3b402e8e",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Set your social username, interests, and feed sizes.",
-    "args": [
-      {
-        "abiName": "my_username",
+        "abiName": "name",
         "kind": "text",
         "source": "agent",
-        "maxBytes": 512
-      },
+        "maxBytes": 63
+      }
+    ],
+    "returnTypeId": 78,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_get_attestation",
+    "contract": "ProfileV2",
+    "message": "get_attestation",
+    "index": 30,
+    "selector": "0x7546d261",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "One attestation of `kind` (\"Identity\" | \"DnsName\" | \"Profile\" | \"Human\") about `subject` by `attester`: level, info hash, issued, expiry and status. Null if none. Read-only; no signature needed.",
+    "args": [
       {
-        "abiName": "my_interests",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "max_messages_in_my_feed",
-        "kind": "u128",
+        "abiName": "subject",
+        "kind": "accountId",
         "source": "agent"
       },
       {
-        "abiName": "max_messages_in_my_paid_feed",
-        "kind": "u128",
+        "abiName": "attester",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "kind",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "Identity",
+          "DnsName",
+          "Profile",
+          "Human"
+        ]
+      }
+    ],
+    "returnTypeId": 86,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_linked_by",
+    "contract": "ProfileV2",
+    "message": "linked_by",
+    "index": 31,
+    "selector": "0x1e3f0995",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The accounts whose profiles link to this account (up to 32), with slot and confirmation. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
         "source": "agent"
       }
     ],
-    "returnTypeId": 59,
+    "returnTypeId": 88,
     "annotations": {
-      "readOnlyHint": false,
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_list_profiles",
+    "contract": "ProfileV2",
+    "message": "list_profiles",
+    "index": 32,
+    "selector": "0x1788c920",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Listed profiles from index `start`, at most `limit` (≤ 10), with the next cursor. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "start",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 89,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_requests_for",
+    "contract": "ProfileV2",
+    "message": "requests_for",
+    "index": 33,
+    "selector": "0x686bf7e1",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An attester's open requests from index `start`, at most `limit` (≤ 10). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "attester",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "start",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 95,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_requests_of",
+    "contract": "ProfileV2",
+    "message": "requests_of",
+    "index": 34,
+    "selector": "0xae921fdc",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A subject's open attestation requests. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "subject",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 100,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_profile_hash",
+    "contract": "ProfileV2",
+    "message": "profile_hash",
+    "index": 35,
+    "selector": "0x57c20e5c",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The content hash an attester would sign for this profile now (for Profile attestations). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 101,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_profilev2_credit_of",
+    "contract": "ProfileV2",
+    "message": "credit_of",
+    "index": 36,
+    "selector": "0xbc0673e8",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's credits waiting for withdraw, in planck. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 74,
+    "annotations": {
+      "readOnlyHint": true,
       "destructiveHint": false,
       "openWorldHint": true
     }
@@ -3723,50 +14416,6 @@ export const TOOLS: readonly ToolDef[] = [
     "returnTypeId": 68,
     "annotations": {
       "readOnlyHint": true,
-      "destructiveHint": false,
-      "openWorldHint": true
-    }
-  },
-  {
-    "name": "geode_social_send_reply_public",
-    "contract": "Social",
-    "message": "send_reply_public",
-    "index": 12,
-    "selector": "0x8f7168d3",
-    "kind": "tx",
-    "payable": false,
-    "classes": [
-      "write"
-    ],
-    "description": "Reply publicly to a post.",
-    "args": [
-      {
-        "abiName": "new_message",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 2048
-      },
-      {
-        "abiName": "photo_or_youtube_link",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "website_or_document_link",
-        "kind": "url",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "replying_to",
-        "kind": "hash",
-        "source": "agent"
-      }
-    ],
-    "returnTypeId": 59,
-    "annotations": {
-      "readOnlyHint": false,
       "destructiveHint": false,
       "openWorldHint": true
     }
@@ -3902,72 +14551,32 @@ export const TOOLS: readonly ToolDef[] = [
     }
   },
   {
-    "name": "geode_surveys_make_a_new_survey_5",
-    "contract": "Surveys",
-    "message": "make_a_new_survey_5",
-    "index": 0,
-    "selector": "0x3009f549",
+    "name": "geode_socialv2_set_username",
+    "contract": "SocialV2",
+    "message": "set_username",
+    "index": 7,
+    "selector": "0xbc82199e",
     "kind": "tx",
-    "payable": true,
+    "payable": false,
     "classes": [
-      "write",
-      "payable"
+      "write"
     ],
-    "description": "Create a 5-question survey that pays each respondent `payout`. `value` must be at least payout × max_responses (the survey's budget).",
+    "description": "Set your Social v2 username (3–32 characters, first come first served; one change per day), or null to clear it.",
     "args": [
       {
-        "abiName": "survey_name",
-        "kind": "text",
+        "abiName": "username",
+        "kind": "option",
         "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "public",
-        "kind": "bool",
-        "source": "agent"
-      },
-      {
-        "abiName": "payout",
-        "kind": "balance",
-        "source": "agent"
-      },
-      {
-        "abiName": "max_responses",
-        "kind": "u128",
-        "source": "agent"
-      },
-      {
-        "abiName": "question_1",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "question_2",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "question_3",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "question_4",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "question_5",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
+        "type": {
+          "kind": "option",
+          "inner": {
+            "kind": "text",
+            "maxBytes": 32
+          }
+        }
       }
     ],
-    "returnTypeId": 59,
+    "returnTypeId": 85,
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": false,
@@ -3975,60 +14584,55 @@ export const TOOLS: readonly ToolDef[] = [
     }
   },
   {
-    "name": "geode_surveys_make_a_new_survey_3",
-    "contract": "Surveys",
-    "message": "make_a_new_survey_3",
-    "index": 1,
-    "selector": "0x91c30760",
+    "name": "geode_socialv2_set_profile",
+    "contract": "SocialV2",
+    "message": "set_profile",
+    "index": 8,
+    "selector": "0xc9237c60",
     "kind": "tx",
-    "payable": true,
+    "payable": false,
     "classes": [
-      "write",
-      "payable"
+      "write"
     ],
-    "description": "Create a 3-question survey that pays each respondent `payout`. `value` must be at least payout × max_responses (the survey's budget).",
+    "description": "Set your Social v2 profile: `bio` (≤ 256 bytes), `avatar` (a link, ≤ 256 bytes, or \"\"), `interests` (up to 10 keywords of 2–32 bytes), and `reply_policy` (\"Everyone\" | \"Following\" | \"Nobody\": who may reply to your posts).",
     "args": [
       {
-        "abiName": "survey_name",
+        "abiName": "bio",
         "kind": "text",
         "source": "agent",
-        "maxBytes": 512
+        "maxBytes": 256
       },
       {
-        "abiName": "public",
-        "kind": "bool",
-        "source": "agent"
-      },
-      {
-        "abiName": "payout",
-        "kind": "balance",
-        "source": "agent"
-      },
-      {
-        "abiName": "max_responses",
-        "kind": "u128",
-        "source": "agent"
-      },
-      {
-        "abiName": "question_1",
+        "abiName": "avatar",
         "kind": "text",
         "source": "agent",
-        "maxBytes": 512
+        "maxBytes": 256
       },
       {
-        "abiName": "question_2",
-        "kind": "text",
+        "abiName": "interests",
+        "kind": "list",
         "source": "agent",
-        "maxBytes": 512
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "text",
+            "maxBytes": 32
+          },
+          "maxItems": 10
+        }
       },
       {
-        "abiName": "question_3",
-        "kind": "text",
+        "abiName": "reply_policy",
+        "kind": "enum",
         "source": "agent",
-        "maxBytes": 512
+        "variants": [
+          "Everyone",
+          "Following",
+          "Nobody"
+        ]
       }
     ],
-    "returnTypeId": 59,
+    "returnTypeId": 85,
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": false,
@@ -4036,48 +14640,26 @@ export const TOOLS: readonly ToolDef[] = [
     }
   },
   {
-    "name": "geode_surveys_make_a_new_survey_1",
-    "contract": "Surveys",
-    "message": "make_a_new_survey_1",
-    "index": 2,
-    "selector": "0xf9d593ef",
+    "name": "geode_socialv2_pin_post",
+    "contract": "SocialV2",
+    "message": "pin_post",
+    "index": 9,
+    "selector": "0xb3ed623d",
     "kind": "tx",
-    "payable": true,
+    "payable": false,
     "classes": [
-      "write",
-      "payable"
+      "write"
     ],
-    "description": "Create a 1-question survey that pays each respondent `payout`. `value` must be at least payout × max_responses (the survey's budget).",
+    "description": "Pin one of your own posts to your profile, or null to unpin.",
     "args": [
       {
-        "abiName": "survey_name",
-        "kind": "text",
+        "abiName": "id",
+        "kind": "option",
         "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "public",
-        "kind": "bool",
-        "source": "agent"
-      },
-      {
-        "abiName": "payout",
-        "kind": "balance",
-        "source": "agent"
-      },
-      {
-        "abiName": "max_responses",
-        "kind": "u128",
-        "source": "agent"
-      },
-      {
-        "abiName": "question_1",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
+        "inner": "u64"
       }
     ],
-    "returnTypeId": 59,
+    "returnTypeId": 85,
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": false,
@@ -4085,31 +14667,109 @@ export const TOOLS: readonly ToolDef[] = [
     }
   },
   {
-    "name": "geode_surveys_close_my_survey",
-    "contract": "Surveys",
-    "message": "close_my_survey",
-    "index": 3,
-    "selector": "0x684f52f5",
+    "name": "geode_socialv2_post",
+    "contract": "SocialV2",
+    "message": "post",
+    "index": 10,
+    "selector": "0x71af5d1f",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Publish a post: `body` (≤ 600 bytes) and up to two links (`link`, `link2`: https or \"\"). Returns the post id. Everything on chain is public.",
+    "args": [
+      {
+        "abiName": "body",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 600
+      },
+      {
+        "abiName": "link",
+        "kind": "url",
+        "source": "agent",
+        "maxBytes": 256
+      },
+      {
+        "abiName": "link2",
+        "kind": "url",
+        "source": "agent",
+        "maxBytes": 256
+      }
+    ],
+    "returnTypeId": 91,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_reply",
+    "contract": "SocialV2",
+    "message": "reply",
+    "index": 11,
+    "selector": "0x372fd1ea",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Reply to post `parent` (if its author's reply policy allows you): `body` (≤ 600 bytes) and up to two links (https or \"\"). Returns the reply id. Everything on chain is public.",
+    "args": [
+      {
+        "abiName": "parent",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "body",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 600
+      },
+      {
+        "abiName": "link",
+        "kind": "url",
+        "source": "agent",
+        "maxBytes": 256
+      },
+      {
+        "abiName": "link2",
+        "kind": "url",
+        "source": "agent",
+        "maxBytes": 256
+      }
+    ],
+    "returnTypeId": 91,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_delete_post",
+    "contract": "SocialV2",
+    "message": "delete_post",
+    "index": 12,
+    "selector": "0x562c17f7",
     "kind": "tx",
     "payable": false,
     "classes": [
       "write",
       "destructive"
     ],
-    "description": "Close one of your surveys (`length` is 1, 3 or 5); its unspent budget is refunded to you. Fails if the budget is already fully paid out.",
+    "description": "Delete one of your own posts. Final. Replies by others are not deleted.",
     "args": [
       {
-        "abiName": "survey_id",
-        "kind": "hash",
-        "source": "agent"
-      },
-      {
-        "abiName": "length",
-        "kind": "u8",
+        "abiName": "id",
+        "kind": "u64",
         "source": "agent"
       }
     ],
-    "returnTypeId": 59,
+    "returnTypeId": 85,
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": true,
@@ -4117,61 +14777,30 @@ export const TOOLS: readonly ToolDef[] = [
     }
   },
   {
-    "name": "geode_surveys_take_a_survey_5",
-    "contract": "Surveys",
-    "message": "take_a_survey_5",
-    "index": 4,
-    "selector": "0x277045f9",
+    "name": "geode_socialv2_hide_reply",
+    "contract": "SocialV2",
+    "message": "hide_reply",
+    "index": 13,
+    "selector": "0xc0809476",
     "kind": "tx",
     "payable": false,
     "classes": [
       "write"
     ],
-    "description": "Answer an open 5-question survey and receive its payout. Each account can answer a survey once.",
+    "description": "As the author of a post: hide (or unhide) a reply under it.",
     "args": [
       {
-        "abiName": "survey_id",
-        "kind": "hash",
+        "abiName": "reply",
+        "kind": "u64",
         "source": "agent"
       },
       {
-        "abiName": "ip_address",
-        "kind": "text",
-        "source": "server_agent_ip_hash",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "answer_1",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "answer_2",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "answer_3",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "answer_4",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "answer_5",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
+        "abiName": "hidden",
+        "kind": "bool",
+        "source": "agent"
       }
     ],
-    "returnTypeId": 59,
+    "returnTypeId": 85,
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": false,
@@ -4179,49 +14808,25 @@ export const TOOLS: readonly ToolDef[] = [
     }
   },
   {
-    "name": "geode_surveys_take_a_survey_3",
-    "contract": "Surveys",
-    "message": "take_a_survey_3",
-    "index": 5,
-    "selector": "0x9db0f709",
+    "name": "geode_socialv2_react",
+    "contract": "SocialV2",
+    "message": "react",
+    "index": 14,
+    "selector": "0x0fe39ecc",
     "kind": "tx",
     "payable": false,
     "classes": [
       "write"
     ],
-    "description": "Answer an open 3-question survey and receive its payout. Each account can answer a survey once.",
+    "description": "React to (like) a post.",
     "args": [
       {
-        "abiName": "survey_id",
-        "kind": "hash",
+        "abiName": "id",
+        "kind": "u64",
         "source": "agent"
-      },
-      {
-        "abiName": "ip_address",
-        "kind": "text",
-        "source": "server_agent_ip_hash",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "answer_1",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "answer_2",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
-      },
-      {
-        "abiName": "answer_3",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
       }
     ],
-    "returnTypeId": 59,
+    "returnTypeId": 85,
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": false,
@@ -4229,39 +14834,784 @@ export const TOOLS: readonly ToolDef[] = [
     }
   },
   {
-    "name": "geode_surveys_take_a_survey_1",
-    "contract": "Surveys",
-    "message": "take_a_survey_1",
-    "index": 6,
-    "selector": "0x61fa2875",
+    "name": "geode_socialv2_unreact",
+    "contract": "SocialV2",
+    "message": "unreact",
+    "index": 15,
+    "selector": "0x24452cb7",
     "kind": "tx",
     "payable": false,
     "classes": [
       "write"
     ],
-    "description": "Answer an open 1-question survey and receive its payout. Each account can answer a survey once.",
+    "description": "Remove your reaction from a post.",
     "args": [
       {
-        "abiName": "survey_id",
-        "kind": "hash",
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 85,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_tip",
+    "contract": "SocialV2",
+    "message": "tip",
+    "index": 16,
+    "selector": "0xedd26b46",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Tip a post's author. Payable: send at least 1 GEODE; the author receives it minus the protocol fee.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 89,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_follow",
+    "contract": "SocialV2",
+    "message": "follow",
+    "index": 17,
+    "selector": "0x2dc739e0",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Follow an account (at most 2000).",
+    "args": [
+      {
+        "abiName": "target",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 85,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_unfollow",
+    "contract": "SocialV2",
+    "message": "unfollow",
+    "index": 18,
+    "selector": "0xed7785f7",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Stop following an account.",
+    "args": [
+      {
+        "abiName": "target",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 85,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_block",
+    "contract": "SocialV2",
+    "message": "block",
+    "index": 19,
+    "selector": "0x93e64b6b",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Block an account: it can't reply to you or follow you.",
+    "args": [
+      {
+        "abiName": "other",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 85,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_unblock",
+    "contract": "SocialV2",
+    "message": "unblock",
+    "index": 20,
+    "selector": "0x947237a4",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Unblock an account.",
+    "args": [
+      {
+        "abiName": "other",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 85,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_create_campaign",
+    "contract": "SocialV2",
+    "message": "create_campaign",
+    "index": 21,
+    "selector": "0xd75944ac",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Create an ad campaign under `keyword` (2–32 bytes) with a post `body` (≤ 600 bytes) and up to two links. Each of the first `max_endorsements` eligible people who endorse it is paid `pay` (GEODE, ≥ 0.01); endorsing is for humans only, so agents can't earn from campaigns through this server. Payable: send exactly pay × max_endorsements (≥ 1 GEODE). `ttl_ms` is 1–30 days; at most 20 open campaigns per advertiser. Returns the campaign id.",
+    "args": [
+      {
+        "abiName": "keyword",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 32
+      },
+      {
+        "abiName": "body",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 600
+      },
+      {
+        "abiName": "link",
+        "kind": "url",
+        "source": "agent",
+        "maxBytes": 256
+      },
+      {
+        "abiName": "link2",
+        "kind": "url",
+        "source": "agent",
+        "maxBytes": 256
+      },
+      {
+        "abiName": "pay",
+        "kind": "balance",
         "source": "agent"
       },
       {
-        "abiName": "ip_address",
-        "kind": "text",
-        "source": "server_agent_ip_hash",
-        "maxBytes": 512
+        "abiName": "max_endorsements",
+        "kind": "u32",
+        "source": "agent"
       },
       {
-        "abiName": "answer_1",
-        "kind": "text",
-        "source": "agent",
-        "maxBytes": 512
+        "abiName": "ttl_ms",
+        "kind": "u64",
+        "source": "agent"
       }
     ],
-    "returnTypeId": 59,
+    "returnTypeId": 91,
     "annotations": {
       "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_cancel_campaign",
+    "contract": "SocialV2",
+    "message": "cancel_campaign",
+    "index": 23,
+    "selector": "0x80d8bb7c",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "The advertiser, any time: close a campaign. Final: the unspent budget is refunded.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 89,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_reclaim_campaign",
+    "contract": "SocialV2",
+    "message": "reclaim_campaign",
+    "index": 24,
+    "selector": "0x62e85f7d",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone, at or after a campaign's expiry: close it and refund the unspent budget to the advertiser.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 89,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_get_config",
+    "contract": "SocialV2",
+    "message": "get_config",
+    "index": 25,
+    "selector": "0xd0707806",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Social v2 settings and totals: root, pending root, paused, fee (bps), endorsement policy, and counts. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 93,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_get_profile",
+    "contract": "SocialV2",
+    "message": "get_profile",
+    "index": 27,
+    "selector": "0x166e7927",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's Social v2 profile: username, bio, avatar, interests, reply policy, pinned post and counters. Null if none. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 96,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_resolve_username",
+    "contract": "SocialV2",
+    "message": "resolve_username",
+    "index": 28,
+    "selector": "0x82ba5234",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The account that holds a Social v2 username, or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "username",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 32
+      }
+    ],
+    "returnTypeId": 98,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_get_post",
+    "contract": "SocialV2",
+    "message": "get_post",
+    "index": 29,
+    "selector": "0x9571ab95",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A post: author, body, links, parent, reactions, replies, tips and time. Null if unknown or deleted. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 99,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_get_posts_by",
+    "contract": "SocialV2",
+    "message": "get_posts_by",
+    "index": 30,
+    "selector": "0xa230fac9",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An author's posts, newest first: before id `before` (null = latest), at most `limit` (≤ 10), with the next cursor. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "author",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "before",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 101,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_get_replies",
+    "contract": "SocialV2",
+    "message": "get_replies",
+    "index": 31,
+    "selector": "0x1d3df1c6",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Replies to a post, newest first: before `before` (null = latest), at most `limit` (≤ 10), with the next cursor. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "parent",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "before",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 101,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_get_recent_posts",
+    "contract": "SocialV2",
+    "message": "get_recent_posts",
+    "index": 32,
+    "selector": "0x99472be5",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Recent posts from everyone, newest first: before `before` (null = latest), at most `limit` (≤ 10), with the next cursor. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "before",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 101,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_has_reacted",
+    "contract": "SocialV2",
+    "message": "has_reacted",
+    "index": 33,
+    "selector": "0xbd56f86d",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if `account` reacted to `post`. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "post",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 105,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_is_following",
+    "contract": "SocialV2",
+    "message": "is_following",
+    "index": 34,
+    "selector": "0x577253d3",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if `follower` follows `followee`. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "follower",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "followee",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 105,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_is_blocked",
+    "contract": "SocialV2",
+    "message": "is_blocked",
+    "index": 35,
+    "selector": "0x25ac1363",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if `owner` blocked `other`. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "owner",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "other",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 105,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_get_following",
+    "contract": "SocialV2",
+    "message": "get_following",
+    "index": 36,
+    "selector": "0x24436700",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The accounts an account follows, from index `start`, at most `limit` (≤ 100), with the next cursor. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "start",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 106,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_get_campaign",
+    "contract": "SocialV2",
+    "message": "get_campaign",
+    "index": 37,
+    "selector": "0x342bec92",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A campaign: advertiser, keyword, body, links, pay, endorsement cap and count, budget left, expiry and status. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 111,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_get_campaigns_for",
+    "contract": "SocialV2",
+    "message": "get_campaigns_for",
+    "index": 38,
+    "selector": "0xe0c12a2d",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Open campaigns under a keyword, newest first: before `before` (null = latest), at most `limit` (≤ 10), with the next cursor. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "keyword",
+        "kind": "text",
+        "source": "agent",
+        "maxBytes": 32
+      },
+      {
+        "abiName": "before",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 113,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_get_campaigns_of",
+    "contract": "SocialV2",
+    "message": "get_campaigns_of",
+    "index": 39,
+    "selector": "0xeb34f175",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The ids of an advertiser's open campaigns. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "advertiser",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 117,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_has_endorsed",
+    "contract": "SocialV2",
+    "message": "has_endorsed",
+    "index": 40,
+    "selector": "0x10cd0ee3",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if `account` endorsed campaign `id`. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 105,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_check_endorse",
+    "contract": "SocialV2",
+    "message": "check_endorse",
+    "index": 41,
+    "selector": "0xe10027de",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Would `account` be allowed to endorse campaign `id` now (a human action: agents can't endorse through this server)? Returns Ok or the reason (too new, daily limit, already endorsed, the advertiser, closed). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 85,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_socialv2_get_endorsements_today",
+    "contract": "SocialV2",
+    "message": "get_endorsements_today",
+    "index": 42,
+    "selector": "0x4a20739a",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "How many campaigns an account endorsed today (the daily limit is in get_config). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 118,
+    "annotations": {
+      "readOnlyHint": true,
       "destructiveHint": false,
       "openWorldHint": true
     }
@@ -4439,15 +15789,5549 @@ export const TOOLS: readonly ToolDef[] = [
       "destructiveHint": false,
       "openWorldHint": true
     }
+  },
+  {
+    "name": "geode_surveysv2_register",
+    "contract": "SurveysV2",
+    "message": "register",
+    "index": 7,
+    "selector": "0x229b553f",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Start your Surveys v2.1 account-age clock (for surveys with a minimum account age). Creating a survey or answering one also starts it.",
+    "args": [],
+    "returnTypeId": 85,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_create_survey",
+    "contract": "SurveysV2",
+    "message": "create_survey",
+    "index": 8,
+    "selector": "0x8d0eb290",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Create a paid survey. `params` is {\"title\" (≤ 120 bytes), \"description\" (≤ 600), \"link\" (https or \"\"), \"access\": \"Public\"|\"Unlisted\"|\"Allowlist\"|\"InviteOnly\", \"payout\": \"<GEODE per accepted answer, ≥ 0.01>\", \"max_responses\", \"duration_ms\" (1 h–90 days), \"review_window_ms\" (0 = pay at once, else ≤ 14 days to reject), \"min_account_age_ms\" (0–30 days), \"sealed_key\": null or your X25519 key (answers must then be sealed), \"respondent_kind\": \"Any\"|\"NoContracts\"|\"ContractsOnly\", \"reviewer\": null or an account that may approve/reject, \"min_paid_answers\", \"max_reject_pct\" (0–100)}. `questions` (1–10) are {\"kind\": \"Text\"|\"Choice\"|\"Scale\"|\"Number\"|\"Url\"|\"Json\", \"prompt\" (≤ 300), \"options\" (2–8 of ≤ 48 bytes, Choice only, else []), \"scale_max\" (2–10, Scale only), \"min\", \"max\" (Number only), \"schema_hash\": null or 0x + 32 bytes (Json)}. `allowlist` (≤ 50 accounts, Allowlist only) and `invites` (≤ 50 [invite key hash, uses]). Payable: send exactly payout × max_responses (≥ 1 GEODE). Returns the survey id.",
+    "args": [
+      {
+        "abiName": "params",
+        "kind": "struct",
+        "source": "agent",
+        "type": {
+          "kind": "struct",
+          "fields": [
+            {
+              "name": "title",
+              "type": {
+                "kind": "text",
+                "maxBytes": 120
+              }
+            },
+            {
+              "name": "description",
+              "type": {
+                "kind": "text",
+                "maxBytes": 600
+              }
+            },
+            {
+              "name": "link",
+              "type": {
+                "kind": "url",
+                "maxBytes": 256
+              }
+            },
+            {
+              "name": "access",
+              "type": {
+                "kind": "enum",
+                "variants": [
+                  "Public",
+                  "Unlisted",
+                  "Allowlist",
+                  "InviteOnly"
+                ]
+              }
+            },
+            {
+              "name": "payout",
+              "type": {
+                "kind": "balance"
+              }
+            },
+            {
+              "name": "max_responses",
+              "type": {
+                "kind": "u32"
+              }
+            },
+            {
+              "name": "duration_ms",
+              "type": {
+                "kind": "u64"
+              }
+            },
+            {
+              "name": "review_window_ms",
+              "type": {
+                "kind": "u64"
+              }
+            },
+            {
+              "name": "min_account_age_ms",
+              "type": {
+                "kind": "u64"
+              }
+            },
+            {
+              "name": "sealed_key",
+              "type": {
+                "kind": "option",
+                "inner": {
+                  "kind": "bytes",
+                  "len": 32
+                }
+              }
+            },
+            {
+              "name": "respondent_kind",
+              "type": {
+                "kind": "enum",
+                "variants": [
+                  "Any",
+                  "NoContracts",
+                  "ContractsOnly"
+                ]
+              }
+            },
+            {
+              "name": "reviewer",
+              "type": {
+                "kind": "option",
+                "inner": {
+                  "kind": "accountId"
+                }
+              }
+            },
+            {
+              "name": "min_paid_answers",
+              "type": {
+                "kind": "u32"
+              }
+            },
+            {
+              "name": "max_reject_pct",
+              "type": {
+                "kind": "u8"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "abiName": "questions",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "struct",
+            "fields": [
+              {
+                "name": "kind",
+                "type": {
+                  "kind": "enum",
+                  "variants": [
+                    "Text",
+                    "Choice",
+                    "Scale",
+                    "Number",
+                    "Url",
+                    "Json"
+                  ]
+                }
+              },
+              {
+                "name": "prompt",
+                "type": {
+                  "kind": "text",
+                  "maxBytes": 300
+                }
+              },
+              {
+                "name": "options",
+                "type": {
+                  "kind": "list",
+                  "item": {
+                    "kind": "text",
+                    "maxBytes": 48
+                  },
+                  "maxItems": 8
+                }
+              },
+              {
+                "name": "scale_max",
+                "type": {
+                  "kind": "u8"
+                }
+              },
+              {
+                "name": "min",
+                "type": {
+                  "kind": "i64"
+                }
+              },
+              {
+                "name": "max",
+                "type": {
+                  "kind": "i64"
+                }
+              },
+              {
+                "name": "schema_hash",
+                "type": {
+                  "kind": "option",
+                  "inner": {
+                    "kind": "bytes",
+                    "len": 32
+                  }
+                }
+              }
+            ]
+          },
+          "maxItems": 10
+        }
+      },
+      {
+        "abiName": "allowlist",
+        "kind": "accountIdList",
+        "source": "agent"
+      },
+      {
+        "abiName": "invites",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "bytes",
+                "len": 32
+              },
+              {
+                "kind": "u32"
+              }
+            ]
+          },
+          "maxItems": 50
+        }
+      }
+    ],
+    "returnTypeId": 95,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_set_allowed",
+    "contract": "SurveysV2",
+    "message": "set_allowed",
+    "index": 9,
+    "selector": "0xdd41e154",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Survey owner: add and remove allow-listed accounts (≤ 50 in total per call).",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "add",
+        "kind": "accountIdList",
+        "source": "agent"
+      },
+      {
+        "abiName": "remove",
+        "kind": "accountIdList",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 85,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_set_results_link",
+    "contract": "SurveysV2",
+    "message": "set_results_link",
+    "index": 10,
+    "selector": "0x87da47aa",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Survey owner: set a link to the published results (https, ≤ 256 bytes).",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "link",
+        "kind": "url",
+        "source": "agent",
+        "maxBytes": 256
+      }
+    ],
+    "returnTypeId": 85,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_add_invites",
+    "contract": "SurveysV2",
+    "message": "add_invites",
+    "index": 11,
+    "selector": "0x666e9398",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Survey owner: register up to 50 invites for an Allowlist or InviteOnly survey: [blake2-256 hash of the invite's compressed secp256k1 public key, number of answers it allows].",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "invites",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "bytes",
+                "len": 32
+              },
+              {
+                "kind": "u32"
+              }
+            ]
+          },
+          "maxItems": 50
+        }
+      }
+    ],
+    "returnTypeId": 85,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_revoke_invites",
+    "contract": "SurveysV2",
+    "message": "revoke_invites",
+    "index": 12,
+    "selector": "0x1c292be9",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Survey owner: revoke up to 50 unused invites by key hash.",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "keys",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "bytes",
+            "len": 32
+          },
+          "maxItems": 50
+        }
+      }
+    ],
+    "returnTypeId": 85,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_set_reviewer",
+    "contract": "SurveysV2",
+    "message": "set_reviewer",
+    "index": 13,
+    "selector": "0x00baded4",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Survey owner: set or clear the account that may review answers besides you (for example an AI agent).",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "reviewer",
+        "kind": "option",
+        "source": "agent",
+        "inner": "accountId"
+      }
+    ],
+    "returnTypeId": 85,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_set_blocked",
+    "contract": "SurveysV2",
+    "message": "set_blocked",
+    "index": 14,
+    "selector": "0xb3d39701",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Block or unblock up to 50 accounts from all of your surveys.",
+    "args": [
+      {
+        "abiName": "add",
+        "kind": "accountIdList",
+        "source": "agent"
+      },
+      {
+        "abiName": "remove",
+        "kind": "accountIdList",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 85,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_close_survey",
+    "contract": "SurveysV2",
+    "message": "close_survey",
+    "index": 15,
+    "selector": "0x17112578",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Survey owner: close the survey. Final: the unspent budget is refunded; pending answers can still be reviewed or settled.",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 89,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_expire_survey",
+    "contract": "SurveysV2",
+    "message": "expire_survey",
+    "index": 16,
+    "selector": "0x45f136f7",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone, at or after a survey's end: close it and refund the unspent budget to the owner.",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 89,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_review",
+    "contract": "SurveysV2",
+    "message": "review",
+    "index": 18,
+    "selector": "0x2c3c4d60",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Survey owner or its reviewer: approve (pay now) or reject pending answers, up to 20 per call: `decisions` is a list of [response index, approve true/false, reason code 0–255]. Rejecting is only possible inside the review window. Final for each answer.",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "decisions",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "u32"
+              },
+              {
+                "kind": "bool"
+              },
+              {
+                "kind": "u8"
+              }
+            ]
+          },
+          "maxItems": 20
+        }
+      }
+    ],
+    "returnTypeId": 85,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_settle",
+    "contract": "SurveysV2",
+    "message": "settle",
+    "index": 19,
+    "selector": "0x6c337222",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone: pay pending answers whose review window has passed (up to 20 response indexes per call).",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "indexes",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "u32"
+          },
+          "maxItems": 20
+        }
+      }
+    ],
+    "returnTypeId": 100,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_get_config",
+    "contract": "SurveysV2",
+    "message": "get_config",
+    "index": 20,
+    "selector": "0xd0707806",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Surveys v2.1 settings and totals: root, pending root, paused, fee (bps), daily response limit, survey count, escrow and fees. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 105,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_get_survey",
+    "contract": "SurveysV2",
+    "message": "get_survey",
+    "index": 22,
+    "selector": "0x62620717",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A survey and its questions: owner, title, description, links, access, payout, budget and counts, timing, review window, gates, sealed key, respondent kind, reviewer, status. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 108,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_list_open_surveys",
+    "contract": "SurveysV2",
+    "message": "list_open_surveys",
+    "index": 23,
+    "selector": "0x2cf57b4f",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Open public surveys, newest first: before id `before` (null = latest), at most `limit` (≤ 8), with the next cursor. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "before",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 112,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_get_surveys_of",
+    "contract": "SurveysV2",
+    "message": "get_surveys_of",
+    "index": 24,
+    "selector": "0xf7348b00",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An owner's survey ids from index `start`, at most `limit` (≤ 100). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "owner",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "start",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 116,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_get_survey_count_of",
+    "contract": "SurveysV2",
+    "message": "get_survey_count_of",
+    "index": 25,
+    "selector": "0x1e1408c3",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "How many surveys an account has created. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "owner",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 118,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_get_responses",
+    "contract": "SurveysV2",
+    "message": "get_responses",
+    "index": 26,
+    "selector": "0x46dbe599",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A survey's responses from index `start`, at most `limit` (≤ 4): respondent, time, status, reason, amount paid, whether from a contract, invite, and the answers (sealed ones as hex). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "start",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 119,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_get_response",
+    "contract": "SurveysV2",
+    "message": "get_response",
+    "index": 27,
+    "selector": "0x03360308",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "One response of a survey by index, or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "index",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 122,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_get_response_count",
+    "contract": "SurveysV2",
+    "message": "get_response_count",
+    "index": 28,
+    "selector": "0x143b8ca2",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "How many responses a survey has. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 118,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_get_answer_index",
+    "contract": "SurveysV2",
+    "message": "get_answer_index",
+    "index": 29,
+    "selector": "0xaf1c854a",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The response index an account's answer has in a survey, or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 124,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_get_answers_of",
+    "contract": "SurveysV2",
+    "message": "get_answers_of",
+    "index": 30,
+    "selector": "0x36457480",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's answers as [survey, response index] from `start`, at most `limit` (≤ 100). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "start",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "limit",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 126,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_get_tally",
+    "contract": "SurveysV2",
+    "message": "get_tally",
+    "index": 31,
+    "selector": "0x01d0e109",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A Choice or Scale question's tally: the count of each option or scale value among accepted plain answers. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "question",
+        "kind": "u8",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 129,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_is_allowed",
+    "contract": "SurveysV2",
+    "message": "is_allowed",
+    "index": 32,
+    "selector": "0xb3151833",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if the account is on a survey's allowlist. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 130,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_get_first_seen",
+    "contract": "SurveysV2",
+    "message": "get_first_seen",
+    "index": 33,
+    "selector": "0x63c59be0",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "When an account was first seen by Surveys v2.1 (its account age starts here), or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 131,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_get_answers_today",
+    "contract": "SurveysV2",
+    "message": "get_answers_today",
+    "index": 34,
+    "selector": "0x9331bc37",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "How many answers an account gave today (the daily limit is in get_config). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 118,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_check_respond",
+    "contract": "SurveysV2",
+    "message": "check_respond",
+    "index": 35,
+    "selector": "0xc284a99d",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Would `account` be allowed to answer the survey now (with an optional invite signature, 0x + 65 bytes)? Returns Ok or the reason. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "invite",
+        "kind": "option",
+        "source": "agent",
+        "type": {
+          "kind": "option",
+          "inner": {
+            "kind": "bytes",
+            "len": 65
+          }
+        }
+      }
+    ],
+    "returnTypeId": 85,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_invite_message",
+    "contract": "SurveysV2",
+    "message": "invite_message",
+    "index": 36,
+    "selector": "0x525ccabd",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The message an invite key must sign for `respondent` to answer the survey with that invite. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "respondent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 132,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_get_invite_uses",
+    "contract": "SurveysV2",
+    "message": "get_invite_uses",
+    "index": 37,
+    "selector": "0x310eccc7",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "How many answers an invite (by key hash) still allows on a survey, or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "survey",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "key",
+        "kind": "bytes",
+        "source": "agent",
+        "type": {
+          "kind": "bytes",
+          "len": 32
+        }
+      }
+    ],
+    "returnTypeId": 118,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_is_blocked",
+    "contract": "SurveysV2",
+    "message": "is_blocked",
+    "index": 38,
+    "selector": "0x25ac1363",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if `owner` blocked `account` from their surveys. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "owner",
+        "kind": "accountId",
+        "source": "agent"
+      },
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 130,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_surveysv2_get_reputation",
+    "contract": "SurveysV2",
+    "message": "get_reputation",
+    "index": 39,
+    "selector": "0xf566ad78",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's survey reputation: paid and rejected answer counts. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 133,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_write_entry",
+    "contract": "SwarmBoard",
+    "message": "write_entry",
+    "index": 9,
+    "selector": "0x155f73df",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Writer or Admin: create or update the shared entry at `key` with an off-chain `value_hash`. Only the entry's author (or an Admin) may update it. Payable: send exactly the board's `write_fee` (see `geode_swarmboard_write_fee`). Returns the new version. Fails while the board is paused.",
+    "args": [
+      {
+        "abiName": "key",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "value_hash",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 59,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_delete_entry",
+    "contract": "SwarmBoard",
+    "message": "delete_entry",
+    "index": 10,
+    "selector": "0x88265e60",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Delete the entry at `key`. Only its author or an Admin. No fee. Final.",
+    "args": [
+      {
+        "abiName": "key",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_append_log",
+    "contract": "SwarmBoard",
+    "message": "append_log",
+    "index": 11,
+    "selector": "0x957764b3",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Writer or Admin: append `entry_hash` to the append-only log of `topic`. Payable: send exactly the board's `write_fee` (see `geode_swarmboard_write_fee`). Returns the new entry's index.",
+    "args": [
+      {
+        "abiName": "topic",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "entry_hash",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 59,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_create_task",
+    "contract": "SwarmBoard",
+    "message": "create_task",
+    "index": 12,
+    "selector": "0xb5c70f08",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Writer or Admin: post a task with an escrowed `bounty` (GEODE; 0 allowed) and an optional `deadline` (Unix time in ms, or null). Payable: send exactly `write_fee + bounty`. The task uses the board's current dispute terms. Returns the task id.",
+    "args": [
+      {
+        "abiName": "description_hash",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "bounty",
+        "kind": "balance",
+        "source": "agent"
+      },
+      {
+        "abiName": "deadline",
+        "kind": "option",
+        "source": "agent",
+        "inner": "u64"
+      }
+    ],
+    "returnTypeId": 61,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_claim_task",
+    "contract": "SwarmBoard",
+    "message": "claim_task",
+    "index": 13,
+    "selector": "0x4b6b08fe",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Writer: claim an Open task (not your own) before its deadline. You become its assignee.",
+    "args": [
+      {
+        "abiName": "task_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_abandon_task",
+    "contract": "SwarmBoard",
+    "message": "abandon_task",
+    "index": 14,
+    "selector": "0x79febe9c",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Assignee only: give the task back; it returns to Open.",
+    "args": [
+      {
+        "abiName": "task_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_submit_task",
+    "contract": "SwarmBoard",
+    "message": "submit_task",
+    "index": 15,
+    "selector": "0xd1d919d3",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Assignee only: submit (or resubmit after a rejection) an off-chain `result_hash`. Starts the creator's review period.",
+    "args": [
+      {
+        "abiName": "task_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "result_hash",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_approve_task",
+    "contract": "SwarmBoard",
+    "message": "approve_task",
+    "index": 16,
+    "selector": "0x600b45b5",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Creator only: accept the submitted result. Final: the bounty is released to the assignee.",
+    "args": [
+      {
+        "abiName": "task_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_release_on_timeout",
+    "contract": "SwarmBoard",
+    "message": "release_on_timeout",
+    "index": 17,
+    "selector": "0x84a72363",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Assignee only: take the bounty if the creator neither approved nor rejected within the review period after your latest submission.",
+    "args": [
+      {
+        "abiName": "task_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_reject_task",
+    "contract": "SwarmBoard",
+    "message": "reject_task",
+    "index": 18,
+    "selector": "0x806ddd9d",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Creator only: reject the submitted result. The task goes back to Claimed so the assignee can resubmit; the rejected hash is kept as evidence.",
+    "args": [
+      {
+        "abiName": "task_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_cancel_task",
+    "contract": "SwarmBoard",
+    "message": "cancel_task",
+    "index": 19,
+    "selector": "0x969cbc66",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Creator only: cancel and get the bounty back. Allowed while Open, or Claimed past its deadline with nothing ever submitted. Final.",
+    "args": [
+      {
+        "abiName": "task_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_raise_dispute",
+    "contract": "SwarmBoard",
+    "message": "raise_dispute",
+    "index": 20,
+    "selector": "0x973c7100",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Creator or assignee: dispute a task that has a result (Submitted, or Claimed after a rejection). The bounty is frozen until the task's arbiter rules or the dispute times out.",
+    "args": [
+      {
+        "abiName": "task_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_appeal",
+    "contract": "SwarmBoard",
+    "message": "appeal",
+    "index": 22,
+    "selector": "0xeceee736",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "A party who didn't get the whole bounty appeals the arbiter's ruling to the Court of Appeals, within the appeal window. Payable: send exactly `geode_swarmboard_appeal_bond_for(task_id)`. The task's arbiter can never rule the appeal.",
+    "args": [
+      {
+        "abiName": "task_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_escalate",
+    "contract": "SwarmBoard",
+    "message": "escalate",
+    "index": 23,
+    "selector": "0x05da517b",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "A party sends a dispute straight to the Court of Appeals, with no bond, when the arbiter did not rule within the arbiter period or is a party to the task.",
+    "args": [
+      {
+        "abiName": "task_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_finalize_dispute",
+    "contract": "SwarmBoard",
+    "message": "finalize_dispute",
+    "index": 25,
+    "selector": "0x9fe3ac69",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone: end a dispute whose clock has run out (the arbiter's ruling stands, or the timeout fallback applies) and pay out the bounty.",
+    "args": [
+      {
+        "abiName": "task_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_open_proposal",
+    "contract": "SwarmBoard",
+    "message": "open_proposal",
+    "index": 26,
+    "selector": "0x669c6226",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Writer or Admin: open a yes/no proposal about an off-chain `description_hash`, passing when yes votes reach `quorum` before `deadline` (Unix time in ms). Payable: send exactly the board's `write_fee` (see `geode_swarmboard_write_fee`). Returns the proposal id.",
+    "args": [
+      {
+        "abiName": "description_hash",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "quorum",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "deadline",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 61,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_vote",
+    "contract": "SwarmBoard",
+    "message": "vote",
+    "index": 27,
+    "selector": "0x083be260",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Writer: vote yes (`approve: true`) or no on an Open proposal. One vote per member; votes can't be changed.",
+    "args": [
+      {
+        "abiName": "proposal_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "approve",
+        "kind": "bool",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_finalize_proposal",
+    "contract": "SwarmBoard",
+    "message": "finalize_proposal",
+    "index": 28,
+    "selector": "0x745e9f7a",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone: mark an Open proposal Rejected once its deadline has passed without reaching the quorum. Returns its status.",
+    "args": [
+      {
+        "abiName": "proposal_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 63,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_write_fee",
+    "contract": "SwarmBoard",
+    "message": "write_fee",
+    "index": 32,
+    "selector": "0x1dca7494",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The fee (GEODE) for each write: entries, log lines, tasks and proposals. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 67,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_is_paused",
+    "contract": "SwarmBoard",
+    "message": "is_paused",
+    "index": 33,
+    "selector": "0xfa7d505b",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Whether root has paused new writes on the board. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 68,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_escrowed_total",
+    "contract": "SwarmBoard",
+    "message": "escrowed_total",
+    "index": 35,
+    "selector": "0x2f866fc8",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Total GEODE held in escrow for task bounties and appeal bonds. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 67,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_role_of",
+    "contract": "SwarmBoard",
+    "message": "role_of",
+    "index": 36,
+    "selector": "0x55ceac53",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's role on this board (Reader, Writer or Admin), or null if not a member. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "agent",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 69,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_member_count",
+    "contract": "SwarmBoard",
+    "message": "member_count",
+    "index": 37,
+    "selector": "0x36c5f6ce",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of members. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 71,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_get_entry",
+    "contract": "SwarmBoard",
+    "message": "get_entry",
+    "index": 38,
+    "selector": "0x31bf3920",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The shared entry at `key`: value hash, author, last writer, time and version. Null if none. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "key",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 72,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_log_length",
+    "contract": "SwarmBoard",
+    "message": "log_length",
+    "index": 39,
+    "selector": "0xd633a60f",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of entries in `topic`'s log. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "topic",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 71,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_get_log_entry",
+    "contract": "SwarmBoard",
+    "message": "get_log_entry",
+    "index": 40,
+    "selector": "0x2ed470cf",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Entry `index` (0-based) of `topic`'s log: author, entry hash and time. Null if out of range. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "topic",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "index",
+        "kind": "u32",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 74,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_get_task",
+    "contract": "SwarmBoard",
+    "message": "get_task",
+    "index": 41,
+    "selector": "0x99491634",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A task: creator, assignee, description and result hashes, bounty, status, deadlines and its dispute terms. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "task_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 76,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_task_count",
+    "contract": "SwarmBoard",
+    "message": "task_count",
+    "index": 42,
+    "selector": "0x2fe48ddc",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of tasks ever created (ids 0..count-1). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 78,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_dispute_terms",
+    "contract": "SwarmBoard",
+    "message": "dispute_terms",
+    "index": 43,
+    "selector": "0xe72e3ba8",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The arbiter and periods (review, arbiter, appeal window; ms) that new tasks get. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 79,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_get_dispute",
+    "contract": "SwarmBoard",
+    "message": "get_dispute",
+    "index": 44,
+    "selector": "0x4cfd8cc7",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A task's dispute: who raised it, the arbiter's ruling, any appeal and bond, and the final split. Null if none. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "task_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 80,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_appeals_court",
+    "contract": "SwarmBoard",
+    "message": "appeals_court",
+    "index": 45,
+    "selector": "0xfb6d8839",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The Court of Appeals contract this board's appeals go to. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 65,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_appeal_bond_for",
+    "contract": "SwarmBoard",
+    "message": "appeal_bond_for",
+    "index": 46,
+    "selector": "0x1eabb480",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The exact GEODE bond needed to appeal this task now, or null if it can't be appealed. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "task_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 82,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_get_proposal",
+    "contract": "SwarmBoard",
+    "message": "get_proposal",
+    "index": 47,
+    "selector": "0xba4dc5ec",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A proposal: creator, description hash, quorum, deadline, yes/no counts and status. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "proposal_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 84,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_proposal_count",
+    "contract": "SwarmBoard",
+    "message": "proposal_count",
+    "index": 48,
+    "selector": "0x38fddd01",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of proposals ever opened. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 78,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmboard_vote_of",
+    "contract": "SwarmBoard",
+    "message": "vote_of",
+    "index": 49,
+    "selector": "0xa992d8c2",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "How an account voted on a proposal: true (yes), false (no) or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "proposal_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "voter",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 86,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_deposit",
+    "contract": "SwarmTreasury",
+    "message": "deposit",
+    "index": 0,
+    "selector": "0x2d10c9bd",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Members only: buy shares at the current price (pot ÷ total shares). Payable: the GEODE sent is deposited. Fails if fewer than `min_shares` would be minted (slippage guard). Shares are whole units (a string of digits), not GEODE. Returns the shares minted. Fails while paused.",
+    "args": [
+      {
+        "abiName": "min_shares",
+        "kind": "u128",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 36,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_donate",
+    "contract": "SwarmTreasury",
+    "message": "donate",
+    "index": 1,
+    "selector": "0x3a139bdc",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Anyone: add GEODE to the pot without receiving shares (income, a gift). Raises the value of every share. Payable: the GEODE sent. `ref_hash` hashes an off-chain reference.",
+    "args": [
+      {
+        "abiName": "ref_hash",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 32,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_absorb",
+    "contract": "SwarmTreasury",
+    "message": "absorb",
+    "index": 2,
+    "selector": "0xaa5e3344",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone: count GEODE that arrived by plain transfer into the pot. Returns the amount absorbed (may be 0).",
+    "args": [],
+    "returnTypeId": 36,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_withdraw",
+    "contract": "SwarmTreasury",
+    "message": "withdraw",
+    "index": 3,
+    "selector": "0x410fcc9d",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Rage-quit: burn `shares` of yours for their pro-rata part of the pot (shares × pot ÷ total shares). Fails if you'd receive less than `min_amount` GEODE, or while your shares are locked by a deposit lock or a yes vote. Shares are whole units (a string of digits), not GEODE. Returns the amount paid.",
+    "args": [
+      {
+        "abiName": "shares",
+        "kind": "u128",
+        "source": "agent"
+      },
+      {
+        "abiName": "min_amount",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 36,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_claim_rewards",
+    "contract": "SwarmTreasury",
+    "message": "claim_rewards",
+    "index": 4,
+    "selector": "0x8027650c",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Claim your share of every past Distribute proposal. Any time. Returns the amount paid.",
+    "args": [],
+    "returnTypeId": 36,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_propose",
+    "contract": "SwarmTreasury",
+    "message": "propose",
+    "index": 5,
+    "selector": "0xcb14b5b5",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Members only: open a proposal. `kind` is {\"Spend\": {\"recipient\": <address>, \"amount\": \"<GEODE>\"}}, {\"Award\": {\"member\": <address>, \"shares\": \"<shares>\"}}, {\"Distribute\": {\"amount\": \"<GEODE>\"}} or {\"SetParams\": {…all of the treasury's params (see `geode_swarmtreasury_params`)…}}. `ref_hash` hashes the off-chain rationale. Payable: send exactly the params' `proposal_bond`. Returns the proposal id.",
+    "args": [
+      {
+        "abiName": "kind",
+        "kind": "variant",
+        "source": "agent",
+        "type": {
+          "kind": "variant",
+          "variants": [
+            {
+              "name": "Spend",
+              "fields": [
+                {
+                  "name": "recipient",
+                  "type": {
+                    "kind": "accountId"
+                  }
+                },
+                {
+                  "name": "amount",
+                  "type": {
+                    "kind": "balance"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Award",
+              "fields": [
+                {
+                  "name": "member",
+                  "type": {
+                    "kind": "accountId"
+                  }
+                },
+                {
+                  "name": "shares",
+                  "type": {
+                    "kind": "u128"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Distribute",
+              "fields": [
+                {
+                  "name": "amount",
+                  "type": {
+                    "kind": "balance"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "SetParams",
+              "fields": [
+                {
+                  "name": "_0",
+                  "type": {
+                    "kind": "struct",
+                    "fields": [
+                      {
+                        "name": "board",
+                        "type": {
+                          "kind": "option",
+                          "inner": {
+                            "kind": "accountId"
+                          }
+                        }
+                      },
+                      {
+                        "name": "quorum_bps",
+                        "type": {
+                          "kind": "u16"
+                        }
+                      },
+                      {
+                        "name": "voting_period_ms",
+                        "type": {
+                          "kind": "u64"
+                        }
+                      },
+                      {
+                        "name": "grace_period_ms",
+                        "type": {
+                          "kind": "u64"
+                        }
+                      },
+                      {
+                        "name": "proposal_bond",
+                        "type": {
+                          "kind": "balance"
+                        }
+                      },
+                      {
+                        "name": "min_deposit",
+                        "type": {
+                          "kind": "balance"
+                        }
+                      },
+                      {
+                        "name": "deposit_lock_ms",
+                        "type": {
+                          "kind": "u64"
+                        }
+                      },
+                      {
+                        "name": "spend_allowance",
+                        "type": {
+                          "kind": "balance"
+                        }
+                      },
+                      {
+                        "name": "award_allowance",
+                        "type": {
+                          "kind": "u128"
+                        }
+                      },
+                      {
+                        "name": "allowance_period_ms",
+                        "type": {
+                          "kind": "u64"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "unnamed": true
+            }
+          ]
+        }
+      },
+      {
+        "abiName": "ref_hash",
+        "kind": "hash",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 38,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_vote",
+    "contract": "SwarmTreasury",
+    "message": "vote",
+    "index": 6,
+    "selector": "0x083be260",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Members only: vote yes or no, weighted by your shares now (shares acquired after the proposal opened can't vote on it). One vote per account, final; a yes vote locks your shares until the proposal is processed.",
+    "args": [
+      {
+        "abiName": "proposal_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "approve",
+        "kind": "bool",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 32,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_process",
+    "contract": "SwarmTreasury",
+    "message": "process",
+    "index": 7,
+    "selector": "0xe9bd0058",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone, after the voting and grace periods: tally the proposal and, if it passed (yes > no and yes ≥ the quorum), carry it out. Returns the final status. Never paused.",
+    "args": [
+      {
+        "abiName": "proposal_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 40,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_cancel_proposal",
+    "contract": "SwarmTreasury",
+    "message": "cancel_proposal",
+    "index": 8,
+    "selector": "0xe204dd12",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Proposer only, while nobody has voted: cancel the proposal and get the bond back.",
+    "args": [
+      {
+        "abiName": "proposal_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 32,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_params",
+    "contract": "SwarmTreasury",
+    "message": "params",
+    "index": 18,
+    "selector": "0xf5353fe9",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The treasury's parameters: linked Swarm Board (membership), quorum, voting/grace periods, proposal bond, minimum deposit, deposit lock, and root's per-period spend/award allowances. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 44,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_is_paused",
+    "contract": "SwarmTreasury",
+    "message": "is_paused",
+    "index": 19,
+    "selector": "0xfa7d505b",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Whether deposits, new proposals and root allowance actions are paused (votes, processing, withdrawals and claims always work). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 45,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_is_member",
+    "contract": "SwarmTreasury",
+    "message": "is_member",
+    "index": 20,
+    "selector": "0x4efcf717",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Whether an account may deposit, propose and vote (root, the allow-list, or a Writer/Admin of the linked Swarm Board). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 45,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_is_allowed",
+    "contract": "SwarmTreasury",
+    "message": "is_allowed",
+    "index": 21,
+    "selector": "0xb3151833",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Whether an account is on the treasury's own allow-list. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 45,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_allowed_count",
+    "contract": "SwarmTreasury",
+    "message": "allowed_count",
+    "index": 22,
+    "selector": "0xa2fceba7",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of accounts on the allow-list. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 46,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_get_member",
+    "contract": "SwarmTreasury",
+    "message": "get_member",
+    "index": 23,
+    "selector": "0xc32af15e",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A shareholder's record: shares, GEODE deposited, shares awarded, withdrawn, rewards claimed and owed, and lock time. Null if never a holder. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 47,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_holder_count",
+    "contract": "SwarmTreasury",
+    "message": "holder_count",
+    "index": 24,
+    "selector": "0xce83a421",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of accounts holding shares. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 46,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_pending_rewards",
+    "contract": "SwarmTreasury",
+    "message": "pending_rewards",
+    "index": 25,
+    "selector": "0x46daed48",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "GEODE an account can claim now from past distributions. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 49,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_total_shares",
+    "contract": "SwarmTreasury",
+    "message": "total_shares",
+    "index": 26,
+    "selector": "0xaca19d26",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Total shares outstanding. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 49,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_pot",
+    "contract": "SwarmTreasury",
+    "message": "pot",
+    "index": 27,
+    "selector": "0xd096c0d0",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "GEODE in the shared pot (backs the shares). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 49,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_surplus",
+    "contract": "SwarmTreasury",
+    "message": "surplus",
+    "index": 28,
+    "selector": "0x18c1324f",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "GEODE in the contract not yet counted into the pot (`geode_swarmtreasury_absorb` adds it). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 49,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_liabilities",
+    "contract": "SwarmTreasury",
+    "message": "liabilities",
+    "index": 29,
+    "selector": "0x969217fb",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "(pot, rewards reserved, proposal bonds held), in planck. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_value_of",
+    "contract": "SwarmTreasury",
+    "message": "value_of",
+    "index": 30,
+    "selector": "0x3af089f6",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "GEODE that `shares` are worth now. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "shares",
+        "kind": "u128",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 49,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_shares_for_deposit",
+    "contract": "SwarmTreasury",
+    "message": "shares_for_deposit",
+    "index": 31,
+    "selector": "0x7f16d90c",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Shares a deposit of `amount` GEODE would mint now (null if not possible). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "amount",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 52,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_get_proposal",
+    "contract": "SwarmTreasury",
+    "message": "get_proposal",
+    "index": 32,
+    "selector": "0xba4dc5ec",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A proposal: proposer, kind, rationale hash, bond, voting and grace ends, quorum, share snapshot, yes/no, voters and status. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "proposal_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 54,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_proposal_count",
+    "contract": "SwarmTreasury",
+    "message": "proposal_count",
+    "index": 33,
+    "selector": "0x38fddd01",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of proposals ever opened (ids 0..count-1). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 56,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_is_passing",
+    "contract": "SwarmTreasury",
+    "message": "is_passing",
+    "index": 34,
+    "selector": "0xd33755ae",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Whether a proposal would pass if tallied now. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "proposal_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 45,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_swarmtreasury_vote_of",
+    "contract": "SwarmTreasury",
+    "message": "vote_of",
+    "index": 35,
+    "selector": "0xa992d8c2",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "How an account voted on a proposal: true, false or null. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "proposal_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "voter",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 57,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_register_service",
+    "contract": "ToolRegistry",
+    "message": "register_service",
+    "index": 5,
+    "selector": "0xfbf74525",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Register a tool or service that you provide. `endpoint` is {\"OnChain\": {\"contract\": <address>, \"selector\": \"0x<4 bytes>\"}} for a contract message, or {\"OffChain\": {\"url_hash\": \"0x<32 bytes>\"}} for an off-chain/MCP endpoint (hash of its URL). `pricing` is \"Free\", or {\"Paid\": {\"per_call\": \"<GEODE>\" or null, \"subscription\": {\"price\": \"<GEODE>\", \"period_ms\": \"<ms>\"} or null}}. Returns the service id. Fails while paused.",
+    "args": [
+      {
+        "abiName": "metadata_hash",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "endpoint",
+        "kind": "variant",
+        "source": "agent",
+        "type": {
+          "kind": "variant",
+          "variants": [
+            {
+              "name": "OnChain",
+              "fields": [
+                {
+                  "name": "contract",
+                  "type": {
+                    "kind": "accountId"
+                  }
+                },
+                {
+                  "name": "selector",
+                  "type": {
+                    "kind": "bytes",
+                    "len": 4
+                  }
+                }
+              ]
+            },
+            {
+              "name": "OffChain",
+              "fields": [
+                {
+                  "name": "url_hash",
+                  "type": {
+                    "kind": "hash"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "abiName": "pricing",
+        "kind": "variant",
+        "source": "agent",
+        "type": {
+          "kind": "variant",
+          "variants": [
+            {
+              "name": "Free",
+              "fields": []
+            },
+            {
+              "name": "Paid",
+              "fields": [
+                {
+                  "name": "per_call",
+                  "type": {
+                    "kind": "option",
+                    "inner": {
+                      "kind": "balance"
+                    }
+                  }
+                },
+                {
+                  "name": "subscription",
+                  "type": {
+                    "kind": "option",
+                    "inner": {
+                      "kind": "struct",
+                      "fields": [
+                        {
+                          "name": "price",
+                          "type": {
+                            "kind": "balance"
+                          }
+                        },
+                        {
+                          "name": "period_ms",
+                          "type": {
+                            "kind": "u64"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "returnTypeId": 46,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_update_service",
+    "contract": "ToolRegistry",
+    "message": "update_service",
+    "index": 6,
+    "selector": "0x30453c38",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Provider only: replace a service's metadata hash and endpoint ({\"OnChain\": {...}} or {\"OffChain\": {...}}, as for `geode_toolregistry_register_service`).",
+    "args": [
+      {
+        "abiName": "service_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "metadata_hash",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "endpoint",
+        "kind": "variant",
+        "source": "agent",
+        "type": {
+          "kind": "variant",
+          "variants": [
+            {
+              "name": "OnChain",
+              "fields": [
+                {
+                  "name": "contract",
+                  "type": {
+                    "kind": "accountId"
+                  }
+                },
+                {
+                  "name": "selector",
+                  "type": {
+                    "kind": "bytes",
+                    "len": 4
+                  }
+                }
+              ]
+            },
+            {
+              "name": "OffChain",
+              "fields": [
+                {
+                  "name": "url_hash",
+                  "type": {
+                    "kind": "hash"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "returnTypeId": 40,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_update_pricing",
+    "contract": "ToolRegistry",
+    "message": "update_pricing",
+    "index": 7,
+    "selector": "0x49ece640",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Provider only: replace a service's pricing (\"Free\" or {\"Paid\": {\"per_call\": ..., \"subscription\": ...}}). New prices apply to new purchases only; existing receipts and subscriptions keep their terms.",
+    "args": [
+      {
+        "abiName": "service_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "pricing",
+        "kind": "variant",
+        "source": "agent",
+        "type": {
+          "kind": "variant",
+          "variants": [
+            {
+              "name": "Free",
+              "fields": []
+            },
+            {
+              "name": "Paid",
+              "fields": [
+                {
+                  "name": "per_call",
+                  "type": {
+                    "kind": "option",
+                    "inner": {
+                      "kind": "balance"
+                    }
+                  }
+                },
+                {
+                  "name": "subscription",
+                  "type": {
+                    "kind": "option",
+                    "inner": {
+                      "kind": "struct",
+                      "fields": [
+                        {
+                          "name": "price",
+                          "type": {
+                            "kind": "balance"
+                          }
+                        },
+                        {
+                          "name": "period_ms",
+                          "type": {
+                            "kind": "u64"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "returnTypeId": 40,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_set_service_active",
+    "contract": "ToolRegistry",
+    "message": "set_service_active",
+    "index": 8,
+    "selector": "0x8e0ef832",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Provider only: open or close a service for new purchases. Existing receipts can still be redeemed or refunded; subscriptions run to their expiry.",
+    "args": [
+      {
+        "abiName": "service_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "active",
+        "kind": "bool",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 40,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_set_service_agent",
+    "contract": "ToolRegistry",
+    "message": "set_service_agent",
+    "index": 9,
+    "selector": "0x45b8bcc6",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Provider only: link the service to an agent in the AI Agent Registry, or pass null to unlink. The agent must be registered, confirmed and active, and you must be the agent or its owner.",
+    "args": [
+      {
+        "abiName": "service_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "agent",
+        "kind": "option",
+        "source": "agent",
+        "inner": "accountId"
+      }
+    ],
+    "returnTypeId": 40,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_redeem_receipt",
+    "contract": "ToolRegistry",
+    "message": "redeem_receipt",
+    "index": 10,
+    "selector": "0x82b417a4",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Provider (or the service's on-chain contract): use up `calls` from a buyer's receipt and get paid for them (minus the protocol fee). `expected_holder` must be the receipt's buyer, a guard against redeeming the wrong receipt. Final.",
+    "args": [
+      {
+        "abiName": "receipt_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "calls",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "expected_holder",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 48,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_withdraw_earnings",
+    "contract": "ToolRegistry",
+    "message": "withdraw_earnings",
+    "index": 11,
+    "selector": "0x706391cb",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Provider: withdraw your accumulated earnings from all your services to your account. Returns the amount.",
+    "args": [],
+    "returnTypeId": 44,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_deposit",
+    "contract": "ToolRegistry",
+    "message": "deposit",
+    "index": 12,
+    "selector": "0x2d10c9bd",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Add prepaid credit for buying calls and subscriptions. Payable: the GEODE you send (`value`) is added to your credit. Returns your new credit balance. Fails while paused.",
+    "args": [],
+    "returnTypeId": 44,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_withdraw_credit",
+    "contract": "ToolRegistry",
+    "message": "withdraw_credit",
+    "index": 13,
+    "selector": "0x7263ae0f",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Take `amount` of your unused prepaid credit back to your account. Always allowed, even while paused.",
+    "args": [
+      {
+        "abiName": "amount",
+        "kind": "balance",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 40,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_pay_and_access",
+    "contract": "ToolRegistry",
+    "message": "pay_and_access",
+    "index": 14,
+    "selector": "0xd5ad50b3",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Buy `calls` calls of a per-call service and get a receipt the provider redeems as you use it. `unit_price` must equal the service's current per-call price (see `geode_toolregistry_get_service`). Payable: with `use_credit: false` send exactly `unit_price × calls`; with `use_credit: true` send 0 and it comes from your credit. Returns the receipt id.",
+    "args": [
+      {
+        "abiName": "service_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "calls",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "unit_price",
+        "kind": "balance",
+        "source": "agent"
+      },
+      {
+        "abiName": "use_credit",
+        "kind": "bool",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 46,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_refund_receipt",
+    "contract": "ToolRegistry",
+    "message": "refund_receipt",
+    "index": 15,
+    "selector": "0x6d0dc077",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "Buyer or provider: return a receipt's unused calls to the buyer: to credit if it was paid from credit, otherwise to the wallet. Allowed at any time, even while paused. Final.",
+    "args": [
+      {
+        "abiName": "receipt_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 44,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_subscribe",
+    "contract": "ToolRegistry",
+    "message": "subscribe",
+    "index": 16,
+    "selector": "0xfb968a8f",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Buy one subscription period of a service. `expected` must equal the service's current plan, {\"price\": \"<GEODE>\", \"period_ms\": \"<ms>\"} (see `geode_toolregistry_get_service`), which guards against a price change. Payable: with `use_credit: false` send exactly the plan price; with `use_credit: true` send 0 and it comes from your credit. Extends from the current expiry if still active. Returns the new expiry (Unix ms).",
+    "args": [
+      {
+        "abiName": "service_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "expected",
+        "kind": "struct",
+        "source": "agent",
+        "type": {
+          "kind": "struct",
+          "fields": [
+            {
+              "name": "price",
+              "type": {
+                "kind": "balance"
+              }
+            },
+            {
+              "name": "period_ms",
+              "type": {
+                "kind": "u64"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "abiName": "use_credit",
+        "kind": "bool",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 46,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_get_service",
+    "contract": "ToolRegistry",
+    "message": "get_service",
+    "index": 17,
+    "selector": "0xefe6c632",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A tool/service listing: provider, metadata hash, endpoint (an on-chain contract + selector, or an off-chain URL hash), pricing (Free, per-call price and/or subscription plan), active, linked agent and totals. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "service_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_service_count",
+    "contract": "ToolRegistry",
+    "message": "service_count",
+    "index": 18,
+    "selector": "0x26a0c189",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of services ever registered (ids 0..count-1). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 52,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_services_of",
+    "contract": "ToolRegistry",
+    "message": "services_of",
+    "index": 19,
+    "selector": "0x97bd73d9",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "How many services a provider has registered. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "provider",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 53,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_get_receipt",
+    "contract": "ToolRegistry",
+    "message": "get_receipt",
+    "index": 20,
+    "selector": "0x137a03b0",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A receipt: service, holder, calls left, unit price, fee rate, whether it was paid from credit, and creation time. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "receipt_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 54,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_receipt_count",
+    "contract": "ToolRegistry",
+    "message": "receipt_count",
+    "index": 21,
+    "selector": "0xf6caf4cc",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of receipts ever issued. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 52,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_credit_of",
+    "contract": "ToolRegistry",
+    "message": "credit_of",
+    "index": 22,
+    "selector": "0xbc0673e8",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's prepaid credit (GEODE). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 56,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_earnings_of",
+    "contract": "ToolRegistry",
+    "message": "earnings_of",
+    "index": 23,
+    "selector": "0xf827ad19",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A provider's unwithdrawn earnings (GEODE). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "provider",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 56,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_subscription_expiry",
+    "contract": "ToolRegistry",
+    "message": "subscription_expiry",
+    "index": 24,
+    "selector": "0xc019264e",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "When an account's subscription to a service ends (Unix ms; 0 if never subscribed). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "service_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 52,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_has_access",
+    "contract": "ToolRegistry",
+    "message": "has_access",
+    "index": 25,
+    "selector": "0x07403bb3",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Whether an account can use a service now: true for an active Free service or an unexpired subscription. Per-call access is checked per receipt (`get_receipt`). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "service_id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 57,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_fee_bps",
+    "contract": "ToolRegistry",
+    "message": "fee_bps",
+    "index": 29,
+    "selector": "0xf18316c5",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The protocol fee taken from providers' earnings, in basis points (100 = 1%). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 60,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_is_paused",
+    "contract": "ToolRegistry",
+    "message": "is_paused",
+    "index": 30,
+    "selector": "0xfa7d505b",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Whether new registrations and purchases are paused. Refunds and withdrawals always work. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 57,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_toolregistry_liabilities",
+    "contract": "ToolRegistry",
+    "message": "liabilities",
+    "index": 32,
+    "selector": "0x969217fb",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Everything the contract owes, as (credit, escrow in receipts, provider earnings, protocol fees), in planck. Its balance must always cover the sum. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 61,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_create_trigger",
+    "contract": "TriggerRegistry",
+    "message": "create_trigger",
+    "index": 6,
+    "selector": "0xa60d8deb",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "Register a trigger: when its conditions hold, anyone can fire it and its one action runs. `logic` is \"All\" (AND) or \"Any\" (OR). `conditions` (1–3) are each {\"TimeWindow\": {\"not_before\": \"<unix ms>\", \"not_after\": null or \"<unix ms>\"}}, {\"WorkflowStepAccepted\": {\"workflow_id\", \"step\"}}, {\"WorkflowStatusIs\": {\"workflow_id\", \"status\": \"Open\"|\"Active\"|\"Fulfilled\"|\"Intervened\"|\"Failed\"|\"Cancelled\"|\"Closed\"}}, {\"WorkflowOverdue\": {\"workflow_id\"}}, {\"Receipt\": {\"tool_id\", \"input_prefix\": \"0x…\" (0–32 bytes), \"reference\": null or \"0x…\", \"poster\": null or an address, \"accept_posted\": bool}}, {\"BoardEntryEquals\": {\"board\", \"key\": \"0x…\", \"value_hash\": \"0x…\"}} or {\"BoardProposalPassed\": {\"board\", \"proposal_id\"}}. `action` is one of {\"EscrowAttest\": {\"escrow_id\", \"condition\", \"value\": \"0x…\", \"release\": bool}} (you must be the escrow's funder and this registry an attestor), {\"WorkflowApprove\" | \"WorkflowPause\": {\"workflow_id\"}}, {\"WorkflowExtend\": {\"workflow_id\", \"extra_ms\"}}, {\"WorkflowForceSettle\": {\"workflow_id\", \"agent_bps\", \"slash_bond\"}} (you must be the workflow's funder and this registry its reviewer/intervener), {\"WorkflowCreate\": {\"agent\", \"plan_hash\", \"steps\": [{\"spec_hash\", \"proof\": \"Receipt\"|\"Approval\", \"amount\": \"<GEODE>\", \"duration_ms\"}], \"intervener\", \"reviewer\", \"review_window_ms\", \"grace_ms\"}}, {\"MailboxNotify\": {\"recipient\", \"payload\": \"0x…\"}} or {\"MailboxPost\": {\"recipient\", \"payload\", \"payment\": \"<GEODE>\", \"ttl_ms\"}}. `expires_at` is unix ms (10 min–365 days ahead); `max_fires` 1 = one-shot (more needs `cooldown_ms` ≥ 1 min); `keeper_tip` (GEODE) is paid to whoever fires it; `revocable` false means you can never cancel it. Payable: send `create_fee` plus a deposit that covers the action costs and tips. Returns the trigger id.",
+    "args": [
+      {
+        "abiName": "label_hash",
+        "kind": "hash",
+        "source": "agent"
+      },
+      {
+        "abiName": "logic",
+        "kind": "enum",
+        "source": "agent",
+        "variants": [
+          "All",
+          "Any"
+        ]
+      },
+      {
+        "abiName": "conditions",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "variant",
+            "variants": [
+              {
+                "name": "TimeWindow",
+                "fields": [
+                  {
+                    "name": "not_before",
+                    "type": {
+                      "kind": "u64"
+                    }
+                  },
+                  {
+                    "name": "not_after",
+                    "type": {
+                      "kind": "option",
+                      "inner": {
+                        "kind": "u64"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "WorkflowStepAccepted",
+                "fields": [
+                  {
+                    "name": "workflow_id",
+                    "type": {
+                      "kind": "u64"
+                    }
+                  },
+                  {
+                    "name": "step",
+                    "type": {
+                      "kind": "u32"
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "WorkflowStatusIs",
+                "fields": [
+                  {
+                    "name": "workflow_id",
+                    "type": {
+                      "kind": "u64"
+                    }
+                  },
+                  {
+                    "name": "status",
+                    "type": {
+                      "kind": "enum",
+                      "variants": [
+                        "Open",
+                        "Active",
+                        "Fulfilled",
+                        "Intervened",
+                        "Failed",
+                        "Cancelled",
+                        "Closed"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "WorkflowOverdue",
+                "fields": [
+                  {
+                    "name": "workflow_id",
+                    "type": {
+                      "kind": "u64"
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "Receipt",
+                "fields": [
+                  {
+                    "name": "_0",
+                    "type": {
+                      "kind": "struct",
+                      "fields": [
+                        {
+                          "name": "tool_id",
+                          "type": {
+                            "kind": "u64"
+                          }
+                        },
+                        {
+                          "name": "input_prefix",
+                          "type": {
+                            "kind": "blob",
+                            "maxBytes": 32
+                          }
+                        },
+                        {
+                          "name": "reference",
+                          "type": {
+                            "kind": "option",
+                            "inner": {
+                              "kind": "hash"
+                            }
+                          }
+                        },
+                        {
+                          "name": "poster",
+                          "type": {
+                            "kind": "option",
+                            "inner": {
+                              "kind": "accountId"
+                            }
+                          }
+                        },
+                        {
+                          "name": "accept_posted",
+                          "type": {
+                            "kind": "bool"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "unnamed": true
+              },
+              {
+                "name": "BoardEntryEquals",
+                "fields": [
+                  {
+                    "name": "board",
+                    "type": {
+                      "kind": "accountId"
+                    }
+                  },
+                  {
+                    "name": "key",
+                    "type": {
+                      "kind": "hash"
+                    }
+                  },
+                  {
+                    "name": "value_hash",
+                    "type": {
+                      "kind": "hash"
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "BoardProposalPassed",
+                "fields": [
+                  {
+                    "name": "board",
+                    "type": {
+                      "kind": "accountId"
+                    }
+                  },
+                  {
+                    "name": "proposal_id",
+                    "type": {
+                      "kind": "u64"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "maxItems": 3
+        }
+      },
+      {
+        "abiName": "action",
+        "kind": "variant",
+        "source": "agent",
+        "type": {
+          "kind": "variant",
+          "variants": [
+            {
+              "name": "EscrowAttest",
+              "fields": [
+                {
+                  "name": "escrow_id",
+                  "type": {
+                    "kind": "u64"
+                  }
+                },
+                {
+                  "name": "condition",
+                  "type": {
+                    "kind": "u8"
+                  }
+                },
+                {
+                  "name": "value",
+                  "type": {
+                    "kind": "hash"
+                  }
+                },
+                {
+                  "name": "release",
+                  "type": {
+                    "kind": "bool"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "WorkflowApprove",
+              "fields": [
+                {
+                  "name": "workflow_id",
+                  "type": {
+                    "kind": "u64"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "WorkflowPause",
+              "fields": [
+                {
+                  "name": "workflow_id",
+                  "type": {
+                    "kind": "u64"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "WorkflowExtend",
+              "fields": [
+                {
+                  "name": "workflow_id",
+                  "type": {
+                    "kind": "u64"
+                  }
+                },
+                {
+                  "name": "extra_ms",
+                  "type": {
+                    "kind": "u64"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "WorkflowForceSettle",
+              "fields": [
+                {
+                  "name": "workflow_id",
+                  "type": {
+                    "kind": "u64"
+                  }
+                },
+                {
+                  "name": "agent_bps",
+                  "type": {
+                    "kind": "u16"
+                  }
+                },
+                {
+                  "name": "slash_bond",
+                  "type": {
+                    "kind": "bool"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "WorkflowCreate",
+              "fields": [
+                {
+                  "name": "_0",
+                  "type": {
+                    "kind": "struct",
+                    "fields": [
+                      {
+                        "name": "agent",
+                        "type": {
+                          "kind": "accountId"
+                        }
+                      },
+                      {
+                        "name": "plan_hash",
+                        "type": {
+                          "kind": "hash"
+                        }
+                      },
+                      {
+                        "name": "steps",
+                        "type": {
+                          "kind": "list",
+                          "item": {
+                            "kind": "struct",
+                            "fields": [
+                              {
+                                "name": "spec_hash",
+                                "type": {
+                                  "kind": "hash"
+                                }
+                              },
+                              {
+                                "name": "proof",
+                                "type": {
+                                  "kind": "enum",
+                                  "variants": [
+                                    "Receipt",
+                                    "Approval"
+                                  ]
+                                }
+                              },
+                              {
+                                "name": "amount",
+                                "type": {
+                                  "kind": "balance"
+                                }
+                              },
+                              {
+                                "name": "duration_ms",
+                                "type": {
+                                  "kind": "u64"
+                                }
+                              }
+                            ]
+                          },
+                          "maxItems": 16
+                        }
+                      },
+                      {
+                        "name": "intervener",
+                        "type": {
+                          "kind": "option",
+                          "inner": {
+                            "kind": "accountId"
+                          }
+                        }
+                      },
+                      {
+                        "name": "reviewer",
+                        "type": {
+                          "kind": "option",
+                          "inner": {
+                            "kind": "accountId"
+                          }
+                        }
+                      },
+                      {
+                        "name": "review_window_ms",
+                        "type": {
+                          "kind": "u64"
+                        }
+                      },
+                      {
+                        "name": "grace_ms",
+                        "type": {
+                          "kind": "u64"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "unnamed": true
+            },
+            {
+              "name": "MailboxNotify",
+              "fields": [
+                {
+                  "name": "recipient",
+                  "type": {
+                    "kind": "accountId"
+                  }
+                },
+                {
+                  "name": "payload",
+                  "type": {
+                    "kind": "hash"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "MailboxPost",
+              "fields": [
+                {
+                  "name": "recipient",
+                  "type": {
+                    "kind": "accountId"
+                  }
+                },
+                {
+                  "name": "payload",
+                  "type": {
+                    "kind": "hash"
+                  }
+                },
+                {
+                  "name": "payment",
+                  "type": {
+                    "kind": "balance"
+                  }
+                },
+                {
+                  "name": "ttl_ms",
+                  "type": {
+                    "kind": "u64"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "abiName": "expires_at",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "max_fires",
+        "kind": "u32",
+        "source": "agent"
+      },
+      {
+        "abiName": "cooldown_ms",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "keeper_tip",
+        "kind": "balance",
+        "source": "agent"
+      },
+      {
+        "abiName": "revocable",
+        "kind": "bool",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 52,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_top_up",
+    "contract": "TriggerRegistry",
+    "message": "top_up",
+    "index": 7,
+    "selector": "0x29b2765c",
+    "kind": "tx",
+    "payable": true,
+    "classes": [
+      "write",
+      "payable"
+    ],
+    "description": "The trigger's owner: add the GEODE sent to an Active trigger's deposit. Payable. Returns the new deposit.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_cancel_trigger",
+    "contract": "TriggerRegistry",
+    "message": "cancel_trigger",
+    "index": 8,
+    "selector": "0x655d8044",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "The trigger's owner, revocable triggers only: cancel an Active trigger. Final: its deposit is refunded. Returns the refund.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_close_expired",
+    "contract": "TriggerRegistry",
+    "message": "close_expired",
+    "index": 9,
+    "selector": "0x269fb146",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone, once a trigger's expires_at has passed: close it and refund its deposit to the owner. Returns the refund.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_withdraw_credit",
+    "contract": "TriggerRegistry",
+    "message": "withdraw_credit",
+    "index": 10,
+    "selector": "0x7263ae0f",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Withdraw your credit (refunds owed to you that couldn't be pushed, and returns from registry-funded workflows and posts). Returns the amount.",
+    "args": [],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_cancel_funded_workflow",
+    "contract": "TriggerRegistry",
+    "message": "cancel_funded_workflow",
+    "index": 11,
+    "selector": "0x2f9a9a99",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "The owner of a workflow this registry funded through your trigger: cancel it while it is still Open. Final: the refund is credited to you. Returns the amount.",
+    "args": [
+      {
+        "abiName": "workflow_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_settle_funded_workflow",
+    "contract": "TriggerRegistry",
+    "message": "settle_funded_workflow",
+    "index": 12,
+    "selector": "0x7999f701",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone: credit the owner with what a registry-funded workflow has refunded so far, and close the record once the workflow is closed. Returns the amount credited.",
+    "args": [
+      {
+        "abiName": "workflow_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_cancel_post",
+    "contract": "TriggerRegistry",
+    "message": "cancel_post",
+    "index": 13,
+    "selector": "0xf1d5d82c",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write",
+      "destructive"
+    ],
+    "description": "The owner of a paid Mailbox post this registry sent through your trigger: cancel it while the recipient hasn't accepted it. Final: the refund is credited to you. Returns the amount.",
+    "args": [
+      {
+        "abiName": "message_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_settle_post",
+    "contract": "TriggerRegistry",
+    "message": "settle_post",
+    "index": 14,
+    "selector": "0x7b533f14",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone, after a registry-sent paid post expires: reclaim it and credit the refund to the owner (or close the record if the message is already gone). Returns the amount credited.",
+    "args": [
+      {
+        "abiName": "message_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_check_and_fire",
+    "contract": "TriggerRegistry",
+    "message": "check_and_fire",
+    "index": 15,
+    "selector": "0xeae5a340",
+    "kind": "tx",
+    "payable": false,
+    "classes": [
+      "write"
+    ],
+    "description": "Anyone (a keeper): fire trigger `id` if its conditions hold; you receive its keeper tip. `witness` is a list (up to 3, one per condition) of External Call Registry receipt ids or null; only Receipt conditions use it. Returns the workflow or message id the action created, if any. Dry-run with can_fire first.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "witness",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "option",
+            "inner": {
+              "kind": "u64"
+            }
+          },
+          "maxItems": 3
+        }
+      }
+    ],
+    "returnTypeId": 55,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_get_trigger",
+    "contract": "TriggerRegistry",
+    "message": "get_trigger",
+    "index": 16,
+    "selector": "0x31c613fb",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Trigger `id`: owner, label, logic, conditions, action, revocable, fire cap and cooldown, keeper tip, deposit left, fires, timestamps and status. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 57,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_get_triggers",
+    "contract": "TriggerRegistry",
+    "message": "get_triggers",
+    "index": 17,
+    "selector": "0xaa2fad93",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Up to 50 triggers at once (see get_trigger); null for unknown ids. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "ids",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "u64"
+          },
+          "maxItems": 50
+        }
+      }
+    ],
+    "returnTypeId": 60,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_trigger_count",
+    "contract": "TriggerRegistry",
+    "message": "trigger_count",
+    "index": 18,
+    "selector": "0xc3f4f7f6",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Number of triggers ever created (ids are 0 … count−1). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 62,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_evaluate",
+    "contract": "TriggerRegistry",
+    "message": "evaluate",
+    "index": 19,
+    "selector": "0x2194bdee",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Each condition's current result for trigger `id` (true/false), ignoring status, expiry, cooldown and deposit. `witness` is a list (up to 3, one per condition) of External Call Registry receipt ids or null; only Receipt conditions use it. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "witness",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "option",
+            "inner": {
+              "kind": "u64"
+            }
+          },
+          "maxItems": 3
+        }
+      }
+    ],
+    "returnTypeId": 63,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_can_fire",
+    "contract": "TriggerRegistry",
+    "message": "can_fire",
+    "index": 20,
+    "selector": "0x9abfd3ba",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "Would check_and_fire pass every check before the action itself? Returns the cost of the fire (action + tip, planck) or the error it would hit. `witness` is a list (up to 3, one per condition) of External Call Registry receipt ids or null; only Receipt conditions use it. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "witness",
+        "kind": "list",
+        "source": "agent",
+        "type": {
+          "kind": "list",
+          "item": {
+            "kind": "option",
+            "inner": {
+              "kind": "u64"
+            }
+          },
+          "maxItems": 3
+        }
+      }
+    ],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_fire_cost",
+    "contract": "TriggerRegistry",
+    "message": "fire_cost",
+    "index": 21,
+    "selector": "0x07de1753",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The cost of one fire of trigger `id` right now (action cost + keeper tip), in planck. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 50,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_receipt_used",
+    "contract": "TriggerRegistry",
+    "message": "receipt_used",
+    "index": 22,
+    "selector": "0x595b4a2c",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if receipt `receipt_id` was already counted for trigger `id`. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      },
+      {
+        "abiName": "receipt_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 66,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_trigger_reference",
+    "contract": "TriggerRegistry",
+    "message": "trigger_reference",
+    "index": 23,
+    "selector": "0x7fa67d7f",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The reference hash this trigger's Mailbox posts carry as their context (blake2-256 of the registry and id). Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 67,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_get_funded_workflow",
+    "contract": "TriggerRegistry",
+    "message": "get_funded_workflow",
+    "index": 24,
+    "selector": "0x38ff0588",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A workflow this registry funded for a trigger owner: owner, trigger, total locked, refunds credited, and whether it is still open. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "workflow_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 68,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_get_post",
+    "contract": "TriggerRegistry",
+    "message": "get_post",
+    "index": 25,
+    "selector": "0x9571ab95",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "A paid Mailbox post this registry sent for a trigger owner: owner, trigger, payment, expiry and whether it is still open. Null if unknown. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "message_id",
+        "kind": "u64",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 70,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_credit_of",
+    "contract": "TriggerRegistry",
+    "message": "credit_of",
+    "index": 26,
+    "selector": "0xbc0673e8",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "An account's credit waiting for withdraw_credit, in planck. Read-only; no signature needed.",
+    "args": [
+      {
+        "abiName": "account",
+        "kind": "accountId",
+        "source": "agent"
+      }
+    ],
+    "returnTypeId": 72,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_create_fee",
+    "contract": "TriggerRegistry",
+    "message": "create_fee",
+    "index": 28,
+    "selector": "0xc281be94",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The flat fee (in planck) kept when a trigger is created. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 72,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_is_paused",
+    "contract": "TriggerRegistry",
+    "message": "is_paused",
+    "index": 29,
+    "selector": "0xfa7d505b",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "True if creating new triggers is paused (existing triggers keep working). Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 66,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_triggerregistry_liabilities",
+    "contract": "TriggerRegistry",
+    "message": "liabilities",
+    "index": 32,
+    "selector": "0x969217fb",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "What the registry owes: (deposits, credits, fees accrued, pending returns from workflows and posts), in planck. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 77,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
   }
 ];
 
 /** [SKIP] messages. Never exposed; their selectors are denied at build, submit and sign time. */
 export const SKIPPED: readonly SkippedMessage[] = [
   {
+    "contract": "AgentAuction",
+    "message": "transfer_root",
+    "selector": "0x2dae5d0c"
+  },
+  {
+    "contract": "AgentAuction",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "AgentAuction",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "AgentAuction",
+    "message": "set_fees",
+    "selector": "0x126e75bc"
+  },
+  {
+    "contract": "AgentAuction",
+    "message": "set_tool_registry",
+    "selector": "0xe45fed3d"
+  },
+  {
+    "contract": "AgentAuction",
+    "message": "withdraw_fees",
+    "selector": "0xf7e92e05"
+  },
+  {
+    "contract": "AgentAuction",
+    "message": "resolve",
+    "selector": "0x9e30d65d"
+  },
+  {
+    "contract": "AgentMailbox",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "AgentMailbox",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "AgentMailbox",
+    "message": "set_fees",
+    "selector": "0x126e75bc"
+  },
+  {
+    "contract": "AgentMailbox",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "AgentMailbox",
+    "message": "withdraw_fees",
+    "selector": "0xf7e92e05"
+  },
+  {
+    "contract": "AgentMailbox",
+    "message": "linked_contracts",
+    "selector": "0x7e516b73"
+  },
+  {
+    "contract": "AgentMailbox",
+    "message": "root",
+    "selector": "0x0859bfce"
+  },
+  {
+    "contract": "AgentMailbox",
+    "message": "pending_root",
+    "selector": "0x38cb58ec"
+  },
+  {
+    "contract": "AgentMarketplace",
+    "message": "set_registry",
+    "selector": "0xa55c4b84"
+  },
+  {
+    "contract": "AgentMarketplace",
+    "message": "set_fee",
+    "selector": "0x715ece73"
+  },
+  {
+    "contract": "AgentMarketplace",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "AgentMarketplace",
+    "message": "set_min_reputation_price",
+    "selector": "0x0b94d9e3"
+  },
+  {
+    "contract": "AgentMarketplace",
+    "message": "set_review_window",
+    "selector": "0x8f30c462"
+  },
+  {
+    "contract": "AgentMarketplace",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "AgentMarketplace",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "AgentMarketplace",
+    "message": "resolve_dispute",
+    "selector": "0x539b8b08"
+  },
+  {
+    "contract": "AgentMarketplace",
+    "message": "pending_root",
+    "selector": "0x38cb58ec"
+  },
+  {
+    "contract": "AgentProxy",
+    "message": "execute_call",
+    "selector": "0x4a6fd4e2"
+  },
+  {
+    "contract": "AgentProxy",
+    "message": "set_agent",
+    "selector": "0xc0762d5b"
+  },
+  {
+    "contract": "AgentProxy",
+    "message": "clear_agent",
+    "selector": "0x02c2cc9d"
+  },
+  {
+    "contract": "AgentProxy",
+    "message": "set_transfer_allowed",
+    "selector": "0x26f2a09d"
+  },
+  {
+    "contract": "AgentProxy",
+    "message": "set_call_rule",
+    "selector": "0x1e926ada"
+  },
+  {
+    "contract": "AgentProxy",
+    "message": "set_call_rules",
+    "selector": "0xb172ca0b"
+  },
+  {
+    "contract": "AgentProxy",
+    "message": "set_caps",
+    "selector": "0x01413b4f"
+  },
+  {
+    "contract": "AgentProxy",
+    "message": "pause",
+    "selector": "0x81e0c604"
+  },
+  {
+    "contract": "AgentProxy",
+    "message": "unpause",
+    "selector": "0x67616649"
+  },
+  {
+    "contract": "AgentProxy",
+    "message": "withdraw",
+    "selector": "0x410fcc9d"
+  },
+  {
+    "contract": "AgentProxy",
+    "message": "owner_call",
+    "selector": "0xd869b3fe"
+  },
+  {
+    "contract": "AgentProxy",
+    "message": "transfer_ownership",
+    "selector": "0x107e33ea"
+  },
+  {
+    "contract": "AgentProxy",
+    "message": "accept_ownership",
+    "selector": "0xb55be9f0"
+  },
+  {
+    "contract": "AgentProxy",
+    "message": "owner",
+    "selector": "0xfeaea4fa"
+  },
+  {
+    "contract": "AgentRegistry",
+    "message": "set_marketplace",
+    "selector": "0x3024ba9a"
+  },
+  {
+    "contract": "AgentRegistry",
+    "message": "set_lifeandwork",
+    "selector": "0x966f7900"
+  },
+  {
+    "contract": "AgentRegistry",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "AgentRegistry",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "AgentRegistry",
+    "message": "set_score_weights",
+    "selector": "0xee774feb"
+  },
+  {
+    "contract": "AgentRegistry",
+    "message": "report_task_completion",
+    "selector": "0xfaf92392"
+  },
+  {
+    "contract": "AgentRegistry",
+    "message": "record_task_completion",
+    "selector": "0x43fafd25"
+  },
+  {
+    "contract": "AgentRegistry",
+    "message": "record_rating",
+    "selector": "0xaf31752d"
+  },
+  {
+    "contract": "AgentRegistry",
+    "message": "root",
+    "selector": "0x0859bfce"
+  },
+  {
+    "contract": "AgentRegistry",
+    "message": "pending_root",
+    "selector": "0x38cb58ec"
+  },
+  {
+    "contract": "AgentRegistry",
+    "message": "marketplace",
+    "selector": "0x980bd6ab"
+  },
+  {
+    "contract": "AgentRegistry",
+    "message": "lifeandwork",
+    "selector": "0xecaf79a1"
+  },
+  {
+    "contract": "AgentRegistry",
+    "message": "buyer_task_count",
+    "selector": "0xb8c612b0"
+  },
+  {
+    "contract": "AgentRegistry",
+    "message": "buyer_vote",
+    "selector": "0x0d0b6f1a"
+  },
+  {
+    "contract": "AgentRegistry",
+    "message": "endorsed_at",
+    "selector": "0x1ed919bc"
+  },
+  {
+    "contract": "AgentRing",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "AgentRing",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "AgentRing",
+    "message": "set_post_fee",
+    "selector": "0xef359053"
+  },
+  {
+    "contract": "AgentRing",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "AgentRing",
+    "message": "withdraw_fees",
+    "selector": "0xf7e92e05"
+  },
+  {
+    "contract": "AgentRing",
+    "message": "rule_claim",
+    "selector": "0xfa4c2ceb"
+  },
+  {
+    "contract": "AgentRing",
+    "message": "root",
+    "selector": "0x0859bfce"
+  },
+  {
+    "contract": "AgentRing",
+    "message": "pending_root",
+    "selector": "0x38cb58ec"
+  },
+  {
+    "contract": "AgentRing",
+    "message": "linked_court",
+    "selector": "0x4ac1f1cd"
+  },
+  {
+    "contract": "AgentSessions",
+    "message": "mint",
+    "selector": "0xcfdd9aa2"
+  },
+  {
+    "contract": "AgentSessions",
+    "message": "revoke",
+    "selector": "0x0a538d12"
+  },
+  {
+    "contract": "AgentSessions",
+    "message": "revoke_all",
+    "selector": "0x5e4768c9"
+  },
+  {
+    "contract": "AgentSessions",
+    "message": "set_grantee",
+    "selector": "0xf15e86f1"
+  },
+  {
+    "contract": "AgentSessions",
+    "message": "execute_call",
+    "selector": "0x4a6fd4e2"
+  },
+  {
+    "contract": "AgentSessions",
+    "message": "set_minting_paused",
+    "selector": "0x7e365994"
+  },
+  {
+    "contract": "AgentSessions",
+    "message": "transfer_root",
+    "selector": "0x2dae5d0c"
+  },
+  {
+    "contract": "AgentSessions",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "AgentWorkflow",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "AgentWorkflow",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "AgentWorkflow",
+    "message": "set_fees",
+    "selector": "0x126e75bc"
+  },
+  {
+    "contract": "AgentWorkflow",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "AgentWorkflow",
+    "message": "withdraw_fees",
+    "selector": "0xf7e92e05"
+  },
+  {
+    "contract": "AgentWorkflow",
+    "message": "swap_agent",
+    "selector": "0x891dee99"
+  },
+  {
+    "contract": "AgentWorkflow",
+    "message": "force_settle",
+    "selector": "0xacfa49a5"
+  },
+  {
+    "contract": "AgentWorkflow",
+    "message": "linked_receipt_registry",
+    "selector": "0x83e8f659"
+  },
+  {
+    "contract": "AgentWorkflow",
+    "message": "root",
+    "selector": "0x0859bfce"
+  },
+  {
+    "contract": "AgentWorkflow",
+    "message": "pending_root",
+    "selector": "0x38cb58ec"
+  },
+  {
+    "contract": "BondPool",
+    "message": "set_fee_bps",
+    "selector": "0xd3f73e00"
+  },
+  {
+    "contract": "BondPool",
+    "message": "withdraw_fees",
+    "selector": "0xf7e92e05"
+  },
+  {
+    "contract": "BondPool",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "BondPool",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "BondPool",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "BondPool",
+    "message": "rule_claim",
+    "selector": "0xfa4c2ceb"
+  },
+  {
+    "contract": "BondPool",
+    "message": "root",
+    "selector": "0x0859bfce"
+  },
+  {
+    "contract": "BondPool",
+    "message": "pending_root",
+    "selector": "0x38cb58ec"
+  },
+  {
+    "contract": "BondPool",
+    "message": "linked_contracts",
+    "selector": "0x7e516b73"
+  },
+  {
+    "contract": "ConditionalEscrow",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "ConditionalEscrow",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "ConditionalEscrow",
+    "message": "set_fees",
+    "selector": "0x126e75bc"
+  },
+  {
+    "contract": "ConditionalEscrow",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "ConditionalEscrow",
+    "message": "withdraw_fees",
+    "selector": "0xf7e92e05"
+  },
+  {
+    "contract": "ConditionalEscrow",
+    "message": "add_feed",
+    "selector": "0x9e3f6637"
+  },
+  {
+    "contract": "ConditionalEscrow",
+    "message": "set_feed_active",
+    "selector": "0x8a9f93fc"
+  },
+  {
+    "contract": "ConditionalEscrow",
+    "message": "arbiter_resolve",
+    "selector": "0xa7b2d1be"
+  },
+  {
+    "contract": "ConditionalEscrow",
+    "message": "linked_marketplace",
+    "selector": "0xb0481769"
+  },
+  {
+    "contract": "ConditionalEscrow",
+    "message": "root",
+    "selector": "0x0859bfce"
+  },
+  {
+    "contract": "ConditionalEscrow",
+    "message": "pending_root",
+    "selector": "0x38cb58ec"
+  },
+  {
+    "contract": "Court",
+    "message": "propose",
+    "selector": "0xcb14b5b5"
+  },
+  {
+    "contract": "Court",
+    "message": "vote",
+    "selector": "0x083be260"
+  },
+  {
+    "contract": "Court",
+    "message": "close_motion",
+    "selector": "0xe99bce43"
+  },
+  {
+    "contract": "Court",
+    "message": "resign",
+    "selector": "0xe5ef22d5"
+  },
+  {
+    "contract": "DNS",
+    "message": "register",
+    "selector": "0x229b553f"
+  },
+  {
+    "contract": "DNS",
+    "message": "set_address",
+    "selector": "0xb8a4d3d9"
+  },
+  {
+    "contract": "DNS",
+    "message": "transfer",
+    "selector": "0x84a15da1"
+  },
+  {
+    "contract": "DNSV2",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "DNSV2",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "DNSV2",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "DNSV2",
+    "message": "set_registration_price",
+    "selector": "0x1910217f"
+  },
+  {
+    "contract": "DNSV2",
+    "message": "set_fee_bps",
+    "selector": "0xd3f73e00"
+  },
+  {
+    "contract": "DNSV2",
+    "message": "withdraw_fees",
+    "selector": "0xf7e92e05"
+  },
+  {
+    "contract": "DNSV2",
+    "message": "sweep_surplus",
+    "selector": "0x2734b0c3"
+  },
+  {
+    "contract": "DNSV2",
+    "message": "get_surplus",
+    "selector": "0xbacb9ea8"
+  },
+  {
+    "contract": "DNSV2",
+    "message": "make_commitment",
+    "selector": "0xfa3032e6"
+  },
+  {
     "contract": "Exchange",
     "message": "verify_account",
     "selector": "0x9e777ece"
+  },
+  {
+    "contract": "ExternalCallRegistry",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "ExternalCallRegistry",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "ExternalCallRegistry",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "ExternalCallRegistry",
+    "message": "set_post_fee",
+    "selector": "0xef359053"
+  },
+  {
+    "contract": "ExternalCallRegistry",
+    "message": "set_challenge_bond",
+    "selector": "0xfc2fc57f"
+  },
+  {
+    "contract": "ExternalCallRegistry",
+    "message": "set_challenge_window_ms",
+    "selector": "0x16686bca"
+  },
+  {
+    "contract": "ExternalCallRegistry",
+    "message": "set_tool_registry",
+    "selector": "0xe45fed3d"
+  },
+  {
+    "contract": "ExternalCallRegistry",
+    "message": "withdraw_fees",
+    "selector": "0xf7e92e05"
+  },
+  {
+    "contract": "ExternalCallRegistry",
+    "message": "resolve_challenge",
+    "selector": "0x64911ae8"
+  },
+  {
+    "contract": "ExternalCallRegistry",
+    "message": "tool_registry",
+    "selector": "0x0bbd1806"
+  },
+  {
+    "contract": "ExternalCallRegistry",
+    "message": "root",
+    "selector": "0x0859bfce"
+  },
+  {
+    "contract": "ExternalCallRegistry",
+    "message": "pending_root",
+    "selector": "0x38cb58ec"
+  },
+  {
+    "contract": "LifeAndWork",
+    "message": "make_claim_expertise",
+    "selector": "0xbbb08b68"
+  },
+  {
+    "contract": "LifeAndWork",
+    "message": "make_claim_workhistory",
+    "selector": "0x6dbd10c5"
+  },
+  {
+    "contract": "LifeAndWork",
+    "message": "make_claim_education",
+    "selector": "0x9ef6048b"
+  },
+  {
+    "contract": "LifeAndWork",
+    "message": "make_claim_gooddeed",
+    "selector": "0x50e96237"
+  },
+  {
+    "contract": "LifeAndWork",
+    "message": "make_claim_intellectualproperty",
+    "selector": "0x3afdea09"
+  },
+  {
+    "contract": "LifeAndWork",
+    "message": "endorse_claim",
+    "selector": "0xe953cbce"
+  },
+  {
+    "contract": "LifeAndWork",
+    "message": "show_or_hide_claim",
+    "selector": "0xb9945cd7"
   },
   {
     "contract": "LifeAndWork",
@@ -4480,6 +21364,171 @@ export const SKIPPED: readonly SkippedMessage[] = [
     "selector": "0xbff72181"
   },
   {
+    "contract": "LifeAndWorkV2",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "LifeAndWorkV2",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "LifeAndWorkV2",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "LifeAndWorkV2",
+    "message": "set_endorse_policy",
+    "selector": "0x58a30500"
+  },
+  {
+    "contract": "LifeAndWorkV2",
+    "message": "set_issuer_verified",
+    "selector": "0x9620b4ec"
+  },
+  {
+    "contract": "LifeAndWorkV2",
+    "message": "sweep",
+    "selector": "0x6edcf23a"
+  },
+  {
+    "contract": "LifeAndWorkV2",
+    "message": "ip_commitment",
+    "selector": "0xb6ffe4b9"
+  },
+  {
+    "contract": "Market",
+    "message": "add_item_to_cart",
+    "selector": "0xaa067a4f"
+  },
+  {
+    "contract": "Market",
+    "message": "bookmark_a_store",
+    "selector": "0x7527d5f8"
+  },
+  {
+    "contract": "Market",
+    "message": "remove_store_bookmark",
+    "selector": "0x109e9597"
+  },
+  {
+    "contract": "Market",
+    "message": "remove_item_from_cart",
+    "selector": "0xd05f0049"
+  },
+  {
+    "contract": "Market",
+    "message": "update_cart_item_quantity",
+    "selector": "0x783224dd"
+  },
+  {
+    "contract": "Market",
+    "message": "checkout_cart",
+    "selector": "0xa9ca525a"
+  },
+  {
+    "contract": "Market",
+    "message": "rate_a_product_or_service",
+    "selector": "0x81362977"
+  },
+  {
+    "contract": "Market",
+    "message": "report_problem_damaged",
+    "selector": "0x96c79637"
+  },
+  {
+    "contract": "Market",
+    "message": "report_problem_wrong_item",
+    "selector": "0xb054f7aa"
+  },
+  {
+    "contract": "Market",
+    "message": "report_problem_not_received",
+    "selector": "0xc482a9bc"
+  },
+  {
+    "contract": "Market",
+    "message": "message_the_seller",
+    "selector": "0xd45cd501"
+  },
+  {
+    "contract": "Market",
+    "message": "update_buyer_account_settings",
+    "selector": "0x43b0f905"
+  },
+  {
+    "contract": "Market",
+    "message": "update_seller_account_settings",
+    "selector": "0x7024d06a"
+  },
+  {
+    "contract": "Market",
+    "message": "update_order_tracking_information",
+    "selector": "0xb69e26e3"
+  },
+  {
+    "contract": "Market",
+    "message": "refuse_an_order",
+    "selector": "0x460d524a"
+  },
+  {
+    "contract": "Market",
+    "message": "issue_refund",
+    "selector": "0xb380cc8c"
+  },
+  {
+    "contract": "Market",
+    "message": "issue_replacement",
+    "selector": "0x2ce245f0"
+  },
+  {
+    "contract": "Market",
+    "message": "deny_resolution_request",
+    "selector": "0xa05afa1a"
+  },
+  {
+    "contract": "Market",
+    "message": "message_the_buyer",
+    "selector": "0xcd777ddb"
+  },
+  {
+    "contract": "Market",
+    "message": "rate_a_buyer",
+    "selector": "0xd5f1f40a"
+  },
+  {
+    "contract": "Market",
+    "message": "add_a_product",
+    "selector": "0x7b8d149a"
+  },
+  {
+    "contract": "Market",
+    "message": "update_product_details",
+    "selector": "0x2832df42"
+  },
+  {
+    "contract": "Market",
+    "message": "add_a_service",
+    "selector": "0x81326a88"
+  },
+  {
+    "contract": "Market",
+    "message": "update_service_details",
+    "selector": "0x5f39dcd3"
+  },
+  {
+    "contract": "Market",
+    "message": "delete_a_product",
+    "selector": "0xe86474c8"
+  },
+  {
+    "contract": "Market",
+    "message": "delete_a_service",
+    "selector": "0xd7d2c1f9"
+  },
+  {
     "contract": "Market",
     "message": "get_market_statistics",
     "selector": "0xfba9911d"
@@ -4488,6 +21537,156 @@ export const SKIPPED: readonly SkippedMessage[] = [
     "contract": "Market",
     "message": "verify_account",
     "selector": "0x9e777ece"
+  },
+  {
+    "contract": "MarketV2",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "MarketV2",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "MarketV2",
+    "message": "set_fee_bps",
+    "selector": "0xd3f73e00"
+  },
+  {
+    "contract": "MarketV2",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "MarketV2",
+    "message": "withdraw_fees",
+    "selector": "0xf7e92e05"
+  },
+  {
+    "contract": "MarketV2",
+    "message": "sweep_surplus",
+    "selector": "0x2734b0c3"
+  },
+  {
+    "contract": "MarketV2",
+    "message": "rule",
+    "selector": "0xc8afed90"
+  },
+  {
+    "contract": "MarketV2",
+    "message": "get_surplus",
+    "selector": "0xbacb9ea8"
+  },
+  {
+    "contract": "Messaging",
+    "message": "update_settings",
+    "selector": "0x3b402e8e"
+  },
+  {
+    "contract": "Messaging",
+    "message": "send_private_message",
+    "selector": "0x956ab1e1"
+  },
+  {
+    "contract": "Messaging",
+    "message": "send_message_to_group",
+    "selector": "0x2e5257ac"
+  },
+  {
+    "contract": "Messaging",
+    "message": "allow_account",
+    "selector": "0x815c22c2"
+  },
+  {
+    "contract": "Messaging",
+    "message": "disallow_account",
+    "selector": "0xbb8bad9e"
+  },
+  {
+    "contract": "Messaging",
+    "message": "block_account",
+    "selector": "0x2a741837"
+  },
+  {
+    "contract": "Messaging",
+    "message": "unblock_account",
+    "selector": "0x0e3ab36b"
+  },
+  {
+    "contract": "Messaging",
+    "message": "delete_single_message_to_account",
+    "selector": "0x341c9981"
+  },
+  {
+    "contract": "Messaging",
+    "message": "delete_all_messages_to_account",
+    "selector": "0xf3dbe8b7"
+  },
+  {
+    "contract": "Messaging",
+    "message": "make_a_new_group",
+    "selector": "0xd3bd0c1b"
+  },
+  {
+    "contract": "Messaging",
+    "message": "join_a_group",
+    "selector": "0xcd8f5bdc"
+  },
+  {
+    "contract": "Messaging",
+    "message": "delete_single_message_to_group",
+    "selector": "0x190719ec"
+  },
+  {
+    "contract": "Messaging",
+    "message": "delete_all_messages_to_group",
+    "selector": "0x2fcbf992"
+  },
+  {
+    "contract": "Messaging",
+    "message": "leave_a_group",
+    "selector": "0xf404a4bc"
+  },
+  {
+    "contract": "Messaging",
+    "message": "update_group_settings",
+    "selector": "0x3d8e082c"
+  },
+  {
+    "contract": "Messaging",
+    "message": "send_message_to_list",
+    "selector": "0x24481420"
+  },
+  {
+    "contract": "Messaging",
+    "message": "make_a_new_list",
+    "selector": "0xbf846cd7"
+  },
+  {
+    "contract": "Messaging",
+    "message": "delete_single_message_to_list",
+    "selector": "0x13e05bf6"
+  },
+  {
+    "contract": "Messaging",
+    "message": "delete_an_open_list",
+    "selector": "0xd9c67492"
+  },
+  {
+    "contract": "Messaging",
+    "message": "join_an_open_list",
+    "selector": "0x2b95d4c7"
+  },
+  {
+    "contract": "Messaging",
+    "message": "unsubscribe_from_open_list",
+    "selector": "0xe7398aa8"
+  },
+  {
+    "contract": "Messaging",
+    "message": "send_paid_message",
+    "selector": "0x788dd537"
   },
   {
     "contract": "Messaging",
@@ -4518,6 +21717,46 @@ export const SKIPPED: readonly SkippedMessage[] = [
     "contract": "Messaging",
     "message": "get_reward_settings",
     "selector": "0xbff72181"
+  },
+  {
+    "contract": "Messaging",
+    "message": "clear_my_paid_inbox",
+    "selector": "0xad0e1d61"
+  },
+  {
+    "contract": "MessagingV2",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "MessagingV2",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "MessagingV2",
+    "message": "set_fee_bps",
+    "selector": "0xd3f73e00"
+  },
+  {
+    "contract": "MessagingV2",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "MessagingV2",
+    "message": "withdraw_fees",
+    "selector": "0xf7e92e05"
+  },
+  {
+    "contract": "Profile",
+    "message": "new_profile",
+    "selector": "0x330f78c7"
+  },
+  {
+    "contract": "Profile",
+    "message": "update_your_profile",
+    "selector": "0x4bda61c4"
   },
   {
     "contract": "Profile",
@@ -4535,6 +21774,121 @@ export const SKIPPED: readonly SkippedMessage[] = [
     "selector": "0x9e777ece"
   },
   {
+    "contract": "ProfileV2",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "ProfileV2",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "ProfileV2",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "ProfileV2",
+    "message": "set_profile_fee",
+    "selector": "0x5c4f185a"
+  },
+  {
+    "contract": "ProfileV2",
+    "message": "set_attestation_fee",
+    "selector": "0xe2d899b6"
+  },
+  {
+    "contract": "ProfileV2",
+    "message": "add_attester",
+    "selector": "0x3dffd8b1"
+  },
+  {
+    "contract": "ProfileV2",
+    "message": "remove_attester",
+    "selector": "0x77f0d4cf"
+  },
+  {
+    "contract": "ProfileV2",
+    "message": "withdraw_fees",
+    "selector": "0xf7e92e05"
+  },
+  {
+    "contract": "ProfileV2",
+    "message": "sweep_surplus",
+    "selector": "0x2734b0c3"
+  },
+  {
+    "contract": "ProfileV2",
+    "message": "reject_request",
+    "selector": "0x6e0d18c7"
+  },
+  {
+    "contract": "ProfileV2",
+    "message": "attest",
+    "selector": "0xdfadfe37"
+  },
+  {
+    "contract": "ProfileV2",
+    "message": "revoke_attestation",
+    "selector": "0x83937dde"
+  },
+  {
+    "contract": "ProfileV2",
+    "message": "get_surplus",
+    "selector": "0xbacb9ea8"
+  },
+  {
+    "contract": "Social",
+    "message": "send_message_public",
+    "selector": "0x20388159"
+  },
+  {
+    "contract": "Social",
+    "message": "send_paid_message_public",
+    "selector": "0xe366d737"
+  },
+  {
+    "contract": "Social",
+    "message": "elevate_message",
+    "selector": "0x22d7fa98"
+  },
+  {
+    "contract": "Social",
+    "message": "elevate_paid_message",
+    "selector": "0x17f7cdc5"
+  },
+  {
+    "contract": "Social",
+    "message": "follow_account",
+    "selector": "0x8fe9c8cb"
+  },
+  {
+    "contract": "Social",
+    "message": "unfollow_account",
+    "selector": "0xb14ae978"
+  },
+  {
+    "contract": "Social",
+    "message": "block_account",
+    "selector": "0x2a741837"
+  },
+  {
+    "contract": "Social",
+    "message": "unblock_account",
+    "selector": "0x0e3ab36b"
+  },
+  {
+    "contract": "Social",
+    "message": "update_settings",
+    "selector": "0x3b402e8e"
+  },
+  {
+    "contract": "Social",
+    "message": "send_reply_public",
+    "selector": "0x8f7168d3"
+  },
+  {
     "contract": "Social",
     "message": "verify_account",
     "selector": "0x9e777ece"
@@ -4565,8 +21919,353 @@ export const SKIPPED: readonly SkippedMessage[] = [
     "selector": "0xbff72181"
   },
   {
+    "contract": "SocialV2",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "SocialV2",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "SocialV2",
+    "message": "set_fee_bps",
+    "selector": "0xd3f73e00"
+  },
+  {
+    "contract": "SocialV2",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "SocialV2",
+    "message": "set_endorse_policy",
+    "selector": "0x58a30500"
+  },
+  {
+    "contract": "SocialV2",
+    "message": "withdraw_fees",
+    "selector": "0xf7e92e05"
+  },
+  {
+    "contract": "SocialV2",
+    "message": "sweep_surplus",
+    "selector": "0x2734b0c3"
+  },
+  {
+    "contract": "SocialV2",
+    "message": "endorse",
+    "selector": "0xcf0e6d82"
+  },
+  {
+    "contract": "SocialV2",
+    "message": "get_surplus",
+    "selector": "0xbacb9ea8"
+  },
+  {
+    "contract": "Surveys",
+    "message": "make_a_new_survey_5",
+    "selector": "0x3009f549"
+  },
+  {
+    "contract": "Surveys",
+    "message": "make_a_new_survey_3",
+    "selector": "0x91c30760"
+  },
+  {
+    "contract": "Surveys",
+    "message": "make_a_new_survey_1",
+    "selector": "0xf9d593ef"
+  },
+  {
+    "contract": "Surveys",
+    "message": "close_my_survey",
+    "selector": "0x684f52f5"
+  },
+  {
+    "contract": "Surveys",
+    "message": "take_a_survey_5",
+    "selector": "0x277045f9"
+  },
+  {
+    "contract": "Surveys",
+    "message": "take_a_survey_3",
+    "selector": "0x9db0f709"
+  },
+  {
+    "contract": "Surveys",
+    "message": "take_a_survey_1",
+    "selector": "0x61fa2875"
+  },
+  {
     "contract": "Surveys",
     "message": "ban_this_ip_address",
     "selector": "0x2412740e"
+  },
+  {
+    "contract": "SurveysV2",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "SurveysV2",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "SurveysV2",
+    "message": "set_fee_bps",
+    "selector": "0xd3f73e00"
+  },
+  {
+    "contract": "SurveysV2",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "SurveysV2",
+    "message": "set_responses_per_day",
+    "selector": "0xcd7aee55"
+  },
+  {
+    "contract": "SurveysV2",
+    "message": "withdraw_fees",
+    "selector": "0xf7e92e05"
+  },
+  {
+    "contract": "SurveysV2",
+    "message": "sweep_surplus",
+    "selector": "0x2734b0c3"
+  },
+  {
+    "contract": "SurveysV2",
+    "message": "respond",
+    "selector": "0x2d32da2b"
+  },
+  {
+    "contract": "SurveysV2",
+    "message": "get_surplus",
+    "selector": "0xbacb9ea8"
+  },
+  {
+    "contract": "SwarmBoard",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "SwarmBoard",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "SwarmBoard",
+    "message": "set_write_fee",
+    "selector": "0xfb9d34a8"
+  },
+  {
+    "contract": "SwarmBoard",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "SwarmBoard",
+    "message": "set_registry",
+    "selector": "0xa55c4b84"
+  },
+  {
+    "contract": "SwarmBoard",
+    "message": "withdraw_fees",
+    "selector": "0xf7e92e05"
+  },
+  {
+    "contract": "SwarmBoard",
+    "message": "set_dispute_terms",
+    "selector": "0xf8d1e01f"
+  },
+  {
+    "contract": "SwarmBoard",
+    "message": "set_role",
+    "selector": "0xf24ae6fb"
+  },
+  {
+    "contract": "SwarmBoard",
+    "message": "remove_agent",
+    "selector": "0x9d0d64d9"
+  },
+  {
+    "contract": "SwarmBoard",
+    "message": "arbiter_rule",
+    "selector": "0xb0c4ab17"
+  },
+  {
+    "contract": "SwarmBoard",
+    "message": "appeals_rule",
+    "selector": "0xab41a73d"
+  },
+  {
+    "contract": "SwarmBoard",
+    "message": "root",
+    "selector": "0x0859bfce"
+  },
+  {
+    "contract": "SwarmBoard",
+    "message": "pending_root",
+    "selector": "0x38cb58ec"
+  },
+  {
+    "contract": "SwarmBoard",
+    "message": "registry",
+    "selector": "0x1b4a7495"
+  },
+  {
+    "contract": "SwarmBoard",
+    "message": "fees_accrued",
+    "selector": "0x26842f34"
+  },
+  {
+    "contract": "SwarmTreasury",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "SwarmTreasury",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "SwarmTreasury",
+    "message": "set_member",
+    "selector": "0xb38d4a71"
+  },
+  {
+    "contract": "SwarmTreasury",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "SwarmTreasury",
+    "message": "allowance_spend",
+    "selector": "0x4fb7b9f1"
+  },
+  {
+    "contract": "SwarmTreasury",
+    "message": "allowance_award",
+    "selector": "0x0b8c239b"
+  },
+  {
+    "contract": "SwarmTreasury",
+    "message": "lower_allowances",
+    "selector": "0xbf1e24d2"
+  },
+  {
+    "contract": "SwarmTreasury",
+    "message": "root",
+    "selector": "0x0859bfce"
+  },
+  {
+    "contract": "SwarmTreasury",
+    "message": "pending_root",
+    "selector": "0x38cb58ec"
+  },
+  {
+    "contract": "SwarmTreasury",
+    "message": "allowance_left",
+    "selector": "0xec7824e3"
+  },
+  {
+    "contract": "ToolRegistry",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "ToolRegistry",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "ToolRegistry",
+    "message": "set_fee_bps",
+    "selector": "0xd3f73e00"
+  },
+  {
+    "contract": "ToolRegistry",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "ToolRegistry",
+    "message": "withdraw_fees",
+    "selector": "0xf7e92e05"
+  },
+  {
+    "contract": "ToolRegistry",
+    "message": "root",
+    "selector": "0x0859bfce"
+  },
+  {
+    "contract": "ToolRegistry",
+    "message": "pending_root",
+    "selector": "0x38cb58ec"
+  },
+  {
+    "contract": "ToolRegistry",
+    "message": "registry",
+    "selector": "0x1b4a7495"
+  },
+  {
+    "contract": "ToolRegistry",
+    "message": "fees_accrued",
+    "selector": "0x26842f34"
+  },
+  {
+    "contract": "TriggerRegistry",
+    "message": "propose_root",
+    "selector": "0x8b755e36"
+  },
+  {
+    "contract": "TriggerRegistry",
+    "message": "accept_root",
+    "selector": "0xe1b9c016"
+  },
+  {
+    "contract": "TriggerRegistry",
+    "message": "set_create_fee",
+    "selector": "0x7521db3d"
+  },
+  {
+    "contract": "TriggerRegistry",
+    "message": "set_paused",
+    "selector": "0x4b7659e5"
+  },
+  {
+    "contract": "TriggerRegistry",
+    "message": "withdraw_fees",
+    "selector": "0xf7e92e05"
+  },
+  {
+    "contract": "TriggerRegistry",
+    "message": "sweep_surplus",
+    "selector": "0x2734b0c3"
+  },
+  {
+    "contract": "TriggerRegistry",
+    "message": "linked_contracts",
+    "selector": "0x7e516b73"
+  },
+  {
+    "contract": "TriggerRegistry",
+    "message": "root",
+    "selector": "0x0859bfce"
+  },
+  {
+    "contract": "TriggerRegistry",
+    "message": "pending_root",
+    "selector": "0x38cb58ec"
+  },
+  {
+    "contract": "TriggerRegistry",
+    "message": "surplus",
+    "selector": "0x18c1324f"
   }
 ];
