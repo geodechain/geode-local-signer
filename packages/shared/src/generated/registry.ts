@@ -3,7 +3,7 @@
 import type { ContractDef, SkippedMessage, ToolDef } from "../types.ts";
 
 /** Hash of the generator inputs; the server announces it and the local signer must match it. */
-export const REGISTRY_VERSION = "f52537274dca4d90";
+export const REGISTRY_VERSION = "4e55c0b5f458c8b3";
 
 export const CONTRACTS: readonly ContractDef[] = [
   {
@@ -44,9 +44,9 @@ export const CONTRACTS: readonly ContractDef[] = [
   {
     "name": "AgentRing",
     "slug": "agentring",
-    "address": "5HVRSDNmPPM2hZDee5najvcprWi24QXsc2nRtSeNkQynKYPV",
+    "address": "5DWYXsjHWcBXUhvygvjpuuymnuKqcDxxNtH5aS64Mcv8XN7z",
     "abiFile": "agent_ring.json",
-    "codeHash": "0x4c338b5f45a331f71386c66c15e997bd068a093fd6e6b0be30a1ff688cbe07c0"
+    "codeHash": "0x1da4ec12095091ddc13557a8aa8b128e2dcc69d924d15b675ee0d2fb3dbdd607"
   },
   {
     "name": "AgentSessions",
@@ -3605,11 +3605,12 @@ export const TOOLS: readonly ToolDef[] = [
     "index": 7,
     "selector": "0x83267acb",
     "kind": "tx",
-    "payable": false,
+    "payable": true,
     "classes": [
-      "write"
+      "write",
+      "payable"
     ],
-    "description": "Anyone (a matcher): propose a deal joining 2–4 legs into a ring around one SHA-256 `hash` (0x + 32 bytes) whose secret `legs[0].receiver` holds. Each leg is {\"payer\", \"receiver\", \"kind\": \"Htlc\"|\"Native\"|\"Bonded\", \"chain\", \"asset\", \"amount\": \"<smallest units>\", \"from_addr\", \"to_addr\", \"refund_after_s\": \"<unix s; 0 for Bonded>\", \"deliver_window_s\": \"<Bonded: 1 h–7 days; else 0>\", \"bond\": \"<GEODE; Bonded only, else 0>\", \"intent\": null or an intent id}. Legs are in claim order: legs[i+1].receiver = legs[i].payer and legs[n-1].payer = legs[0].receiver; hash-locked refund times start ≥ accept_by + 1 h and grow by ≥ 1 h. `accept_by` is unix ms (≤ 7 days). Returns the deal id.",
+    "description": "Anyone (a matcher): propose a deal joining 2–4 legs into a ring around one SHA-256 `hash` (0x + 32 bytes) whose secret `legs[0].receiver` holds. Each leg is {\"payer\", \"receiver\", \"kind\": \"Htlc\"|\"Native\"|\"Bonded\", \"chain\", \"asset\", \"amount\": \"<smallest units>\", \"from_addr\", \"to_addr\", \"refund_after_s\": \"<unix s; 0 for Bonded>\", \"deliver_window_s\": \"<Bonded: 1 h–7 days; else 0>\", \"bond\": \"<GEODE; Bonded only, else 0>\", \"intent\": null or an intent id}. Legs are in claim order: legs[i+1].receiver = legs[i].payer and legs[n-1].payer = legs[0].receiver; hash-locked refund times start ≥ accept_by + 1 h and grow by ≥ 1 h. `accept_by` is unix ms (≤ 7 days). Payable: send exactly deal_fee (1 GEODE), held while the deal is Proposed, refunded when it becomes Active, kept if it expires or is rejected. Returns the deal id.",
     "args": [
       {
         "abiName": "hash",
@@ -3743,12 +3744,21 @@ export const TOOLS: readonly ToolDef[] = [
       "write",
       "payable"
     ],
-    "description": "A leg's payer: accept your leg of a Proposed deal. Payable: send exactly the leg's bond (0 unless Bonded). When every payer has accepted, the deal becomes Active.",
+    "description": "A leg's payer: accept your leg of a Proposed deal, passing the deal's `hash` (0x + 32 bytes; it must match). If you hold the secret (you receive legs[0]), `hash` must be the SHA-256 of your own secret, computed by you, never copied from get_deal or taken from a matcher: that is your commitment. Payable: send exactly the leg's bond (0 unless Bonded). When every payer has accepted, the deal becomes Active and the proposal fee goes back to the proposer.",
     "args": [
       {
         "abiName": "id",
         "kind": "u64",
         "source": "agent"
+      },
+      {
+        "abiName": "hash",
+        "kind": "bytes",
+        "source": "agent",
+        "type": {
+          "kind": "bytes",
+          "len": 32
+        }
       }
     ],
     "returnTypeId": 41,
@@ -3891,7 +3901,7 @@ export const TOOLS: readonly ToolDef[] = [
       "write",
       "destructive"
     ],
-    "description": "Anyone (usually the secret holder): publish the deal's 32-byte secret (`preimage`, 0x + 64 hex). It must SHA-256 to the deal's hash. Final: the deal becomes Revealed and every locked native leg still before its refund time is paid to its receiver. The secret becomes public, so every other party can claim on its own chain. Reveal only once every foreign lock is in place.",
+    "description": "Anyone (usually the secret holder): publish the deal's 32-byte secret (`preimage`, 0x + 64 hex). It must SHA-256 to the deal's hash. Final: the deal becomes Revealed and every locked native leg still before its refund time is paid to its receiver. The secret becomes public, so every other party can claim on its own chain. Refused at or after the last hash lock's refund time. Reveal only once every foreign lock is in place.",
     "args": [
       {
         "abiName": "id",
@@ -4450,9 +4460,29 @@ export const TOOLS: readonly ToolDef[] = [
     "classes": [
       "read"
     ],
-    "description": "What the contract holds: (native legs locked, bonds, claim deposits, fees), in planck. Read-only; no signature needed.",
+    "description": "What the contract holds: (native legs locked, bonds, claim deposits, fees, proposal fees held), in planck. Read-only; no signature needed.",
     "args": [],
     "returnTypeId": 70,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "geode_agentring_deal_fee",
+    "contract": "AgentRing",
+    "message": "deal_fee",
+    "index": 38,
+    "selector": "0x8dbac48c",
+    "kind": "query",
+    "payable": false,
+    "classes": [
+      "read"
+    ],
+    "description": "The proposal fee (planck) propose_deal takes: held while the deal is Proposed, refunded when it becomes Active, kept if it expires or is rejected. Read-only; no signature needed.",
+    "args": [],
+    "returnTypeId": 62,
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,
