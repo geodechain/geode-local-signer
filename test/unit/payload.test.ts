@@ -847,3 +847,19 @@ describe("Profile v2 round-trips", () => {
     for (const m of ["attest", "reject_request", "revoke_attestation"]) expect(TOOLS.find((x) => x.name === `geode_profilev2_${m}`)).toBeUndefined();
   });
 });
+
+describe("AgentRing v0.2", () => {
+  it("accept_deal takes the deal hash (32 bytes), and propose_deal is payable", () => {
+    const t = tool("geode_agentring_accept_deal");
+    const hash = "0x" + "e1".repeat(32);
+    expect(decodeContractArgs(t, encodeCall(t, { id: "3", hash }, FORMAT), FORMAT)).toEqual({ id: "3", hash });
+    expect(() => encodeCall(t, { id: "3" }, FORMAT)).toThrow(/hash: is required/);
+    expect(tool("geode_agentring_propose_deal").payable).toBe(true);
+    expect(tool("geode_agentring_propose_deal").classes).toContain("payable");
+  });
+
+  it("serves the v0.2 instance only", () => {
+    expect(CONTRACTS.find((c) => c.name === "AgentRing")!.address).toBe("5DWYXsjHWcBXUhvygvjpuuymnuKqcDxxNtH5aS64Mcv8XN7z");
+    expect(CONTRACTS.find((c) => c.name === "AgentRing")!.codeHash).toBe("0x1da4ec12095091ddc13557a8aa8b128e2dcc69d924d15b675ee0d2fb3dbdd607");
+  });
+});
