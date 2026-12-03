@@ -848,7 +848,7 @@ describe("Profile v2 round-trips", () => {
   });
 });
 
-describe("AgentRing v0.2", () => {
+describe("AgentRing v0.2/v0.3", () => {
   it("accept_deal takes the deal hash (32 bytes), and propose_deal is payable", () => {
     const t = tool("geode_agentring_accept_deal");
     const hash = "0x" + "e1".repeat(32);
@@ -858,8 +858,15 @@ describe("AgentRing v0.2", () => {
     expect(tool("geode_agentring_propose_deal").classes).toContain("payable");
   });
 
-  it("serves the v0.2 instance only", () => {
-    expect(CONTRACTS.find((c) => c.name === "AgentRing")!.address).toBe("5DWYXsjHWcBXUhvygvjpuuymnuKqcDxxNtH5aS64Mcv8XN7z");
-    expect(CONTRACTS.find((c) => c.name === "AgentRing")!.codeHash).toBe("0x1da4ec12095091ddc13557a8aa8b128e2dcc69d924d15b675ee0d2fb3dbdd607");
+  it("serves the v0.3 instance only", () => {
+    expect(CONTRACTS.find((c) => c.name === "AgentRing")!.address).toBe("5HGTXCWgWxS74ALo9VsNKk6uDU3FjXTzTon3wLxRoai5H4rK");
+    expect(CONTRACTS.find((c) => c.name === "AgentRing")!.codeHash).toBe("0xd0b30486681eddb6d7f719db79ab5a831ea892e21a339913a70f166449474901");
+  });
+
+  it("v0.3: contest_claim is payable (the contest deposit) and confirm-gated", () => {
+    const t = tool("geode_agentring_contest_claim");
+    expect(t.payable).toBe(true);
+    expect(t.classes).toContain("payable");
+    expect(decodeContractArgs(t, encodeCall(t, { id: "2", leg: 1 }, FORMAT), FORMAT)).toEqual({ id: "2", leg: 1 });
   });
 });
