@@ -3,7 +3,7 @@
 import type { ContractDef, SkippedMessage, ToolDef } from "../types.ts";
 
 /** Hash of the generator inputs; the server announces it and the local signer must match it. */
-export const REGISTRY_VERSION = "4e55c0b5f458c8b3";
+export const REGISTRY_VERSION = "65cfa0fa315358c7";
 
 export const CONTRACTS: readonly ContractDef[] = [
   {
@@ -44,9 +44,9 @@ export const CONTRACTS: readonly ContractDef[] = [
   {
     "name": "AgentRing",
     "slug": "agentring",
-    "address": "5DWYXsjHWcBXUhvygvjpuuymnuKqcDxxNtH5aS64Mcv8XN7z",
+    "address": "5HGTXCWgWxS74ALo9VsNKk6uDU3FjXTzTon3wLxRoai5H4rK",
     "abiFile": "agent_ring.json",
-    "codeHash": "0x1da4ec12095091ddc13557a8aa8b128e2dcc69d924d15b675ee0d2fb3dbdd607"
+    "codeHash": "0xd0b30486681eddb6d7f719db79ab5a831ea892e21a339913a70f166449474901"
   },
   {
     "name": "AgentSessions",
@@ -4064,11 +4064,12 @@ export const TOOLS: readonly ToolDef[] = [
     "index": 18,
     "selector": "0x25bb2474",
     "kind": "tx",
-    "payable": false,
+    "payable": true,
     "classes": [
-      "write"
+      "write",
+      "payable"
     ],
-    "description": "The payer of a claimed Bonded leg, within the response window: contest it. A Court of Appeals judge then has a fixed period to rule. `leg` is the leg's index in the deal (0–3).",
+    "description": "The payer of a claimed Bonded leg, within the response window: contest it. Payable: send exactly the claim's deposit (claim_deposit(bond), the same amount the receiver paid). A Court of Appeals judge then has a fixed period to rule; the losing side's deposit pays the judge, and if no judge rules in time the bond is split half and half and each side gets its deposit back. `leg` is the leg's index in the deal (0–3).",
     "args": [
       {
         "abiName": "id",
@@ -4100,7 +4101,7 @@ export const TOOLS: readonly ToolDef[] = [
       "write",
       "destructive"
     ],
-    "description": "The receiver: withdraw your claim. Final: the bond goes back to the payer; your deposit comes back if the claim was uncontested, else it goes to the payer. `leg` is the leg's index in the deal (0–3).",
+    "description": "The receiver: withdraw your claim. Final: the bond goes back to the payer. If the claim was uncontested your deposit comes back; if it was contested your deposit goes to the payer, who also gets its own contest deposit back. `leg` is the leg's index in the deal (0–3).",
     "args": [
       {
         "abiName": "id",
@@ -4131,7 +4132,7 @@ export const TOOLS: readonly ToolDef[] = [
     "classes": [
       "write"
     ],
-    "description": "Anyone: settle a claim nobody acted on (no answer in time → bond to the receiver; contested with no ruling in time → bond and deposit back). `leg` is the leg's index in the deal (0–3). Returns the outcome.",
+    "description": "Anyone: settle a claim nobody acted on: no answer in time → bond and deposit to the receiver; contested with no ruling in time → the bond is split half and half (the odd planck to the payer) and each side gets its own deposit back. `leg` is the leg's index in the deal (0–3). Returns the outcome.",
     "args": [
       {
         "abiName": "id",
@@ -4394,7 +4395,7 @@ export const TOOLS: readonly ToolDef[] = [
     "classes": [
       "read"
     ],
-    "description": "The deposit (planck) a receiver must send to open a claim on a leg with this `bond` (GEODE). Read-only; no signature needed.",
+    "description": "The deposit (planck) a receiver sends to open a claim on a leg with this `bond` (GEODE); a payer sends the same amount to contest it. Read-only; no signature needed.",
     "args": [
       {
         "abiName": "bond",
